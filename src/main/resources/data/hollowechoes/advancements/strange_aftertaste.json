@@ -1,0 +1,20 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "minecraft:golden_carrot"},
+    "title": {"translate": "advancements.hollowechoes.strange_aftertaste.title"},
+    "description": {"translate": "advancements.hollowechoes.strange_aftertaste.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 3.0,
+    "y": 4.0
+  },
+  "criteria": {
+    "aftertaste": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [["aftertaste"]]
+}

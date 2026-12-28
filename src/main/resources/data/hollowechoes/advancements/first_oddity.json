@@ -1,4 +1,5 @@
 {
+  "parent": "hollowechoes:root",
   "display": {
     "icon": {"item": "hollowechoes:land_squid_spawn_egg"},
     "title": {"translate": "advancements.hollowechoes.first_oddity.title"},
@@ -6,7 +7,9 @@
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": false,
+    "x": -2.0,
+    "y": 2.0
   },
   "criteria": {
     "defeat_land_squid": {
@@ -22,5 +25,9 @@
       "conditions": {"entity": {"type": "hollowechoes:echo_mite"}}
     }
   },
-  "requirements": [["defeat_land_squid", "defeat_sand_skitter", "defeat_echo_mite"]]
+  "requirements": [
+    ["defeat_land_squid"],
+    ["defeat_sand_skitter"],
+    ["defeat_echo_mite"]
+  ]
 }

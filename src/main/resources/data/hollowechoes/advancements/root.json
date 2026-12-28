@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {"item": "hollowechoes:echo_shard"},
+    "title": {"translate": "advancements.hollowechoes.root.title"},
+    "description": {"translate": "advancements.hollowechoes.root.description"},
+    "background": "hollowechoes:textures/gui/advancements/background.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "entered_world": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [["entered_world"]]
+}
