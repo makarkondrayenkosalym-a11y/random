@@ -248,5 +248,16 @@
   "message.hollowechoes.april_box.gravity": "Гравитация взяла выходной. Подпрыгнули существа: %1$s.",
   "message.hollowechoes.april_box.sugar": "САХАРНЫЙ ПЕРЕБОР! Разогнано мобов: %1$s.",
   "advancements.hollowechoes.april_fools.title": "ЭТО НЕ БАГ",
-  "advancements.hollowechoes.april_fools.description": "Запустите первоапрельский розыгрыш или переживите мировую аномалию."
+  "advancements.hollowechoes.april_fools.description": "Запустите первоапрельский розыгрыш или переживите мировую аномалию.",
+  "entity.hollowechoes.guard_pig": "Оборонительная свинья",
+  "entity.hollowechoes.gardener_cow": "Корова-огородница",
+  "event.hollowechoes.guard_pig_builds": "СВИНЬЯ СТРОИТ ЗАБОР! Держись за её спиной!",
+  "message.hollowechoes.gardener_cow.planted": "Корова посадила для тебя новую культуру!",
+  "message.hollowechoes.gardener_cow.say.0": "Корова мычит: «Я тут немного поработала на твоём огороде».",
+  "message.hollowechoes.gardener_cow.say.1": "Корова мычит: «Земля хорошая. Навоз тоже не помешал бы».",
+  "message.hollowechoes.gardener_cow.say.2": "Корова мычит: «Не топчи грядки, двуногий садовник».",
+  "message.hollowechoes.gardener_cow.say.3": "Корова мычит: «Муу. Это значит, что морковь надо поливать».",
+  "message.hollowechoes.gardener_cow.say.4": "Корова мычит: «Я бы посадила пшеницу, но у меня копытца».",
+  "message.hollowechoes.gardener_cow.say.5": "Корова мычит: «Плата за работу — сено. И никаких вопросов».",
+  "message.hollowechoes.wolf_warning": "Твой волк учуял опасность поблизости!"
 }
