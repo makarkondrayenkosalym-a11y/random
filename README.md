@@ -249,3 +249,28 @@ Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 - The four-trade limit remains in place so the new options do not become an unlimited farm.
 
 Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.3.0 — April Fools: The World Is A Joke
+
+The Overworld now occasionally decides that normal Minecraft rules are optional.
+
+### Daily world-wide pranks
+- A new global anomaly can begin on a random morning. Every player in the Overworld sees the same event announcement.
+- **Rubber Gravity:** falls become harmless bounces, and nearby creatures get a short jump-and-slow-fall burst.
+- **Chicken Rain:** chickens drift down around players, with a strict local population cap and a world-event spawn limit.
+- **Mob Disco:** nearby mobs spin and emit note particles for a short time.
+- **Potato Weather:** baked potatoes drop from the sky in small, capped batches.
+- **Worldwide Sugar Rush:** nearby mobs receive temporary speed and jump boosts.
+
+### April Fools' Box
+- Craft a reusable **April Fools' Box** from paper, a firework star, a slimeball and an Echo Shard.
+- Right-click to trigger one of six local pranks: chicken shower, potato shower, mob disco, glowing mobs, a gravity hiccup or a creature-wide sugar rush.
+- The box has a 60-second cooldown and does not consume itself.
+
+### Safety and multiplayer
+- These events are server-authoritative and visible to nearby players.
+- Entity and item spawns are capped. The events do not place or break blocks, damage terrain, or force-load chunks.
+- Existing Hollow Echoes creatures, relics, the Pocket Oracle, the Resonant Tuning Fork and treasure traders remain available.
+
+Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
