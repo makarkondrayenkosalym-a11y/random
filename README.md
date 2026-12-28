@@ -32,8 +32,8 @@ A compact travel loop for players who explore far from their base.
 - **Trail Ration:** craft cooked beef, bread and wild mint into a filling meal (8 hunger points).
 
 ### Questionable curios
-- **Pocket Oracle:** right-click for one of nine strange effects or a rare shower of three chickens. Outcomes include brief buffs, glowing, nausea, slowness, weakness and night vision. It has a 30-second cooldown and never consumes itself.
-- **Rubber Chicken:** craft it from a feather, leather, yellow wool and string. Its ridiculous squawk calls living chickens within 16 blocks toward you. It has a 35-second cooldown and does not consume itself.
+- **Pocket Oracle:** right-click for one of nine strange effects or a rare shower of twenty chickens. Outcomes include brief buffs, glowing, nausea, slowness, weakness and night vision. It has a 30-second cooldown and never consumes itself.
+- **Rubber Chicken:** craft it from a feather, leather, yellow wool and string. Its squeaky toy chirp summons up to twenty real chickens around you. It has a 90-second cooldown and does not consume itself.
 
 ### Oddity survival
 The Overworld is no longer quite as safe after dark.
@@ -96,3 +96,21 @@ A rare thundering night can turn an ocean into a vertical disaster.
 - The Leviathan is not part of ordinary mob spawning; it appears as the centrepiece of this rare storm encounter.
 
 The event uses the Overworld's shared thunderstorm and day cycle, so everyone on the server experiences the same cyclone and floating wreck.
+
+
+### Relics that actually do something (1.9.0)
+The rare trophies from Hollow Echoes bosses are active tools, not inventory decorations.
+- **Keel Heart:** right-click for 45 seconds of Water Breathing, 30 seconds of Dolphin's Grace, a brief defensive burst, and a knockback wave that damages nearby hostiles. 90-second cooldown.
+- **Storm Pearl:** aim at a point up to 28 blocks away to call a lightning strike. Nearby hostile mobs take damage, glow and briefly float. 45-second cooldown.
+- **Star Fragment:** call a small starburst at your aim point. It burns, damages and throws back nearby hostile mobs. 60-second cooldown.
+- **Tempest Core:** create a short-range vortex in front of you. It pulls nearby hostiles and dropped items inward while granting brief protection from falls. 100-second cooldown.
+- **Tuning Fork:** right-click searches the nearest target within its range. Shift+right-click changes modes: ores, treasure containers/spawners, or hostile creatures. It reports the target, distance and compass direction, only checking already-loaded chunks.
+
+### Living oddities (1.9.0)
+- **War Pig:** an unusual hostile pig with a crossbow. It shoots arrows at monsters and players who provoke it, and can build small oak-fence barricades while fighting. Its combat structures are limited so one pig cannot cover an entire biome.
+- **Barter Zombie:** a rare night trader wearing a leather helmet. It accepts rotten flesh, gold ingots or emeralds and makes up to four trades before closing its stall. It can trade basic resources, arrows and occasional rarer goods.
+- **Walking Boat:** an ordinary-looking wooden boat with four little legs. It wanders along beaches, hops over the sand, avoids players and drops planks and sticks when defeated.
+
+### Visual and sound pass (1.9.0)
+- Cross-model plants, thorns and soft travel blocks now use dedicated cutout render layers so transparent pixels remain transparent instead of appearing as opaque squares.
+- The Rubber Chicken has its own registered squeak sound event and can summon a flock. The current bundled OGG is an original synthesized squeak rather than the CC0 web recording; the sound is deliberately short so it does not dominate multiplayer audio.

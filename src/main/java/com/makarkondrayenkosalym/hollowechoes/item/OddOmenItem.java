@@ -3,6 +3,7 @@ package com.makarkondrayenkosalym.hollowechoes.item;
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoesAchievements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +26,7 @@ import java.util.List;
 
 public final class OddOmenItem extends Item {
     private static final int COOLDOWN_TICKS = 20 * 30;
+    private static final int CHICKEN_RAIN_COUNT = 20;
     private static final String[] OMEN_MESSAGES = {
             "message.hollowechoes.oracle.speed",
             "message.hollowechoes.oracle.jump",
@@ -67,51 +69,70 @@ public final class OddOmenItem extends Item {
                 case 8 -> player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 9));
                 case 9 -> {
                     int spawned = spawnChickenShower(serverLevel, player);
-                    if (spawned > 0 && player instanceof ServerPlayer serverPlayer) {
-                        HollowEchoesAchievements.award(serverPlayer, "sky_chickens", "chicken_rain");
+                    if (spawned > 0) {
+                        if (player instanceof ServerPlayer serverPlayer) {
+                            HollowEchoesAchievements.award(serverPlayer, "sky_chickens", "chicken_rain");
+                        }
+                        player.displayClientMessage(Component.translatable(
+                                "message.hollowechoes.oracle.chickens_arrived", spawned)
+                                .withStyle(ChatFormatting.GOLD), true);
+                    } else {
+                        player.displayClientMessage(Component.translatable("message.hollowechoes.oracle.chickens_blocked")
+                                .withStyle(ChatFormatting.GRAY), true);
                     }
                 }
                 default -> {
-                    // The oracle is not obliged to be helpful.
                 }
             }
 
             serverLevel.sendParticles(ParticleTypes.ENCHANT,
                     player.getX(), player.getY() + 1.0D, player.getZ(),
-                    18, 0.45D, 0.45D, 0.45D, 0.7D);
+                    24, 0.55D, 0.55D, 0.55D, 0.7D);
             serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
-                    SoundSource.PLAYERS, 0.75F, 0.65F + serverLevel.random.nextFloat() * 0.7F);
+                    SoundSource.PLAYERS, 0.85F, 0.65F + serverLevel.random.nextFloat() * 0.7F);
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     private static int spawnChickenShower(ServerLevel level, Player player) {
+        int nearby = level.getEntitiesOfClass(Chicken.class,
+                player.getBoundingBox().inflate(32.0D, 12.0D, 32.0D), Chicken::isAlive).size();
+        int allowance = Math.max(0, 64 - nearby);
         int spawned = 0;
-        for (int i = 0; i < 3; i++) {
-            double angle = (Math.PI * 2.0D * i / 3.0D) + level.random.nextDouble() * 0.35D;
-            double radius = 1.5D + level.random.nextDouble();
-            double x = player.getX() + Math.cos(angle) * radius;
-            double z = player.getZ() + Math.sin(angle) * radius;
-            double y = player.getY() + 3.0D + level.random.nextDouble() * 1.5D;
-            BlockPos spawnPos = BlockPos.containing(x, y, z);
-            if (!level.isEmptyBlock(spawnPos) || !level.isEmptyBlock(spawnPos.above())) {
-                continue;
-            }
 
-            Chicken chicken = EntityType.CHICKEN.create(level);
-            if (chicken == null) {
-                continue;
-            }
-            chicken.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
-            if (level.addFreshEntity(chicken)) {
-                spawned++;
-            }
-        }
+        for (int i = 0; i < Math.min(CHICKEN_RAIN_COUNT, allowance); i++) {
+            for (int attempt = 0; attempt < 8; attempt++) {
+                double angle = level.random.nextDouble() * Math.PI * 2.0D;
+                int radius = 3 + level.random.nextInt(8);
+                int x = player.blockPosition().getX() + (int) Math.round(Math.cos(angle) * radius);
+                int z = player.blockPosition().getZ() + (int) Math.round(Math.sin(angle) * radius);
+                if (!level.hasChunkAt(new BlockPos(x, player.blockPosition().getY(), z))) {
+                    continue;
+                }
 
-        if (spawned == 0) {
-            player.displayClientMessage(Component.translatable("message.hollowechoes.oracle.chickens_blocked")
-                    .withStyle(ChatFormatting.GRAY), true);
+                int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos spawnPos = new BlockPos(x, y, z);
+                if (y >= level.getMaxBuildHeight() - 2 || !level.isEmptyBlock(spawnPos)
+                        || !level.isEmptyBlock(spawnPos.above())
+                        || !level.getBlockState(spawnPos.below()).isFaceSturdy(level, spawnPos.below(), Direction.UP)) {
+                    continue;
+                }
+
+                Chicken chicken = EntityType.CHICKEN.create(level);
+                if (chicken == null) {
+                    break;
+                }
+                chicken.moveTo(x + 0.5D, y, z + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
+                chicken.setDeltaMovement(
+                        (level.random.nextDouble() - 0.5D) * 0.26D,
+                        0.22D + level.random.nextDouble() * 0.25D,
+                        (level.random.nextDouble() - 0.5D) * 0.26D);
+                if (level.addFreshEntity(chicken)) {
+                    spawned++;
+                }
+                break;
+            }
         }
         return spawned;
     }

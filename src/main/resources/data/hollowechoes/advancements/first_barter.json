@@ -1,0 +1,17 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:barter_zombie_spawn_egg"},
+    "title": {"translate": "advancements.hollowechoes.first_barter.title"},
+    "description": {"translate": "advancements.hollowechoes.first_barter.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 8.0,
+    "y": -8.0
+  },
+  "criteria": {"traded": {"trigger": "minecraft:impossible"}},
+  "requirements": [["traded"]],
+  "rewards": {"experience": 25}
+}

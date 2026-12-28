@@ -5,20 +5,35 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.AABB;
+
+import java.util.List;
 
 public final class TuningForkItem extends Item {
-    private static final int HORIZONTAL_RADIUS = 18;
-    private static final int VERTICAL_RADIUS = 12;
+    private static final int HORIZONTAL_RADIUS = 20;
+    private static final int VERTICAL_RADIUS = 14;
     private static final int COOLDOWN_TICKS = 100;
+    private static final String MODE_TAG = "HollowEchoesResonanceMode";
+    private static final String[] MODES = {
+            "message.hollowechoes.fork_mode.ores",
+            "message.hollowechoes.fork_mode.treasure",
+            "message.hollowechoes.fork_mode.creatures"
+    };
     private static final String[] DIRECTIONS = {
             "direction.hollowechoes.east", "direction.hollowechoes.south_east",
             "direction.hollowechoes.south", "direction.hollowechoes.south_west",
@@ -33,38 +48,86 @@ public final class TuningForkItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
-            BlockPos origin = player.blockPosition();
-            BlockPos target = findNearestOre(level, origin);
-            player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+        if (level.isClientSide || !(level instanceof ServerLevel serverLevel)) {
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
 
+        if (player.isShiftKeyDown()) {
+            int nextMode = (stack.getOrCreateTag().getInt(MODE_TAG) + 1) % MODES.length;
+            stack.getOrCreateTag().putInt(MODE_TAG, nextMode);
+            serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.PLAYERS, 0.65F, 0.85F + nextMode * 0.25F);
+            player.displayClientMessage(Component.translatable(
+                    "message.hollowechoes.fork_mode_changed", Component.translatable(MODES[nextMode])
+            ).withStyle(ChatFormatting.AQUA), true);
+            return InteractionResultHolder.sidedSuccess(stack, false);
+        }
+
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.fail(stack);
+        }
+
+        int mode = Math.floorMod(stack.getOrCreateTag().getInt(MODE_TAG), MODES.length);
+        player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+        BlockPos origin = player.blockPosition();
+
+        if (mode == 2) {
+            Mob target = findNearestHostile(serverLevel, player);
             if (target == null) {
-                serverLevel.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
-                        net.minecraft.sounds.SoundSource.PLAYERS, 0.55F, 0.65F);
+                playSilence(serverLevel, player);
                 player.displayClientMessage(Component.translatable("message.hollowechoes.no_echo")
                         .withStyle(ChatFormatting.GRAY), true);
             } else {
-                double dx = target.getX() - origin.getX();
-                double dy = target.getY() - origin.getY();
-                double dz = target.getZ() - origin.getZ();
-                int distance = (int) Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz));
-                String direction = directionName(dx, dz);
-
-                serverLevel.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
-                        net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.15F);
-                serverLevel.sendParticles(ParticleTypes.END_ROD,
-                        player.getX(), player.getY() + 1.0D, player.getZ(),
-                        12, 0.38D, 0.42D, 0.38D, 0.025D);
+                double dx = target.getX() - player.getX();
+                double dz = target.getZ() - player.getZ();
+                int distance = (int) Math.round(player.distanceTo(target));
                 player.displayClientMessage(Component.translatable(
-                        "message.hollowechoes.echo_found", distance, Component.translatable(direction)
-                ).withStyle(ChatFormatting.AQUA), true);
+                        "message.hollowechoes.fork_found_mob", target.getDisplayName(), distance,
+                        Component.translatable(directionName(dx, dz))
+                ).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                serverLevel.sendParticles(ParticleTypes.SOUL,
+                        target.getX(), target.getY() + target.getBbHeight() * 0.6D, target.getZ(),
+                        10, 0.25D, 0.35D, 0.25D, 0.025D);
+                serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                        SoundSource.PLAYERS, 0.85F, 1.25F);
             }
+            return InteractionResultHolder.sidedSuccess(stack, false);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+
+        ResonanceTarget target = findNearestBlock(serverLevel, origin, mode);
+        if (target == null) {
+            playSilence(serverLevel, player);
+            player.displayClientMessage(Component.translatable("message.hollowechoes.no_echo")
+                    .withStyle(ChatFormatting.GRAY), true);
+        } else {
+            double dx = target.pos().getX() - origin.getX();
+            double dy = target.pos().getY() - origin.getY();
+            double dz = target.pos().getZ() - origin.getZ();
+            int distance = (int) Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz));
+            player.displayClientMessage(Component.translatable(
+                    "message.hollowechoes.fork_found", Component.translatable(target.nameKey()), distance,
+                    Component.translatable(directionName(dx, dz))
+            ).withStyle(ChatFormatting.AQUA), true);
+            serverLevel.sendParticles(ParticleTypes.END_ROD,
+                    target.pos().getX() + 0.5D, target.pos().getY() + 0.6D, target.pos().getZ() + 0.5D,
+                    8, 0.22D, 0.3D, 0.22D, 0.018D);
+            serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.PLAYERS, 0.85F, Math.max(0.55F, 1.45F - distance / 65.0F));
+        }
+
+        serverLevel.sendParticles(ParticleTypes.END_ROD,
+                player.getX(), player.getY() + 1.0D, player.getZ(),
+                10, 0.3D, 0.35D, 0.3D, 0.025D);
+        return InteractionResultHolder.sidedSuccess(stack, false);
     }
 
-    private static BlockPos findNearestOre(Level level, BlockPos origin) {
-        BlockPos bestPos = null;
+    private static void playSilence(ServerLevel level, Player player) {
+        level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, 0.45F, 0.55F);
+    }
+
+    private static ResonanceTarget findNearestBlock(ServerLevel level, BlockPos origin, int mode) {
+        ResonanceTarget best = null;
         double bestDistance = Double.MAX_VALUE;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
@@ -79,27 +142,50 @@ public final class TuningForkItem extends Item {
                     if (!level.hasChunkAt(cursor)) {
                         continue;
                     }
-                    if (isResonantOre(level.getBlockState(cursor))) {
+
+                    BlockState state = level.getBlockState(cursor);
+                    String targetName = mode == 0 ? oreName(state) : treasureName(state);
+                    if (targetName != null) {
                         bestDistance = distanceSquared;
-                        bestPos = cursor.immutable();
+                        best = new ResonanceTarget(cursor.immutable(), targetName);
                     }
                 }
             }
         }
-        return bestPos;
+        return best;
     }
 
-    private static boolean isResonantOre(BlockState state) {
-        return state.is(ModBlocks.ECHO_ORE.get())
-                || state.is(ModBlocks.DEEPSLATE_ECHO_ORE.get())
-                || state.is(BlockTags.COAL_ORES)
-                || state.is(BlockTags.IRON_ORES)
-                || state.is(BlockTags.COPPER_ORES)
-                || state.is(BlockTags.GOLD_ORES)
-                || state.is(BlockTags.REDSTONE_ORES)
-                || state.is(BlockTags.LAPIS_ORES)
-                || state.is(BlockTags.DIAMOND_ORES)
-                || state.is(BlockTags.EMERALD_ORES);
+    private static String oreName(BlockState state) {
+        if (state.is(ModBlocks.ECHO_ORE.get()) || state.is(ModBlocks.DEEPSLATE_ECHO_ORE.get())) {
+            return "message.hollowechoes.resonance.echo_ore";
+        }
+        if (state.is(BlockTags.DIAMOND_ORES)) return "message.hollowechoes.resonance.diamond";
+        if (state.is(BlockTags.EMERALD_ORES)) return "message.hollowechoes.resonance.emerald";
+        if (state.is(BlockTags.GOLD_ORES)) return "message.hollowechoes.resonance.gold";
+        if (state.is(BlockTags.REDSTONE_ORES)) return "message.hollowechoes.resonance.redstone";
+        if (state.is(BlockTags.LAPIS_ORES)) return "message.hollowechoes.resonance.lapis";
+        if (state.is(BlockTags.IRON_ORES)) return "message.hollowechoes.resonance.iron";
+        if (state.is(BlockTags.COPPER_ORES)) return "message.hollowechoes.resonance.copper";
+        if (state.is(BlockTags.COAL_ORES)) return "message.hollowechoes.resonance.coal";
+        if (state.is(Blocks.ANCIENT_DEBRIS)) return "message.hollowechoes.resonance.ancient_debris";
+        if (state.is(Blocks.BUDDING_AMETHYST)) return "message.hollowechoes.resonance.amethyst";
+        return null;
+    }
+
+    private static String treasureName(BlockState state) {
+        if (state.is(Blocks.SPAWNER)) return "message.hollowechoes.resonance.spawner";
+        if (state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST)) return "message.hollowechoes.resonance.chest";
+        if (state.is(Blocks.BARREL)) return "message.hollowechoes.resonance.barrel";
+        if (state.is(Blocks.ENDER_CHEST)) return "message.hollowechoes.resonance.ender_chest";
+        return null;
+    }
+
+    private static Mob findNearestHostile(ServerLevel level, Player player) {
+        AABB search = player.getBoundingBox().inflate(40.0D, 20.0D, 40.0D);
+        return level.getEntitiesOfClass(Mob.class, search,
+                mob -> mob.isAlive() && mob instanceof Enemy)
+                .stream().min((a, b) -> Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
+                .orElse(null);
     }
 
     private static String directionName(double dx, double dz) {
@@ -111,10 +197,14 @@ public final class TuningForkItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, java.util.List<Component> tooltip,
-                                net.minecraft.world.item.TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.hollowechoes.tuning_fork")
                 .withStyle(ChatFormatting.DARK_AQUA));
+        tooltip.add(Component.translatable("tooltip.hollowechoes.tuning_fork_modes")
+                .withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
+    }
+
+    private record ResonanceTarget(BlockPos pos, String nameKey) {
     }
 }

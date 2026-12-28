@@ -1,0 +1,11 @@
+{
+  "rubber_chicken_squeak": {
+    "sounds": [
+      {
+        "name": "hollowechoes:rubber_chicken_squeak",
+        "stream": false
+      }
+    ],
+    "subtitle": "sound.hollowechoes.rubber_chicken_squeak"
+  }
+}

@@ -67,6 +67,24 @@ public final class ModEntities {
                     .sized(4.4F, 2.8F).clientTrackingRange(16).updateInterval(2)
                     .build("tempest_leviathan"));
 
+    public static final RegistryObject<EntityType<WarPigEntity>> WAR_PIG =
+            ENTITY_TYPES.register("war_pig", () -> EntityType.Builder
+                    .of(WarPigEntity::new, MobCategory.MONSTER)
+                    .sized(1.05F, 1.15F).clientTrackingRange(10).updateInterval(2)
+                    .build("war_pig"));
+
+    public static final RegistryObject<EntityType<BarterZombieEntity>> BARTER_ZOMBIE =
+            ENTITY_TYPES.register("barter_zombie", () -> EntityType.Builder
+                    .of(BarterZombieEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(8).updateInterval(3)
+                    .build("barter_zombie"));
+
+    public static final RegistryObject<EntityType<WalkingBoatEntity>> WALKING_BOAT =
+            ENTITY_TYPES.register("walking_boat", () -> EntityType.Builder
+                    .of(WalkingBoatEntity::new, MobCategory.CREATURE)
+                    .sized(1.35F, 1.35F).clientTrackingRange(10).updateInterval(2)
+                    .build("walking_boat"));
+
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(LAND_SQUID.get(), OddityMonster.createAttributes(14.0D, 0.29D, 3.0D).build());
@@ -77,6 +95,9 @@ public final class ModEntities {
         event.put(KEELWALKER.get(), KeelwalkerEntity.createAttributes().build());
         event.put(SKY_MANTA.get(), SkyMantaEntity.createAttributes().build());
         event.put(TEMPEST_LEVIATHAN.get(), TempestLeviathanEntity.createAttributes().build());
+        event.put(WAR_PIG.get(), WarPigEntity.createAttributes().build());
+        event.put(BARTER_ZOMBIE.get(), BarterZombieEntity.createAttributes().build());
+        event.put(WALKING_BOAT.get(), WalkingBoatEntity.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -94,6 +115,12 @@ public final class ModEntities {
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, OddityMonster::checkSurfaceSpawn);
             SpawnPlacements.register(KEELWALKER.get(), SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, KeelwalkerEntity::checkSpawnRules);
+            SpawnPlacements.register(WAR_PIG.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WarPigEntity::checkSpawnRules);
+            SpawnPlacements.register(BARTER_ZOMBIE.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BarterZombieEntity::checkSpawnRules);
+            SpawnPlacements.register(WALKING_BOAT.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WalkingBoatEntity::checkSpawnRules);
         });
     }
 

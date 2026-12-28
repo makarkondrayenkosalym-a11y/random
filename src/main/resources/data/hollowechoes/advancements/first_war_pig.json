@@ -1,0 +1,22 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:war_pig_spawn_egg"},
+    "title": {"translate": "advancements.hollowechoes.first_war_pig.title"},
+    "description": {"translate": "advancements.hollowechoes.first_war_pig.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 6.0,
+    "y": -8.0
+  },
+  "criteria": {
+    "defeat_war_pig": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {"entity": {"type": "hollowechoes:war_pig"}}
+    }
+  },
+  "requirements": [["defeat_war_pig"]],
+  "rewards": {"experience": 65}
+}

@@ -144,5 +144,8 @@
   "advancements.hollowechoes.tempest_hunter.title": "Гроза повержена",
   "advancements.hollowechoes.tempest_hunter.description": "Одолейте штормового левиафана — хозяина смерча.",
   "advancements.hollowechoes.tempest_survivor.title": "Не утонул. Не улетел. Почти.",
-  "advancements.hollowechoes.tempest_survivor.description": "Переживите смерч и его изменчивое притяжение."
+  "advancements.hollowechoes.tempest_survivor.description": "Переживите смерч и его изменчивое притяжение.",
+  "sound.hollowechoes.rubber_chicken_squeak": "Резкий писк резиновой курицы",
+  "message.hollowechoes.fork_found": "Резонанс: %1$s — примерно %2$s блоков на %3$s.",
+  "message.hollowechoes.fork_found_mob": "Камертон слышит %1$s: %2$s блоков на %3$s."
 }

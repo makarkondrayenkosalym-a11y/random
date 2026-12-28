@@ -7,7 +7,7 @@ modId="hollowechoes"
 version="1.9.0"
 displayName="Hollow Echoes"
 authors="makarkondrayenkosalym-a11y"
-description='''An exploration-focused Forge mod with strange creatures, altered vanilla interactions, a reworked pocket oracle, field equipment, discoveries, the legendary Keelwalker shore boss, sky predators, meteor showers, inverted storms, floating skywrecks and the Tempest Leviathan.'''
+description='''An exploration-focused Forge mod with strange creatures, altered vanilla interactions, a reworked pocket oracle, field equipment, discoveries, the legendary Keelwalker shore boss, sky predators, meteor showers, inverted storms, floating skywrecks, the Tempest Leviathan, usable boss relics, living oddities and an expanded item sound system.'''
 
 [[dependencies.hollowechoes]]
 modId="forge"

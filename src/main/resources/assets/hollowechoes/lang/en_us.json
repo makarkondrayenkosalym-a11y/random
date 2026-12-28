@@ -144,5 +144,8 @@
   "advancements.hollowechoes.tempest_hunter.title": "Stormbreaker",
   "advancements.hollowechoes.tempest_hunter.description": "Defeat the Tempest Leviathan, master of the cyclone.",
   "advancements.hollowechoes.tempest_survivor.title": "Neither Drowned Nor Airborne",
-  "advancements.hollowechoes.tempest_survivor.description": "Survive the cyclone and its turbulent gravity."
+  "advancements.hollowechoes.tempest_survivor.description": "Survive the cyclone and its turbulent gravity.",
+  "sound.hollowechoes.rubber_chicken_squeak": "Rubber chicken squeak",
+  "message.hollowechoes.fork_found": "Resonance: %1$s — about %2$s blocks to the %3$s.",
+  "message.hollowechoes.fork_found_mob": "The fork hears %1$s: %2$s blocks to the %3$s."
 }
