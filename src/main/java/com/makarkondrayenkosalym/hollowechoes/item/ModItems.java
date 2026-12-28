@@ -21,81 +21,59 @@ public final class ModItems {
 
     public static final RegistryObject<Item> ECHO_SHARD = ITEMS.register("echo_shard", () ->
             new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-
     public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("tuning_fork", () ->
             new TuningForkItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-
     public static final RegistryObject<Item> ECHO_LAMP = ITEMS.register("echo_lamp", () ->
             new BlockItem(ModBlocks.ECHO_LAMP.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
-
     public static final RegistryObject<Item> ECHO_ORE = ITEMS.register("echo_ore", () ->
             new BlockItem(ModBlocks.ECHO_ORE.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> DEEPSLATE_ECHO_ORE = ITEMS.register("deepslate_echo_ore", () ->
             new BlockItem(ModBlocks.DEEPSLATE_ECHO_ORE.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> WILD_MINT = ITEMS.register("wild_mint", () ->
             new BlockItem(ModBlocks.WILD_MINT.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> SUNROOT_BLOOM = ITEMS.register("sunroot_bloom", () ->
             new BlockItem(ModBlocks.SUNROOT_BLOOM.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> FROSTCAP = ITEMS.register("frostcap", () ->
             new BlockItem(ModBlocks.FROSTCAP.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> CAMP_BEDROLL = ITEMS.register("camp_bedroll", () ->
-            new BlockItem(ModBlocks.CAMP_BEDROLL.get(), new Item.Properties()
-                    .stacksTo(1).rarity(Rarity.UNCOMMON)));
-
+            new BlockItem(ModBlocks.CAMP_BEDROLL.get(), new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> CAMP_LANTERN = ITEMS.register("camp_lantern", () ->
-            new BlockItem(ModBlocks.CAMP_LANTERN.get(), new Item.Properties()
-                    .stacksTo(1).rarity(Rarity.UNCOMMON)));
-
+            new BlockItem(ModBlocks.CAMP_LANTERN.get(), new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> THORN_PATCH = ITEMS.register("thorn_patch", () ->
             new BlockItem(ModBlocks.THORN_PATCH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BOUNCECAP = ITEMS.register("bouncecap", () ->
+            new BlockItem(ModBlocks.BOUNCECAP.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SPORE_POD = ITEMS.register("spore_pod", () ->
+            new BlockItem(ModBlocks.SPORE_POD.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> MINT_INFUSION = ITEMS.register("mint_infusion", () ->
             herbalDrink(MobEffects.MOVEMENT_SPEED, 25, "tooltip.hollowechoes.mint_infusion"));
-
     public static final RegistryObject<Item> SUNROOT_TONIC = ITEMS.register("sunroot_tonic", () ->
             herbalDrink(MobEffects.FIRE_RESISTANCE, 15, "tooltip.hollowechoes.sunroot_tonic"));
-
     public static final RegistryObject<Item> FROSTCAP_BREW = ITEMS.register("frostcap_brew", () ->
             herbalDrink(MobEffects.NIGHT_VISION, 45, "tooltip.hollowechoes.frostcap_brew"));
-
     public static final RegistryObject<Item> TRAIL_RATION = ITEMS.register("trail_ration", () ->
-            new TrailRationItem(new Item.Properties()
-                    .stacksTo(16)
-                    .rarity(Rarity.UNCOMMON)
-                    .food(new FoodProperties.Builder()
-                            .nutrition(8)
-                            .saturationMod(0.8F)
-                            .build())));
-
+            new TrailRationItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)
+                    .food(new FoodProperties.Builder().nutrition(8).saturationMod(0.8F).build())));
     public static final RegistryObject<Item> ODD_OMEN = ITEMS.register("odd_omen", () ->
-            new OddOmenItem(new Item.Properties()
-                    .stacksTo(1).rarity(Rarity.EPIC)));
-
+            new OddOmenItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> RUBBER_CHICKEN = ITEMS.register("rubber_chicken", () ->
-            new RubberChickenItem(new Item.Properties()
-                    .stacksTo(1).rarity(Rarity.RARE)));
+            new RubberChickenItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> LAND_SQUID_SPAWN_EGG = ITEMS.register("land_squid_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.LAND_SQUID, 0x7550A7, 0xD5B6E9, new Item.Properties()));
-
     public static final RegistryObject<Item> SAND_SKITTER_SPAWN_EGG = ITEMS.register("sand_skitter_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.SAND_SKITTER, 0xA65F2E, 0xE3B66F, new Item.Properties()));
-
     public static final RegistryObject<Item> ECHO_MITE_SPAWN_EGG = ITEMS.register("echo_mite_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.ECHO_MITE, 0x315A5D, 0x99D8B5, new Item.Properties()));
+    public static final RegistryObject<Item> BOG_HOPPER_SPAWN_EGG = ITEMS.register("bog_hopper_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.BOG_HOPPER, 0x476E48, 0xC5D877, new Item.Properties()));
+    public static final RegistryObject<Item> PANTRY_THIEF_SPAWN_EGG = ITEMS.register("pantry_thief_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.PANTRY_THIEF, 0x9B7048, 0xE7C28A, new Item.Properties()));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
-        FoodProperties food = new FoodProperties.Builder()
-                .nutrition(2)
-                .saturationMod(0.3F)
-                .alwaysEat()
-                .effect(() -> new MobEffectInstance(effect, durationSeconds * 20), 1.0F)
-                .build();
+        FoodProperties food = new FoodProperties.Builder().nutrition(2).saturationMod(0.3F)
+                .alwaysEat().effect(() -> new MobEffectInstance(effect, durationSeconds * 20), 1.0F).build();
         return new HerbalDrinkItem(tooltipKey, new Item.Properties()
                 .stacksTo(16).rarity(Rarity.UNCOMMON).food(food));
     }

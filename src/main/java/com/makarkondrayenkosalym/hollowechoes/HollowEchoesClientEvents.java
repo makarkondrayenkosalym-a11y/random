@@ -1,10 +1,12 @@
 package com.makarkondrayenkosalym.hollowechoes;
 
+import com.makarkondrayenkosalym.hollowechoes.entity.BogHopperEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.EchoMiteEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.LandSquidEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.ModEntities;
 import com.makarkondrayenkosalym.hollowechoes.entity.OddityModel;
 import com.makarkondrayenkosalym.hollowechoes.entity.OddityRenderer;
+import com.makarkondrayenkosalym.hollowechoes.entity.PantryThiefEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.SandSkitterEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -23,6 +25,8 @@ public final class HollowEchoesClientEvents {
         event.registerEntityRenderer(ModEntities.LAND_SQUID.get(), OddityRenderer<LandSquidEntity>::new);
         event.registerEntityRenderer(ModEntities.SAND_SKITTER.get(), OddityRenderer<SandSkitterEntity>::new);
         event.registerEntityRenderer(ModEntities.ECHO_MITE.get(), OddityRenderer<EchoMiteEntity>::new);
+        event.registerEntityRenderer(ModEntities.BOG_HOPPER.get(), OddityRenderer<BogHopperEntity>::new);
+        event.registerEntityRenderer(ModEntities.PANTRY_THIEF.get(), OddityRenderer<PantryThiefEntity>::new);
     }
 
     private HollowEchoesClientEvents() {

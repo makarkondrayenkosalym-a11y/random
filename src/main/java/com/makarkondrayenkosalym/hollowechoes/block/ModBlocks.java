@@ -16,27 +16,16 @@ public final class ModBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, HollowEchoes.MOD_ID);
 
     public static final RegistryObject<Block> ECHO_ORE = BLOCKS.register("echo_ore", () ->
-            new DropExperienceBlock(
-                    BlockBehaviour.Properties.copy(Blocks.IRON_ORE)
-                            .strength(3.0F, 3.0F)
-                            .requiresCorrectToolForDrops(),
-                    UniformInt.of(2, 5)
-            ));
+            new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)
+                    .strength(3.0F, 3.0F).requiresCorrectToolForDrops(), UniformInt.of(2, 5)));
 
     public static final RegistryObject<Block> DEEPSLATE_ECHO_ORE = BLOCKS.register("deepslate_echo_ore", () ->
-            new DropExperienceBlock(
-                    BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE)
-                            .strength(4.5F, 3.0F)
-                            .requiresCorrectToolForDrops(),
-                    UniformInt.of(3, 6)
-            ));
+            new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE)
+                    .strength(4.5F, 3.0F).requiresCorrectToolForDrops(), UniformInt.of(3, 6)));
 
     public static final RegistryObject<Block> ECHO_LAMP = BLOCKS.register("echo_lamp", () ->
-            new EchoLampBlock(
-                    BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK)
-                            .strength(2.0F, 4.0F)
-                            .lightLevel(state -> 12)
-            ));
+            new EchoLampBlock(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK)
+                    .strength(2.0F, 4.0F).lightLevel(state -> 12)));
 
     public static final RegistryObject<Block> WILD_MINT = BLOCKS.register("wild_mint", () ->
             new WildHerbBlock(MobEffects.MOVEMENT_SPEED, 8, false, false,
@@ -52,19 +41,24 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> CAMP_BEDROLL = BLOCKS.register("camp_bedroll", () ->
             new CampBedrollBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)
-                    .strength(0.5F)
-                    .noOcclusion()));
+                    .strength(0.5F).noOcclusion()));
 
     public static final RegistryObject<Block> CAMP_LANTERN = BLOCKS.register("camp_lantern", () ->
             new CampLanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)
-                    .strength(2.0F, 3.0F)
-                    .requiresCorrectToolForDrops()
+                    .strength(2.0F, 3.0F).requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(CampLanternBlock.LIT) ? 14 : 0)));
 
     public static final RegistryObject<Block> THORN_PATCH = BLOCKS.register("thorn_patch", () ->
             new ThornPatchBlock(BlockBehaviour.Properties.copy(Blocks.DEAD_BUSH)
-                    .noCollission()
-                    .instabreak()));
+                    .noCollission().instabreak()));
+
+    public static final RegistryObject<Block> BOUNCECAP = BLOCKS.register("bouncecap", () ->
+            new BouncecapBlock(BlockBehaviour.Properties.copy(Blocks.RED_MUSHROOM)
+                    .noCollission().instabreak()));
+
+    public static final RegistryObject<Block> SPORE_POD = BLOCKS.register("spore_pod", () ->
+            new SporePodBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_MUSHROOM)
+                    .noCollission().instabreak()));
 
     private ModBlocks() {
     }

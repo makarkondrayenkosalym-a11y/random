@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {"item": "hollowechoes:pantry_thief_spawn_egg"},
+    "title": {"translate": "advancements.hollowechoes.first_pantry_thief.title"},
+    "description": {"translate": "advancements.hollowechoes.first_pantry_thief.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_pantry_thief": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {"entity": {"type": "hollowechoes:pantry_thief"}}
+    }
+  },
+  "requirements": [["defeat_pantry_thief"]]
+}
