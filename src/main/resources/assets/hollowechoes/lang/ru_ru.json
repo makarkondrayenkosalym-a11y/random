@@ -231,5 +231,22 @@
   "message.hollowechoes.barter_zombie.amethyst": "Аметистовый обмен: %1$s ед. %2$s.",
   "message.hollowechoes.barter_zombie.iron": "Железная сделка: %1$s ед. %2$s.",
   "advancements.hollowechoes.treasure_pig.title": "Нюх на сокровища",
-  "advancements.hollowechoes.treasure_pig.description": "Найдите свинью-кладоискателя и дождитесь её первой находки."
+  "advancements.hollowechoes.treasure_pig.description": "Найдите свинью-кладоискателя и дождитесь её первой находки.",
+  "item.hollowechoes.april_fools_box": "Коробка первоапрельских приколов",
+  "tooltip.hollowechoes.april_fools_box": "ПКМ — случайный розыгрыш вокруг вас. Перезарядка: 60 секунд.",
+  "event.hollowechoes.april_fools.begins": "ПЕРВОАПРЕЛЬСКАЯ АНОМАЛИЯ: %1$s!",
+  "event.hollowechoes.april_fools.name.0": "Резиновая гравитация",
+  "event.hollowechoes.april_fools.name.1": "Куриный дождь",
+  "event.hollowechoes.april_fools.name.2": "Диско нашествие мобов",
+  "event.hollowechoes.april_fools.name.3": "Картофельная погода",
+  "event.hollowechoes.april_fools.name.4": "Всеобщее сахарное безумие",
+  "event.hollowechoes.april_fools.ends": "Первоапрельская аномалия закончилась. Мир снова делает вид, что нормальный.",
+  "message.hollowechoes.april_box.chickens": "Коробка открылась: с неба падают курицы (%1$s шт.)!",
+  "message.hollowechoes.april_box.potatoes": "КАРТОФЕЛЬНЫЙ ФРОНТ! На землю упало %1$s печёных картофелин.",
+  "message.hollowechoes.april_box.disco": "ДИСКО-МОБЫ! Танцевать отправлено существ: %1$s.",
+  "message.hollowechoes.april_box.glow": "Все вокруг светятся! Подсвечено мобов: %1$s.",
+  "message.hollowechoes.april_box.gravity": "Гравитация взяла выходной. Подпрыгнули существа: %1$s.",
+  "message.hollowechoes.april_box.sugar": "САХАРНЫЙ ПЕРЕБОР! Разогнано мобов: %1$s.",
+  "advancements.hollowechoes.april_fools.title": "ЭТО НЕ БАГ",
+  "advancements.hollowechoes.april_fools.description": "Запустите первоапрельский розыгрыш или переживите мировую аномалию."
 }
