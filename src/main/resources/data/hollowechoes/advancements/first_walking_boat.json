@@ -1,0 +1,17 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:walking_boat_spawn_egg"},
+    "title": {"translate": "advancements.hollowechoes.first_walking_boat.title"},
+    "description": {"translate": "advancements.hollowechoes.first_walking_boat.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 10.0,
+    "y": -8.0
+  },
+  "criteria": {"discovered": {"trigger": "minecraft:impossible"}},
+  "requirements": [["discovered"]],
+  "rewards": {"experience": 35}
+}

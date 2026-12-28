@@ -32,8 +32,8 @@ A compact travel loop for players who explore far from their base.
 - **Trail Ration:** craft cooked beef, bread and wild mint into a filling meal (8 hunger points).
 
 ### Questionable curios
-- **Pocket Oracle:** right-click for one of nine strange effects or a rare shower of three chickens. Outcomes include brief buffs, glowing, nausea, slowness, weakness and night vision. It has a 30-second cooldown and never consumes itself.
-- **Rubber Chicken:** craft it from a feather, leather, yellow wool and string. Its ridiculous squawk calls living chickens within 16 blocks toward you. It has a 35-second cooldown and does not consume itself.
+- **Pocket Oracle:** right-click for one of nine strange effects or a rare shower of twenty chickens. Outcomes include brief buffs, glowing, nausea, slowness, weakness and night vision. It has a 30-second cooldown and never consumes itself.
+- **Rubber Chicken:** craft it from a feather, leather, yellow wool and string. Its squeaky toy chirp summons up to twenty real chickens around you. It has a 90-second cooldown and does not consume itself.
 
 ### Oddity survival
 The Overworld is no longer quite as safe after dark.
@@ -84,3 +84,85 @@ MIT. See [LICENSE](LICENSE).
 
 ### 1.8.1 visual hotfix
 - Reworked the Sky Manta's 128×128 UV atlas with distinct dorsal plating, luminous wing veins, membrane panels, fins and bioluminescent tendrils.
+
+
+### Tempest Rising (1.9.0)
+A rare thundering night can turn an ocean into a vertical disaster.
+- **Ocean Cyclone:** during selected thunder nights, a waterspout forms over a nearby ocean. Its rotating wind column pulls in players, boats, dropped items and nearby mobs, lifting them as they spiral inward. Players under a roof are protected from the pull.
+- **The Skywreck:** the cyclone tears a small island out of the clouds and reveals the remains of an old airship: a calcite-and-stone floating island, broken dark-oak deck, snapped mast, torn sail, chains and soul lanterns. The island remains in the world after the storm.
+- **Skywreck Cache:** the ship's chest uses its own loot table, with iron, gold, prismarine, phantom membranes, a nautilus shell, rare pearls and a small chance of an enchanted golden apple. It also contains a custom-named chart.
+- **Tempest Leviathan:** a giant flying boss with 150 health, armour, a blue segmented boss bar, custom model and animations. It guards the skywreck during the storm. Its electric discharge lifts and slows targets; at around half health it enrages, speeds up and becomes harder to damage.
+- Defeating the Leviathan drops one or two **Tempest Cores**, prismarine shards and a rare Heart of the Sea. New challenge advancements track discovering the skywreck, surviving the cyclone and defeating the boss.
+- The Leviathan is not part of ordinary mob spawning; it appears as the centrepiece of this rare storm encounter.
+
+The event uses the Overworld's shared thunderstorm and day cycle, so everyone on the server experiences the same cyclone and floating wreck.
+
+
+### Relics that actually do something (1.9.0)
+The rare trophies from Hollow Echoes bosses are active tools, not inventory decorations.
+- **Keel Heart:** right-click for 45 seconds of Water Breathing, 30 seconds of Dolphin's Grace, a brief defensive burst, and a knockback wave that damages nearby hostiles. 90-second cooldown.
+- **Storm Pearl:** aim at a point up to 28 blocks away to call a lightning strike. Nearby hostile mobs take damage, glow and briefly float. 45-second cooldown.
+- **Star Fragment:** call a small starburst at your aim point. It burns, damages and throws back nearby hostile mobs. 60-second cooldown.
+- **Tempest Core:** create a short-range vortex in front of you. It pulls nearby hostiles and dropped items inward while granting brief protection from falls. 100-second cooldown.
+- **Tuning Fork:** right-click searches the nearest target within its range. Shift+right-click changes modes: ores, treasure containers/spawners, or hostile creatures. It reports the target, distance and compass direction, only checking already-loaded chunks.
+
+### Living oddities (1.9.0)
+- **War Pig:** an unusual hostile pig with a crossbow. It shoots arrows at monsters and players who provoke it, and can build small oak-fence barricades while fighting. Its combat structures are limited so one pig cannot cover an entire biome.
+- **Barter Zombie:** a rare night trader wearing a leather helmet. It accepts rotten flesh, gold ingots or emeralds and makes up to four trades before closing its stall. It can trade basic resources, arrows and occasional rarer goods.
+- **Walking Boat:** an ordinary-looking wooden boat with four little legs. It wanders along beaches, hops over the sand, avoids players and drops planks and sticks when defeated.
+
+### Visual and sound pass (1.9.0)
+- Cross-model plants, thorns and soft travel blocks now use dedicated cutout render layers so transparent pixels remain transparent instead of appearing as opaque squares.
+- The Rubber Chicken has its own registered squeak sound event and can summon a flock. The current bundled OGG is an original synthesized squeak rather than the CC0 web recording; the sound is deliberately short so it does not dominate multiplayer audio.
+
+
+## 2.0.0 — Full Oddities Overhaul
+
+The mod now makes its small mechanics more readable and useful, and lets ordinary vanilla objects misbehave.
+
+### Better transparency
+- Cross-model plants, mushrooms and thorns retain their cutout render pass, so fully transparent pixels stay invisible without blending the whole plant.
+- The camp lantern uses a translucent render pass for its half-transparent glass instead of the binary cutout pass. The glass can now show the world through its soft alpha pixels.
+
+### Four-mode Resonant Tuning Fork
+Hold Shift and right-click to cycle through four clearly named modes:
+1. **Ores:** resonant and vanilla ores, ancient debris and budding amethyst.
+2. **Treasure:** spawners, chests, barrels and ender chests.
+3. **Hostiles:** the nearest hostile mob.
+4. **Oddities:** any Hollow Echoes creature and ordinary vanilla boats.
+
+Right-click searches the active mode and reports the target, approximate distance and compass direction. A silence message names the active mode instead of incorrectly claiming that there is no ore.
+
+### Oracle and rubber chicken
+- The Pocket Oracle keeps its nine outcomes and the chicken-rain outcome now creates up to 20 chickens, respecting the local population limit.
+- The Rubber Chicken produces a short, dedicated squeaky-toy sound and brings up to 20 real chickens. A 64-chicken local cap and 90-second cooldown prevent unlimited entity spam.
+
+### Boss relics have active abilities
+- **Keel Heart:** grants brief water-breathing and swimming buffs, then sends a defensive tide pulse that knocks hostile mobs away.
+- **Storm Pearl:** calls a targeted lightning strike within line of sight and briefly lifts and marks hostile targets.
+- **Star Fragment:** detonates a starburst at the aimed location, burning and knocking back nearby hostiles.
+- **Tempest Core:** forms a short-lived vortex ahead that draws in creatures and dropped items while granting the user brief slow falling and protection.
+
+Each relic displays its effect and cooldown in its tooltip and can be reused after its cooldown.
+
+### Odd creatures and vanilla behaviour
+- **War Pig:** builds a limited number of oak-fence barricades when threatened and fires arrows at hostile targets.
+- **Barter Zombie:** a wandering merchant that does not burn in sunlight. It trades rotten flesh, gold and emeralds for resources, with four deals per merchant.
+- **Walking Boat:** the separate four-legged boat creature still prowls beaches.
+- **Ordinary empty boats:** vanilla boats and chest boats left on sand, gravel or other dry coastal ground occasionally hop and drift toward nearby water. They stop hopping whenever they have a passenger.
+
+### Asset repairs
+Replaced malformed creature texture files and the previously damaged Rubber Chicken OGG with validated assets. The toy squeak bundled with this release is a compact custom sound effect; it is not misrepresented as the online recording.
+
+
+### More vanilla chaos (1.9.0)
+- **Abandoned vanilla boats:** empty boats left on sand, gravel, grass, stone or snow-covered shores occasionally hop and scoot across the beach. Boats in water or carrying passengers behave normally.
+- **Rubber Chicken:** its own short toy squeak sound summons up to twenty chickens around the player. A nearby population cap avoids flooding a server with hundreds of entities.
+- **Pocket Oracle:** one of nine outcomes, including a twenty-chicken rain, with a clear message and a 30-second cooldown.
+- **Tuning Fork:** right-click searches the nearest ore, treasure container/spawner, or hostile mob depending on its mode. Shift+right-click changes modes; the result includes a name, distance and direction. It checks loaded chunks only.
+- **War Pig:** hostile crossbow pig that shoots during combat and builds a limited number of small oak-fence barricades.
+- **Barter Zombie:** a rare night trader with a leather helmet. It accepts rotten flesh, gold or emeralds for up to four deals.
+- **Keel Heart, Storm Pearl, Star Fragment and Tempest Core** now have separate active abilities with cooldowns.
+- Plant, thorn, bedroll and lantern textures use dedicated cutout rendering so transparent pixels do not turn into opaque squares.
+
+The bundled Rubber Chicken squeak is a short original synthesized toy sound; no third-party recording is redistributed.

@@ -22,11 +22,13 @@ public final class ModItems {
     public static final RegistryObject<Item> ECHO_SHARD = ITEMS.register("echo_shard", () ->
             new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> KEEL_HEART = ITEMS.register("keel_heart", () ->
-            new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
+            new KeelHeartItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> STORM_PEARL = ITEMS.register("storm_pearl", () ->
-            new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+            new StormPearlItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> STAR_FRAGMENT = ITEMS.register("star_fragment", () ->
-            new Item(new Item.Properties().stacksTo(32).rarity(Rarity.UNCOMMON)));
+            new StarFragmentItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> TEMPEST_CORE = ITEMS.register("tempest_core", () ->
+            new TempestCoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("tuning_fork", () ->
             new TuningForkItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> ECHO_LAMP = ITEMS.register("echo_lamp", () ->
@@ -80,6 +82,14 @@ public final class ModItems {
             new ForgeSpawnEggItem(ModEntities.KEELWALKER, 0x59402F, 0x4FA3A1, new Item.Properties()));
     public static final RegistryObject<Item> SKY_MANTA_SPAWN_EGG = ITEMS.register("sky_manta_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.SKY_MANTA, 0x252A69, 0x5EF3DE, new Item.Properties()));
+    public static final RegistryObject<Item> TEMPEST_LEVIATHAN_SPAWN_EGG = ITEMS.register("tempest_leviathan_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.TEMPEST_LEVIATHAN, 0x203D5D, 0x81E0D4, new Item.Properties()));
+    public static final RegistryObject<Item> WAR_PIG_SPAWN_EGG = ITEMS.register("war_pig_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.WAR_PIG, 0x9B5B4C, 0x49312D, new Item.Properties()));
+    public static final RegistryObject<Item> BARTER_ZOMBIE_SPAWN_EGG = ITEMS.register("barter_zombie_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.BARTER_ZOMBIE, 0x567D62, 0xB18B43, new Item.Properties()));
+    public static final RegistryObject<Item> WALKING_BOAT_SPAWN_EGG = ITEMS.register("walking_boat_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.WALKING_BOAT, 0x8B542E, 0xD6A75A, new Item.Properties()));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder().nutrition(2).saturationMod(0.3F)

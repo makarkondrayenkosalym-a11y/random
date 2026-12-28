@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#hollowechoes:walking_boat_coasts",
+  "spawners": [
+    {
+      "type": "hollowechoes:walking_boat",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

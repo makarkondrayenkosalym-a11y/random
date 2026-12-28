@@ -1,0 +1,17 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "minecraft:heart_of_the_sea"},
+    "title": {"translate": "advancements.hollowechoes.tempest_survivor.title"},
+    "description": {"translate": "advancements.hollowechoes.tempest_survivor.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": -1.0,
+    "y": -6.0
+  },
+  "criteria": {"survived": {"trigger": "minecraft:impossible"}},
+  "requirements": [["survived"]],
+  "rewards": {"experience": 100}
+}

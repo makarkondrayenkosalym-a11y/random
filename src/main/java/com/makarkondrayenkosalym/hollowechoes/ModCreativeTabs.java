@@ -35,6 +35,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.PANTRY_THIEF_SPAWN_EGG.get());
                         output.accept(ModItems.KEELWALKER_SPAWN_EGG.get());
                         output.accept(ModItems.SKY_MANTA_SPAWN_EGG.get());
+                        output.accept(ModItems.TEMPEST_LEVIATHAN_SPAWN_EGG.get());
+                        output.accept(ModItems.WAR_PIG_SPAWN_EGG.get());
+                        output.accept(ModItems.BARTER_ZOMBIE_SPAWN_EGG.get());
+                        output.accept(ModItems.WALKING_BOAT_SPAWN_EGG.get());
                     }).build());
 
     public static final RegistryObject<CreativeModeTab> HOLLOW_ECHOES_ITEMS =
@@ -46,6 +50,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.KEEL_HEART.get());
                         output.accept(ModItems.STORM_PEARL.get());
                         output.accept(ModItems.STAR_FRAGMENT.get());
+                        output.accept(ModItems.TEMPEST_CORE.get());
                         output.accept(ModItems.TUNING_FORK.get());
                         output.accept(ModItems.MINT_INFUSION.get());
                         output.accept(ModItems.SUNROOT_TONIC.get());
