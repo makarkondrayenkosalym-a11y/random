@@ -38,18 +38,16 @@ public final class ModBlocks {
                             .lightLevel(state -> 12)
             ));
 
-    // Wild herbs are real placeable blocks: gather them in their native biomes,
-    // or replant them as small garden decorations near home.
     public static final RegistryObject<Block> WILD_MINT = BLOCKS.register("wild_mint", () ->
-            new WildHerbBlock(MobEffects.MOVEMENT_SPEED, 8, false,
+            new WildHerbBlock(MobEffects.MOVEMENT_SPEED, 8, false, false,
                     BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
     public static final RegistryObject<Block> SUNROOT_BLOOM = BLOCKS.register("sunroot_bloom", () ->
-            new WildHerbBlock(MobEffects.FIRE_RESISTANCE, 6, true,
+            new WildHerbBlock(MobEffects.FIRE_RESISTANCE, 6, true, false,
                     BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
     public static final RegistryObject<Block> FROSTCAP = BLOCKS.register("frostcap", () ->
-            new WildHerbBlock(MobEffects.NIGHT_VISION, 6, false,
+            new WildHerbBlock(MobEffects.NIGHT_VISION, 6, false, true,
                     BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
     private ModBlocks() {

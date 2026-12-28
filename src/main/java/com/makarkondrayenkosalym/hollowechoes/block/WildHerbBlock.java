@@ -10,16 +10,19 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class WildHerbBlock extends FlowerBlock {
     private final boolean acceptsSand;
+    private final boolean acceptsSnow;
 
     public WildHerbBlock(MobEffect touchEffect, int effectSeconds, boolean acceptsSand,
-                         BlockBehaviour.Properties properties) {
+                         boolean acceptsSnow, BlockBehaviour.Properties properties) {
         super(touchEffect, effectSeconds, properties);
         this.acceptsSand = acceptsSand;
+        this.acceptsSnow = acceptsSnow;
     }
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return super.mayPlaceOn(state, level, pos)
-                || (acceptsSand && (state.is(Blocks.SAND) || state.is(Blocks.RED_SAND)));
+        boolean sandyGround = acceptsSand && (state.is(Blocks.SAND) || state.is(Blocks.RED_SAND));
+        boolean snowyGround = acceptsSnow && (state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK));
+        return super.mayPlaceOn(state, level, pos) || sandyGround || snowyGround;
     }
 }
