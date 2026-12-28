@@ -99,6 +99,31 @@ public final class BarterZombieEntity extends Zombie {
                 default -> new ItemStack(Items.GOLD_INGOT, 3);
             };
             tradeKey = "message.hollowechoes.barter_zombie.emerald";
+        } else if (offer.is(Items.COPPER_INGOT)) {
+            int roll = this.getRandom().nextInt(3);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(Items.IRON_NUGGET, 4 + this.getRandom().nextInt(3));
+                case 1 -> new ItemStack(Items.ARROW, 6);
+                default -> new ItemStack(Items.COOKED_PORKCHOP, 2);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.copper";
+        } else if (offer.is(Items.AMETHYST_SHARD)) {
+            int roll = this.getRandom().nextInt(4);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(ModItems.ECHO_SHARD.get(), 1);
+                case 1 -> new ItemStack(Items.GLOWSTONE_DUST, 2);
+                case 2 -> new ItemStack(Items.GOLD_NUGGET, 3);
+                default -> new ItemStack(Items.PHANTOM_MEMBRANE, 1);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.amethyst";
+        } else if (offer.is(Items.IRON_INGOT)) {
+            int roll = this.getRandom().nextInt(3);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(Items.ARROW, 8);
+                case 1 -> new ItemStack(Items.BREAD, 2);
+                default -> new ItemStack(Items.GOLD_NUGGET, 4);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.iron";
         } else {
             player.displayClientMessage(Component.translatable("message.hollowechoes.barter_zombie.offer")
                     .withStyle(ChatFormatting.YELLOW), true);
