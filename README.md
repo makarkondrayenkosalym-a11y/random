@@ -165,4 +165,4 @@ Replaced malformed creature texture files and the previously damaged Rubber Chic
 - **Keel Heart, Storm Pearl, Star Fragment and Tempest Core** now have separate active abilities with cooldowns.
 - Plant, thorn, bedroll and lantern textures use dedicated cutout rendering so transparent pixels do not turn into opaque squares.
 
-The bundled rubber-chicken squeak is a short original synthesized toy sound. A web-listed CC0 sample was found during research, but the actual sample was not bundled because its downloadable audio file could not be retrieved and validated here.
+The bundled Rubber Chicken squeak is a short original synthesized toy sound; no third-party recording is redistributed.
