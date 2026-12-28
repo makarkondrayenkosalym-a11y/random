@@ -186,7 +186,7 @@
   "message.hollowechoes.star_fragment_activated": "THE STAR FRAGMENT ERUPTS! Your enemies are burning.",
   "message.hollowechoes.tempest_core_activated": "THE TEMPEST CORE HAS FORMED A VORTEX!",
   "event.hollowechoes.war_pig_builds": "THE PIG IS BUILDING COVER! AND IT'S SHOOTING ARROWS?!",
-  "message.hollowechoes.barter_zombie.offer": "The Barter Zombie accepts rotten flesh, gold, emeralds, copper, amethyst or iron.",
+  "message.hollowechoes.barter_zombie.offer": "The zombie trader accepts rotten flesh, gold, emeralds, copper, amethyst or iron.",
   "message.hollowechoes.barter_zombie.finished": "No more deals. The Barter Zombie has closed its stall.",
   "message.hollowechoes.barter_zombie.rotten_flesh": "Traded for %1$s %2$s.",
   "message.hollowechoes.barter_zombie.gold": "Gold exchanged for %1$s %2$s.",
@@ -248,5 +248,16 @@
   "message.hollowechoes.april_box.gravity": "Gravity took a day off. Creatures bouncing: %1$s.",
   "message.hollowechoes.april_box.sugar": "SUGAR OVERLOAD! Mobs given a speed boost: %1$s.",
   "advancements.hollowechoes.april_fools.title": "THAT'S NOT A BUG",
-  "advancements.hollowechoes.april_fools.description": "Trigger an April Fools prank or survive a world anomaly."
+  "advancements.hollowechoes.april_fools.description": "Trigger an April Fools prank or survive a world anomaly.",
+  "entity.hollowechoes.guard_pig": "Guard Pig",
+  "entity.hollowechoes.gardener_cow": "Gardener Cow",
+  "event.hollowechoes.guard_pig_builds": "THE PIG IS BUILDING A FENCE! Stay behind it!",
+  "message.hollowechoes.gardener_cow.planted": "The cow planted a new crop for you!",
+  "message.hollowechoes.gardener_cow.say.0": "The cow moos: \"I did a little work in your garden.\"",
+  "message.hollowechoes.gardener_cow.say.1": "The cow moos: \"Good soil. Could use a little manure, though.\"",
+  "message.hollowechoes.gardener_cow.say.2": "The cow moos: \"Watch the crops, two-legs. Don't trample them.\"",
+  "message.hollowechoes.gardener_cow.say.3": "The cow moos: \"Moo. That means the carrots need watering.\"",
+  "message.hollowechoes.gardener_cow.say.4": "The cow moos: \"I'd plant wheat, but I have hooves.\"",
+  "message.hollowechoes.gardener_cow.say.5": "The cow moos: \"Payment is hay. No questions.\"",
+  "message.hollowechoes.wolf_warning": "Your wolf senses danger nearby!"
 }
