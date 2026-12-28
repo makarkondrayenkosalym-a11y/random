@@ -17,6 +17,8 @@ public final class CreativeTabEvents {
             event.accept(ModItems.ECHO_SHARD.get());
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.TUNING_FORK.get());
+            event.accept(ModItems.ODD_OMEN.get());
+            event.accept(ModItems.RUBBER_CHICKEN.get());
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModItems.ECHO_ORE.get());
             event.accept(ModItems.DEEPSLATE_ECHO_ORE.get());

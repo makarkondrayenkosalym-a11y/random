@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {"item": "hollowechoes:rubber_chicken"},
+    "title": {"translate": "advancements.hollowechoes.first_rubber_chicken.title"},
+    "description": {"translate": "advancements.hollowechoes.first_rubber_chicken.description"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "found_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["hollowechoes:rubber_chicken"]}]}
+    }
+  },
+  "requirements": [["found_chicken"]]
+}

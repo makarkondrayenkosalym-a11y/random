@@ -28,6 +28,12 @@ A compact travel loop for players who explore far from their base.
 - **Camp Lantern:** right-click it with coal or charcoal to light it. It emits light level 14 for five minutes, then burns out. It cannot be refuelled while already burning.
 - **Trail Ration:** craft cooked beef, bread and wild mint into a filling meal (8 hunger points).
 
+### Questionable curios
+A tiny collection of harmless oddities for players who enjoy unpredictable tools.
+- **Pocket Oracle:** craft it from an Echo Shard, amethyst and a bone. Right-click for one of eight short omens: a brief buff, a brief nuisance, or absolutely nothing. It never consumes itself and has a 25-second cooldown.
+- **Rubber Chicken:** craft it from a feather, leather, yellow wool and string. Its ridiculous squawk calls living chickens within 16 blocks toward you. It has a 35-second cooldown and does not consume itself.
+- Both curios have their own pixel-art item textures and discovery advancements.
+
 ### Build
 Run `gradle --no-daemon clean build` with Java 17 and Gradle 8.8. The GitHub Actions workflow builds the mod on pushes and pull requests and uploads the JAR as an artifact.
 
