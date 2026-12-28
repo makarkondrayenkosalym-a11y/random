@@ -15,6 +15,16 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Bat;
+import net.minecraft.world.entity.animal.Frog;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -37,7 +47,17 @@ public final class OddOmenItem extends Item {
             "message.hollowechoes.oracle.slowness",
             "message.hollowechoes.oracle.night_vision",
             "message.hollowechoes.oracle.weakness",
-            "message.hollowechoes.oracle.chicken_rain"
+            "message.hollowechoes.oracle.chicken_rain",
+            "message.hollowechoes.oracle.bat_party",
+            "message.hollowechoes.oracle.frog_parade",
+            "message.hollowechoes.oracle.rainbow_sheep",
+            "message.hollowechoes.oracle.pig_parade",
+            "message.hollowechoes.oracle.potato_rain",
+            "message.hollowechoes.oracle.mob_glow",
+            "message.hollowechoes.oracle.gravity_hiccup",
+            "message.hollowechoes.oracle.hostile_updraft",
+            "message.hollowechoes.oracle.mob_parade",
+            "message.hollowechoes.oracle.emerald_hiccup"
     };
 
     public OddOmenItem(Properties properties) {
@@ -80,6 +100,75 @@ public final class OddOmenItem extends Item {
                         player.displayClientMessage(Component.translatable("message.hollowechoes.oracle.chickens_blocked")
                                 .withStyle(ChatFormatting.GRAY), true);
                     }
+                }
+                case 10 -> {
+                    int spawned = spawnMobParty(serverLevel, player, EntityType.BAT, 8, true, false);
+                    reportSummon(player, "message.hollowechoes.oracle.bats_arrived", spawned);
+                }
+                case 11 -> {
+                    int spawned = spawnMobParty(serverLevel, player, EntityType.FROG, 6, false, false);
+                    reportSummon(player, "message.hollowechoes.oracle.frogs_arrived", spawned);
+                }
+                case 12 -> {
+                    int spawned = spawnMobParty(serverLevel, player, EntityType.SHEEP, 4, false, true);
+                    reportSummon(player, "message.hollowechoes.oracle.sheep_arrived", spawned);
+                }
+                case 13 -> {
+                    int spawned = spawnMobParty(serverLevel, player, EntityType.PIG, 4, false, false);
+                    reportSummon(player, "message.hollowechoes.oracle.pigs_arrived", spawned);
+                }
+                case 14 -> {
+                    int dropped = dropPotatoRain(serverLevel, player);
+                    player.displayClientMessage(Component.translatable(
+                            "message.hollowechoes.oracle.potatoes_arrived", dropped)
+                            .withStyle(ChatFormatting.GOLD), true);
+                }
+                case 15 -> {
+                    int affected = 0;
+                    for (Mob mob : serverLevel.getEntitiesOfClass(Mob.class,
+                            player.getBoundingBox().inflate(24.0D), Mob::isAlive)) {
+                        mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 12, 0));
+                        affected++;
+                    }
+                    player.displayClientMessage(Component.translatable(
+                            "message.hollowechoes.oracle.glowing_mobs", affected)
+                            .withStyle(ChatFormatting.AQUA), true);
+                }
+                case 16 -> {
+                    player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 12, 1));
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 12, 0));
+                }
+                case 17 -> {
+                    int affected = 0;
+                    for (Mob mob : serverLevel.getEntitiesOfClass(Mob.class,
+                            player.getBoundingBox().inflate(18.0D, 10.0D, 18.0D),
+                            candidate -> candidate.isAlive() && candidate instanceof net.minecraft.world.entity.monster.Enemy)) {
+                        mob.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 20 * 3, 0));
+                        affected++;
+                    }
+                    player.displayClientMessage(Component.translatable(
+                            "message.hollowechoes.oracle.hostiles_lifted", affected)
+                            .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                }
+                case 18 -> {
+                    int affected = 0;
+                    for (Mob mob : serverLevel.getEntitiesOfClass(Mob.class,
+                            player.getBoundingBox().inflate(20.0D), candidate ->
+                                    candidate.isAlive() && !(candidate instanceof net.minecraft.world.entity.monster.Enemy))) {
+                        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 10, 1));
+                        affected++;
+                    }
+                    player.displayClientMessage(Component.translatable(
+                            "message.hollowechoes.oracle.critters_racing", affected)
+                            .withStyle(ChatFormatting.GREEN), true);
+                }
+                case 19 -> {
+                    ItemEntity emerald = new ItemEntity(serverLevel, player.getX(), player.getY() + 1.4D,
+                            player.getZ(), new net.minecraft.world.item.ItemStack(Items.EMERALD,
+                            1 + serverLevel.random.nextInt(3)));
+                    emerald.setDeltaMovement((serverLevel.random.nextDouble() - 0.5D) * 0.2D,
+                            0.18D, (serverLevel.random.nextDouble() - 0.5D) * 0.2D);
+                    serverLevel.addFreshEntity(emerald);
                 }
                 default -> {
                 }
@@ -135,6 +224,75 @@ public final class OddOmenItem extends Item {
             }
         }
         return spawned;
+    }
+
+    private static void reportSummon(Player player, String messageKey, int spawned) {
+        player.displayClientMessage(Component.translatable(messageKey, spawned)
+                .withStyle(spawned > 0 ? ChatFormatting.GREEN : ChatFormatting.GRAY), true);
+    }
+
+    private static int spawnMobParty(ServerLevel level, Player player, EntityType<? extends Mob> type,
+                                     int count, boolean airborne, boolean prismSheep) {
+        int nearby = level.getEntitiesOfClass(Mob.class,
+                player.getBoundingBox().inflate(28.0D, 14.0D, 28.0D), Mob::isAlive).size();
+        int allowance = Math.max(0, 56 - nearby);
+        int spawned = 0;
+        for (int i = 0; i < Math.min(count, allowance); i++) {
+            BlockPos feet = findSafeGround(level, player.blockPosition(), airborne);
+            if (feet == null) break;
+            Mob mob = type.create(level);
+            if (mob == null) continue;
+            int y = feet.getY() + (airborne ? 2 : 0);
+            mob.moveTo(feet.getX() + 0.5D, y, feet.getZ() + 0.5D,
+                    level.random.nextFloat() * 360.0F, 0.0F);
+            if (prismSheep && mob instanceof Sheep sheep) {
+                sheep.setColor(DyeColor.values()[level.random.nextInt(DyeColor.values().length)]);
+                sheep.setCustomName(Component.translatable("entity.hollowechoes.prism_sheep"));
+                sheep.setCustomNameVisible(true);
+                sheep.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0));
+            }
+            mob.setDeltaMovement((level.random.nextDouble() - 0.5D) * 0.24D,
+                    airborne ? 0.06D : 0.12D,
+                    (level.random.nextDouble() - 0.5D) * 0.24D);
+            if (level.addFreshEntity(mob)) spawned++;
+        }
+        return spawned;
+    }
+
+    private static BlockPos findSafeGround(ServerLevel level, BlockPos center, boolean airborne) {
+        for (int attempt = 0; attempt < 20; attempt++) {
+            double angle = level.random.nextDouble() * Math.PI * 2.0D;
+            int radius = 3 + level.random.nextInt(8);
+            int x = center.getX() + (int) Math.round(Math.cos(angle) * radius);
+            int z = center.getZ() + (int) Math.round(Math.sin(angle) * radius);
+            BlockPos probe = new BlockPos(x, center.getY(), z);
+            if (!level.hasChunkAt(probe)) continue;
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            int offset = airborne ? 2 : 0;
+            BlockPos feet = new BlockPos(x, y + offset, z);
+            if (y < level.getMinBuildHeight() + 1 || y >= level.getMaxBuildHeight() - 4
+                    || !level.isEmptyBlock(feet) || !level.isEmptyBlock(feet.above())
+                    || (airborne && !level.isEmptyBlock(feet.above(2)))
+                    || !level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)) {
+                continue;
+            }
+            return feet;
+        }
+        return null;
+    }
+
+    private static int dropPotatoRain(ServerLevel level, Player player) {
+        int dropped = 0;
+        for (int i = 0; i < 12; i++) {
+            double x = player.getX() + (level.random.nextDouble() - 0.5D) * 7.0D;
+            double z = player.getZ() + (level.random.nextDouble() - 0.5D) * 7.0D;
+            ItemEntity potato = new ItemEntity(level, x, player.getY() + 5.0D + level.random.nextDouble() * 2.0D,
+                    z, new net.minecraft.world.item.ItemStack(Items.BAKED_POTATO));
+            potato.setDeltaMovement((level.random.nextDouble() - 0.5D) * 0.12D,
+                    -0.12D, (level.random.nextDouble() - 0.5D) * 0.12D);
+            if (level.addFreshEntity(potato)) dropped++;
+        }
+        return dropped;
     }
 
     @Override
