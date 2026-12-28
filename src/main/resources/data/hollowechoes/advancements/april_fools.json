@@ -1,0 +1,23 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {
+      "item": "hollowechoes:april_fools_box"
+    },
+    "title": {
+      "translate": "advancements.hollowechoes.april_fools.title"
+    },
+    "description": {
+      "translate": "advancements.hollowechoes.april_fools.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "prank": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
