@@ -279,5 +279,14 @@
   "message.hollowechoes.cow_launch": "МУУ-РАКЕТА! Корова успешно взлетела.",
   "message.hollowechoes.sheep_stampede": "ОВЕЧЬЯ ПАНИКА! Шерстяное безумие распространяется.",
   "message.hollowechoes.chicken_rocket": "Курица официально отказалась подчиняться гравитации.",
-  "message.hollowechoes.goat_counter": "Козёл отправил жалобу лбом."
+  "message.hollowechoes.goat_counter": "Козёл отправил жалобу лбом.",
+  "event.hollowechoes.reality_glitch.begins": "ОШИБКА РЕАЛЬНОСТИ: %1$s",
+  "event.hollowechoes.reality_glitch.ends": "Реальность нехотя вернулась к прежнему, менее сломанному состоянию.",
+  "event.hollowechoes.reality_glitch.name.0": "Рулетка хотбара",
+  "event.hollowechoes.reality_glitch.name.1": "Гравитационное чихание",
+  "event.hollowechoes.reality_glitch.name.2": "Восстание предметов",
+  "event.hollowechoes.reality_glitch.name.3": "Пол — батут",
+  "event.hollowechoes.reality_glitch.name.4": "Эхо блоков",
+  "event.hollowechoes.reality_glitch.name.5": "Мобный сбой",
+  "event.hollowechoes.reality_glitch.name.6": "Камера живёт своей жизнью"
 }
