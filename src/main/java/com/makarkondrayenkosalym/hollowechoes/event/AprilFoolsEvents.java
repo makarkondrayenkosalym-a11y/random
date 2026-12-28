@@ -196,15 +196,16 @@ public final class AprilFoolsEvents {
                 continue;
             }
 
-            BlockState log = switch (level.random.nextInt(3)) {
+            int treeStyle = level.random.nextInt(3);
+            BlockState log = switch (treeStyle) {
                 case 0 -> Blocks.OAK_LOG.defaultBlockState();
                 case 1 -> Blocks.BIRCH_LOG.defaultBlockState();
                 default -> Blocks.DARK_OAK_LOG.defaultBlockState();
             };
-            BlockState leaves = switch (log.getBlock().toString()) {
-                case "Block{minecraft:birch_log}" -> Blocks.BIRCH_LEAVES.defaultBlockState();
-                case "Block{minecraft:dark_oak_log}" -> Blocks.DARK_OAK_LEAVES.defaultBlockState();
-                default -> Blocks.OAK_LEAVES.defaultBlockState();
+            BlockState leaves = switch (treeStyle) {
+                case 0 -> Blocks.OAK_LEAVES.defaultBlockState();
+                case 1 -> Blocks.BIRCH_LEAVES.defaultBlockState();
+                default -> Blocks.DARK_OAK_LEAVES.defaultBlockState();
             };
             leaves = leaves.setValue(LeavesBlock.PERSISTENT, true);
 
