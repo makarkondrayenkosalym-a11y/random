@@ -27,6 +27,8 @@ public final class ModItems {
             new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> STAR_FRAGMENT = ITEMS.register("star_fragment", () ->
             new Item(new Item.Properties().stacksTo(32).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> TEMPEST_CORE = ITEMS.register("tempest_core", () ->
+            new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("tuning_fork", () ->
             new TuningForkItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> ECHO_LAMP = ITEMS.register("echo_lamp", () ->
@@ -80,6 +82,8 @@ public final class ModItems {
             new ForgeSpawnEggItem(ModEntities.KEELWALKER, 0x59402F, 0x4FA3A1, new Item.Properties()));
     public static final RegistryObject<Item> SKY_MANTA_SPAWN_EGG = ITEMS.register("sky_manta_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.SKY_MANTA, 0x252A69, 0x5EF3DE, new Item.Properties()));
+    public static final RegistryObject<Item> TEMPEST_LEVIATHAN_SPAWN_EGG = ITEMS.register("tempest_leviathan_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.TEMPEST_LEVIATHAN, 0x203D5D, 0x81E0D4, new Item.Properties()));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder().nutrition(2).saturationMod(0.3F)

@@ -131,5 +131,18 @@
   "advancements.hollowechoes.sky_manta_hunter.title": "Охотник на небесах",
   "advancements.hollowechoes.sky_manta_hunter.description": "Одолейте небесного ската и заберите его грозовую жемчужину.",
   "advancements.hollowechoes.astral_weather.title": "Когда небо падает",
-  "advancements.hollowechoes.astral_weather.description": "Переживите метеоритный дождь до последнего удара."
+  "advancements.hollowechoes.astral_weather.description": "Переживите метеоритный дождь до последнего удара.",
+  "item.hollowechoes.tempest_core": "Ядро бури",
+  "item.hollowechoes.tempest_leviathan_spawn_egg": "Яйцо призыва штормового левиафана",
+  "entity.hollowechoes.tempest_leviathan": "Штормовой левиафан",
+  "event.hollowechoes.tempest_begins": "МОРЕ ВСТАЁТ НА ДЫБЫ! Над океаном закручивается смерч, а из туч выплывает древний левиафан!",
+  "event.hollowechoes.cyclone_warning": "СМЕРЧ ЗАТЯГИВАЕТ ВСЁ ВОКРУГ! Лодки и существа уже теряют управление!",
+  "event.hollowechoes.tempest_fades": "Шторм отступает. Парящий корабль остался висеть над океаном...",
+  "event.hollowechoes.leviathan_enraged": "ЛЕВИАФАН ПРОБУДИЛСЯ ПО-НАСТОЯЩЕМУ! Небо трещит от электричества.",
+  "advancements.hollowechoes.skywreck_found.title": "Корабль, который не упал",
+  "advancements.hollowechoes.skywreck_found.description": "Найдите обломки воздушного корабля, застрявшие высоко над океаном.",
+  "advancements.hollowechoes.tempest_hunter.title": "Гроза повержена",
+  "advancements.hollowechoes.tempest_hunter.description": "Одолейте штормового левиафана — хозяина смерча.",
+  "advancements.hollowechoes.tempest_survivor.title": "Не утонул. Не улетел. Почти.",
+  "advancements.hollowechoes.tempest_survivor.description": "Переживите смерч и его изменчивое притяжение."
 }

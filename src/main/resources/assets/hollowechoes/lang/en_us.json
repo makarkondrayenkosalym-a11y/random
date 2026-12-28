@@ -131,5 +131,18 @@
   "advancements.hollowechoes.sky_manta_hunter.title": "Hunter in the Heavens",
   "advancements.hollowechoes.sky_manta_hunter.description": "Defeat a Sky Manta and claim its Storm Pearl.",
   "advancements.hollowechoes.astral_weather.title": "When the Sky Falls",
-  "advancements.hollowechoes.astral_weather.description": "Survive a meteor shower until the final impact."
+  "advancements.hollowechoes.astral_weather.description": "Survive a meteor shower until the final impact.",
+  "item.hollowechoes.tempest_core": "Tempest Core",
+  "item.hollowechoes.tempest_leviathan_spawn_egg": "Tempest Leviathan Spawn Egg",
+  "entity.hollowechoes.tempest_leviathan": "Tempest Leviathan",
+  "event.hollowechoes.tempest_begins": "THE SEA RISES! A cyclone twists over the ocean, and an ancient leviathan emerges from the clouds!",
+  "event.hollowechoes.cyclone_warning": "THE CYCLONE IS PULLING EVERYTHING IN! Boats and creatures are losing control!",
+  "event.hollowechoes.tempest_fades": "The storm retreats. The floating wreck remains suspended above the ocean...",
+  "event.hollowechoes.leviathan_enraged": "THE LEVIATHAN IS FULLY AWAKE! The sky crackles with electricity.",
+  "advancements.hollowechoes.skywreck_found.title": "The Ship That Never Fell",
+  "advancements.hollowechoes.skywreck_found.description": "Discover the remains of an airship stranded high above the ocean.",
+  "advancements.hollowechoes.tempest_hunter.title": "Stormbreaker",
+  "advancements.hollowechoes.tempest_hunter.description": "Defeat the Tempest Leviathan, master of the cyclone.",
+  "advancements.hollowechoes.tempest_survivor.title": "Neither Drowned Nor Airborne",
+  "advancements.hollowechoes.tempest_survivor.description": "Survive the cyclone and its turbulent gravity."
 }

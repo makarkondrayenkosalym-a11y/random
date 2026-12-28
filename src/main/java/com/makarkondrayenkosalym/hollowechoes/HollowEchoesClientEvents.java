@@ -12,6 +12,8 @@ import com.makarkondrayenkosalym.hollowechoes.entity.PantryThiefEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.SandSkitterEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.SkyMantaModel;
 import com.makarkondrayenkosalym.hollowechoes.entity.SkyMantaRenderer;
+import com.makarkondrayenkosalym.hollowechoes.entity.TempestLeviathanModel;
+import com.makarkondrayenkosalym.hollowechoes.entity.TempestLeviathanRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -24,6 +26,7 @@ public final class HollowEchoesClientEvents {
         event.registerLayerDefinition(OddityModel.LAYER_LOCATION, OddityModel::createBodyLayer);
         event.registerLayerDefinition(KeelwalkerModel.LAYER_LOCATION, KeelwalkerModel::createBodyLayer);
         event.registerLayerDefinition(SkyMantaModel.LAYER_LOCATION, SkyMantaModel::createBodyLayer);
+        event.registerLayerDefinition(TempestLeviathanModel.LAYER_LOCATION, TempestLeviathanModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -35,6 +38,7 @@ public final class HollowEchoesClientEvents {
         event.registerEntityRenderer(ModEntities.PANTRY_THIEF.get(), OddityRenderer<PantryThiefEntity>::new);
         event.registerEntityRenderer(ModEntities.KEELWALKER.get(), KeelwalkerRenderer::new);
         event.registerEntityRenderer(ModEntities.SKY_MANTA.get(), SkyMantaRenderer::new);
+        event.registerEntityRenderer(ModEntities.TEMPEST_LEVIATHAN.get(), TempestLeviathanRenderer::new);
     }
 
     private HollowEchoesClientEvents() {

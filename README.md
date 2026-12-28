@@ -84,3 +84,15 @@ MIT. See [LICENSE](LICENSE).
 
 ### 1.8.1 visual hotfix
 - Reworked the Sky Manta's 128×128 UV atlas with distinct dorsal plating, luminous wing veins, membrane panels, fins and bioluminescent tendrils.
+
+
+### Tempest Rising (1.9.0)
+A rare thundering night can turn an ocean into a vertical disaster.
+- **Ocean Cyclone:** during selected thunder nights, a waterspout forms over a nearby ocean. Its rotating wind column pulls in players, boats, dropped items and nearby mobs, lifting them as they spiral inward. Players under a roof are protected from the pull.
+- **The Skywreck:** the cyclone tears a small island out of the clouds and reveals the remains of an old airship: a calcite-and-stone floating island, broken dark-oak deck, snapped mast, torn sail, chains and soul lanterns. The island remains in the world after the storm.
+- **Skywreck Cache:** the ship's chest uses its own loot table, with iron, gold, prismarine, phantom membranes, a nautilus shell, rare pearls and a small chance of an enchanted golden apple. It also contains a custom-named chart.
+- **Tempest Leviathan:** a giant flying boss with 150 health, armour, a blue segmented boss bar, custom model and animations. It guards the skywreck during the storm. Its electric discharge lifts and slows targets; at around half health it enrages, speeds up and becomes harder to damage.
+- Defeating the Leviathan drops one or two **Tempest Cores**, prismarine shards and a rare Heart of the Sea. New challenge advancements track discovering the skywreck, surviving the cyclone and defeating the boss.
+- The Leviathan is not part of ordinary mob spawning; it appears as the centrepiece of this rare storm encounter.
+
+The event uses the Overworld's shared thunderstorm and day cycle, so everyone on the server experiences the same cyclone and floating wreck.
