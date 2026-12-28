@@ -1,0 +1,30 @@
+package com.makarkondrayenkosalym.hollowechoes;
+
+import com.makarkondrayenkosalym.hollowechoes.entity.EchoMiteEntity;
+import com.makarkondrayenkosalym.hollowechoes.entity.LandSquidEntity;
+import com.makarkondrayenkosalym.hollowechoes.entity.ModEntities;
+import com.makarkondrayenkosalym.hollowechoes.entity.OddityModel;
+import com.makarkondrayenkosalym.hollowechoes.entity.OddityRenderer;
+import com.makarkondrayenkosalym.hollowechoes.entity.SandSkitterEntity;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = HollowEchoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class HollowEchoesClientEvents {
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(OddityModel.LAYER_LOCATION, OddityModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.LAND_SQUID.get(), OddityRenderer<LandSquidEntity>::new);
+        event.registerEntityRenderer(ModEntities.SAND_SKITTER.get(), OddityRenderer<SandSkitterEntity>::new);
+        event.registerEntityRenderer(ModEntities.ECHO_MITE.get(), OddityRenderer<EchoMiteEntity>::new);
+    }
+
+    private HollowEchoesClientEvents() {
+    }
+}

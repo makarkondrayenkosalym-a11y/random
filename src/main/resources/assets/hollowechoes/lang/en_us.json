@@ -65,5 +65,16 @@
   "direction.hollowechoes.west": "west",
   "direction.hollowechoes.north_west": "north-west",
   "direction.hollowechoes.north": "north",
-  "direction.hollowechoes.north_east": "north-east"
+  "direction.hollowechoes.north_east": "north-east",
+  "itemGroup.hollowechoes": "Hollow Echoes — Oddities & Perils",
+  "block.hollowechoes.thorn_patch": "Thorn Patch",
+  "item.hollowechoes.thorn_patch": "Thorn Patch",
+  "item.hollowechoes.land_squid_spawn_egg": "Land Squid Spawn Egg",
+  "item.hollowechoes.sand_skitter_spawn_egg": "Sand Skitter Spawn Egg",
+  "item.hollowechoes.echo_mite_spawn_egg": "Echo Mite Spawn Egg",
+  "entity.hollowechoes.land_squid": "Land Squid",
+  "entity.hollowechoes.sand_skitter": "Sand Skitter",
+  "entity.hollowechoes.echo_mite": "Echo Mite",
+  "advancements.hollowechoes.first_oddity.title": "The World Got Worse",
+  "advancements.hollowechoes.first_oddity.description": "Defeat one of Hollow Echoes' strange creatures for the first time."
 }

@@ -65,5 +65,16 @@
   "direction.hollowechoes.west": "западу",
   "direction.hollowechoes.north_west": "северо-западу",
   "direction.hollowechoes.north": "северу",
-  "direction.hollowechoes.north_east": "северо-востоку"
+  "direction.hollowechoes.north_east": "северо-востоку",
+  "itemGroup.hollowechoes": "Hollow Echoes — Странности и опасности",
+  "block.hollowechoes.thorn_patch": "Колючие заросли",
+  "item.hollowechoes.thorn_patch": "Колючие заросли",
+  "item.hollowechoes.land_squid_spawn_egg": "Яйцо призыва сухопутного спрута",
+  "item.hollowechoes.sand_skitter_spawn_egg": "Яйцо призыва песчаного шипогрыза",
+  "item.hollowechoes.echo_mite_spawn_egg": "Яйцо призыва пещерного эхоклеща",
+  "entity.hollowechoes.land_squid": "Сухопутный спрут",
+  "entity.hollowechoes.sand_skitter": "Песчаный шипогрыз",
+  "entity.hollowechoes.echo_mite": "Пещерный эхоклещ",
+  "advancements.hollowechoes.first_oddity.title": "Мир стал хуже",
+  "advancements.hollowechoes.first_oddity.description": "Впервые победите одно из странных существ Hollow Echoes."
 }

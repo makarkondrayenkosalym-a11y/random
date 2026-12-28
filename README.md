@@ -39,3 +39,15 @@ Run `gradle --no-daemon clean build` with Java 17 and Gradle 8.8. The GitHub Act
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+### Oddity survival (1.4.0)
+The Overworld is no longer quite as safe after dark.
+- **Land Squid:** a small, fast land predator that spawns in coastal, wooded and grassy biomes at night. Its slap briefly blinds and weakens you.
+- **Sand Skitter:** a spiny desert hunter that leaps toward targets and leaves poison and slowness after a bite.
+- **Echo Mite:** a tiny cave predator that can spawn below Y=48. Its bite causes hunger and disorientation.
+- **Thorn Patch:** naturally generates in deserts, badlands and savannas. Crossing it hurts and slows living creatures. It can be broken and replanted.
+- The three creatures have different health, speed, attack strength, sounds, loot and spawn eggs.
+
+### Dedicated creative tab
+All Hollow Echoes blocks, plants, food, tools, curios and creature spawn eggs are now collected in the **Hollow Echoes** tab instead of being scattered across vanilla tabs.
+
