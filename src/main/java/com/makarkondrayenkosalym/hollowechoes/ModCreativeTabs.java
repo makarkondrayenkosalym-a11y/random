@@ -1,0 +1,45 @@
+package com.makarkondrayenkosalym.hollowechoes;
+
+import com.makarkondrayenkosalym.hollowechoes.item.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, HollowEchoes.MOD_ID);
+
+    public static final RegistryObject<CreativeModeTab> HOLLOW_ECHOES =
+            CREATIVE_TABS.register("hollow_echoes", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.hollowechoes"))
+                    .icon(() -> new ItemStack(ModItems.ECHO_SHARD.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.ECHO_SHARD.get());
+                        output.accept(ModItems.TUNING_FORK.get());
+                        output.accept(ModItems.ECHO_ORE.get());
+                        output.accept(ModItems.DEEPSLATE_ECHO_ORE.get());
+                        output.accept(ModItems.ECHO_LAMP.get());
+                        output.accept(ModItems.WILD_MINT.get());
+                        output.accept(ModItems.SUNROOT_BLOOM.get());
+                        output.accept(ModItems.FROSTCAP.get());
+                        output.accept(ModItems.MINT_INFUSION.get());
+                        output.accept(ModItems.SUNROOT_TONIC.get());
+                        output.accept(ModItems.FROSTCAP_BREW.get());
+                        output.accept(ModItems.CAMP_BEDROLL.get());
+                        output.accept(ModItems.CAMP_LANTERN.get());
+                        output.accept(ModItems.TRAIL_RATION.get());
+                        output.accept(ModItems.ODD_OMEN.get());
+                        output.accept(ModItems.RUBBER_CHICKEN.get());
+                        output.accept(ModItems.THORN_PATCH.get());
+                        output.accept(ModItems.LAND_SQUID_SPAWN_EGG.get());
+                        output.accept(ModItems.SAND_SKITTER_SPAWN_EGG.get());
+                        output.accept(ModItems.ECHO_MITE_SPAWN_EGG.get());
+                    })
+                    .build());
+
+    private ModCreativeTabs() {
+    }
+}

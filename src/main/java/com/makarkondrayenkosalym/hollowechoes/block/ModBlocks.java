@@ -61,6 +61,11 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(CampLanternBlock.LIT) ? 14 : 0)));
 
+    public static final RegistryObject<Block> THORN_PATCH = BLOCKS.register("thorn_patch", () ->
+            new ThornPatchBlock(BlockBehaviour.Properties.copy(Blocks.DEAD_BUSH)
+                    .noCollission()
+                    .instabreak()));
+
     private ModBlocks() {
     }
 }

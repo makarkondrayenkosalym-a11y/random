@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hollowechoes:has_thorn_patch",
+  "features": "hollowechoes:thorn_patch",
+  "step": "vegetal_decoration"
+}

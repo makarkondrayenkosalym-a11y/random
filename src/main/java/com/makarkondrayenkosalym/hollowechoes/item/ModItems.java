@@ -2,6 +2,7 @@ package com.makarkondrayenkosalym.hollowechoes.item;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.makarkondrayenkosalym.hollowechoes.block.ModBlocks;
+import com.makarkondrayenkosalym.hollowechoes.entity.ModEntities;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -9,6 +10,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -43,13 +45,14 @@ public final class ModItems {
 
     public static final RegistryObject<Item> CAMP_BEDROLL = ITEMS.register("camp_bedroll", () ->
             new BlockItem(ModBlocks.CAMP_BEDROLL.get(), new Item.Properties()
-                    .stacksTo(1)
-                    .rarity(Rarity.UNCOMMON)));
+                    .stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final RegistryObject<Item> CAMP_LANTERN = ITEMS.register("camp_lantern", () ->
             new BlockItem(ModBlocks.CAMP_LANTERN.get(), new Item.Properties()
-                    .stacksTo(1)
-                    .rarity(Rarity.UNCOMMON)));
+                    .stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final RegistryObject<Item> THORN_PATCH = ITEMS.register("thorn_patch", () ->
+            new BlockItem(ModBlocks.THORN_PATCH.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> MINT_INFUSION = ITEMS.register("mint_infusion", () ->
             herbalDrink(MobEffects.MOVEMENT_SPEED, 25, "tooltip.hollowechoes.mint_infusion"));
@@ -71,13 +74,20 @@ public final class ModItems {
 
     public static final RegistryObject<Item> ODD_OMEN = ITEMS.register("odd_omen", () ->
             new OddOmenItem(new Item.Properties()
-                    .stacksTo(1)
-                    .rarity(Rarity.EPIC)));
+                    .stacksTo(1).rarity(Rarity.EPIC)));
 
     public static final RegistryObject<Item> RUBBER_CHICKEN = ITEMS.register("rubber_chicken", () ->
             new RubberChickenItem(new Item.Properties()
-                    .stacksTo(1)
-                    .rarity(Rarity.RARE)));
+                    .stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final RegistryObject<Item> LAND_SQUID_SPAWN_EGG = ITEMS.register("land_squid_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.LAND_SQUID, 0x7550A7, 0xD5B6E9, new Item.Properties()));
+
+    public static final RegistryObject<Item> SAND_SKITTER_SPAWN_EGG = ITEMS.register("sand_skitter_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.SAND_SKITTER, 0xA65F2E, 0xE3B66F, new Item.Properties()));
+
+    public static final RegistryObject<Item> ECHO_MITE_SPAWN_EGG = ITEMS.register("echo_mite_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.ECHO_MITE, 0x315A5D, 0x99D8B5, new Item.Properties()));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder()
@@ -87,9 +97,7 @@ public final class ModItems {
                 .effect(() -> new MobEffectInstance(effect, durationSeconds * 20), 1.0F)
                 .build();
         return new HerbalDrinkItem(tooltipKey, new Item.Properties()
-                .stacksTo(16)
-                .rarity(Rarity.UNCOMMON)
-                .food(food));
+                .stacksTo(16).rarity(Rarity.UNCOMMON).food(food));
     }
 
     private ModItems() {

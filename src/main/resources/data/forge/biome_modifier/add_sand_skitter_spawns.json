@@ -1,0 +1,5 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#hollowechoes:has_sand_skitter",
+  "spawners": [{"type": "hollowechoes:sand_skitter", "weight": 38, "minCount": 1, "maxCount": 2}]
+}
