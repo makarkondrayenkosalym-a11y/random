@@ -3,6 +3,7 @@ package com.makarkondrayenkosalym.hollowechoes.item;
 import com.makarkondrayenkosalym.hollowechoes.block.ModBlocks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -11,7 +12,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -32,7 +35,8 @@ public final class TuningForkItem extends Item {
     private static final String[] MODES = {
             "message.hollowechoes.fork_mode.ores",
             "message.hollowechoes.fork_mode.treasure",
-            "message.hollowechoes.fork_mode.creatures"
+            "message.hollowechoes.fork_mode.creatures",
+            "message.hollowechoes.fork_mode.oddities"
     };
     private static final String[] DIRECTIONS = {
             "direction.hollowechoes.east", "direction.hollowechoes.south_east",
@@ -71,8 +75,10 @@ public final class TuningForkItem extends Item {
         player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
         BlockPos origin = player.blockPosition();
 
-        if (mode == 2) {
-            Mob target = findNearestHostile(serverLevel, player);
+        if (mode == 2 || mode == 3) {
+            Entity target = mode == 2
+                    ? findNearestHostile(serverLevel, player)
+                    : findNearestOddity(serverLevel, player);
             if (target == null) {
                 playSilence(serverLevel, player);
                 player.displayClientMessage(Component.translatable("message.hollowechoes.fork_silent", Component.translatable(MODES[mode]))
@@ -185,6 +191,20 @@ public final class TuningForkItem extends Item {
         return level.getEntitiesOfClass(Mob.class, search,
                 mob -> mob.isAlive() && mob instanceof Enemy)
                 .stream().min((a, b) -> Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
+                .orElse(null);
+    }
+
+    private static Entity findNearestOddity(ServerLevel level, Player player) {
+        AABB search = player.getBoundingBox().inflate(48.0D, 24.0D, 48.0D);
+        return level.getEntitiesOfClass(Entity.class, search, entity -> {
+                    if (!entity.isAlive() || entity == player) {
+                        return false;
+                    }
+                    String namespace = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace();
+                    return "hollowechoes".equals(namespace) || entity instanceof Boat;
+                })
+                .stream().min((a, b) ->
+                        Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
                 .orElse(null);
     }
 
