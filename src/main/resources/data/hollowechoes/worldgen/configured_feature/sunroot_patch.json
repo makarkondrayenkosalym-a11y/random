@@ -5,13 +5,24 @@
     "xz_spread": 7,
     "y_spread": 3,
     "feature": {
-      "type": "minecraft:simple_block",
-      "config": {
-        "to_place": {
-          "type": "minecraft:simple_state",
-          "state": {"Name": "hollowechoes:sunroot_bloom"}
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:simple_state_provider",
+            "state": {"Name": "hollowechoes:sunroot_bloom"}
+          }
         }
-      }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
     }
   }
 }
