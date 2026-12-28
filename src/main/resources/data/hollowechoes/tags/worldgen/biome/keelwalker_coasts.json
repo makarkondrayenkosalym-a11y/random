@@ -1,7 +1,8 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:is_beach",
+    "minecraft:beach",
+    "minecraft:snowy_beach",
     "minecraft:stony_shore",
     "minecraft:river",
     "minecraft:frozen_river"

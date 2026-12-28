@@ -97,7 +97,7 @@ public final class KeelwalkerEntity extends Monster {
             return;
         }
 
-        if (this.isOnGround() && this.tickCount % 8 == 0
+        if (this.onGround() && this.tickCount % 8 == 0
                 && this.getDeltaMovement().horizontalDistanceSqr() > 0.012D
                 && this.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.CLOUD,
@@ -106,7 +106,7 @@ public final class KeelwalkerEntity extends Monster {
         }
 
         LivingEntity target = this.getTarget();
-        if (target == null || !target.isAlive() || !this.isOnGround()
+        if (target == null || !target.isAlive() || !this.onGround()
                 || this.tickCount < this.nextDeckCrashTick
                 || this.distanceToSqr(target) > DECK_CRASH_RANGE * DECK_CRASH_RANGE) {
             return;
