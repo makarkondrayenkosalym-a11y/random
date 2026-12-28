@@ -229,5 +229,7 @@
   "entity.hollowechoes.treasure_pig.finished": "Свинья-кладоискатель (всё выкопала)",
   "message.hollowechoes.barter_zombie.copper": "Медная сделка: %1$s ед. %2$s.",
   "message.hollowechoes.barter_zombie.amethyst": "Аметистовый обмен: %1$s ед. %2$s.",
-  "message.hollowechoes.barter_zombie.iron": "Железная сделка: %1$s ед. %2$s."
+  "message.hollowechoes.barter_zombie.iron": "Железная сделка: %1$s ед. %2$s.",
+  "advancements.hollowechoes.treasure_pig.title": "Нюх на сокровища",
+  "advancements.hollowechoes.treasure_pig.description": "Найдите свинью-кладоискателя и дождитесь её первой находки."
 }
