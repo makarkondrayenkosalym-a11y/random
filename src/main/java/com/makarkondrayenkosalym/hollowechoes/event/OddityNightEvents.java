@@ -60,7 +60,7 @@ public final class OddityNightEvents {
 
     private static void triggerAmbush(ServerLevel level, ServerPlayer player) {
         player.displayClientMessage(Component.translatable("event.hollowechoes.wrong_night"), true);
-        level.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE,
+        level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
                 SoundSource.AMBIENT, 1.0F, 0.58F);
         level.sendParticles(ParticleTypes.ASH,
                 player.getX(), player.getY() + 1.0D, player.getZ(),
