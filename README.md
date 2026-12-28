@@ -310,3 +310,27 @@ This update focuses on the creatures players already know. Special behaviours ar
 - Crop planting only fills empty farmland; pig barricades only use air blocks with solid ground; existing structures are not replaced.
 
 Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.5.0 — Upside-Down World
+
+The April Fools spirit spreads from mobs to the landscape itself.
+
+### Upside-Down Grove
+- A sixth rare daily Overworld anomaly can open an **Upside-Down Grove** for two minutes.
+- One or two strange trees may appear near online players. They use vanilla oak, birch or dark-oak blocks, with the leafy canopy below and root-like branches pointing into the sky.
+- The event briefly makes nearby creatures buoyant with jump and slow-falling effects, accompanied by portal-like particles.
+- Trees only appear over natural grass/dirt terrain, in an empty space check, and only in already-loaded chunks. Existing blocks and builds are never replaced.
+
+### More strange vanilla personalities
+- Rare **Guardian Goats** ram nearby hostile monsters and knock them away.
+- Rare **Master Gardener Bees** accelerate a nearby crop when they return with nectar.
+- Rare **Philosopher Villagers** share a rotating set of completely questionable observations with nearby players.
+- These are ordinary goats, bees and villagers with persistent personality tags; no replacement entities or spawn eggs are introduced.
+
+### Kept intact
+- Guard Pigs, trader zombies (one in five adult zombies), Gardener Cows, wolf warnings, treasure pigs and Prism Sheep remain.
+- The five existing April Fools events and the reusable April Fools' Box remain.
+- All new behaviours are server-side, low-frequency and local. The grove never edits an occupied block.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
