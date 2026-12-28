@@ -83,8 +83,13 @@ public final class TuningForkItem extends Item {
                 int distance = (int) Math.round(player.distanceTo(target));
                 player.displayClientMessage(Component.translatable(
                         "message.hollowechoes.fork_found_mob", target.getDisplayName(), distance,
-                        Component.translatable(directionName(dx, dz))
+                        Component.translatable(directionName(dx, dz)),
+                        Component.translatable(verticalName(target.getY() - player.getY()))
                 ).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                player.displayClientMessage(Component.translatable(
+                        "message.hollowechoes.fork_coordinates",
+                        target.blockPosition().getX(), target.blockPosition().getY(), target.blockPosition().getZ()
+                ).withStyle(ChatFormatting.GRAY), false);
                 serverLevel.sendParticles(ParticleTypes.SOUL,
                         target.getX(), target.getY() + target.getBbHeight() * 0.6D, target.getZ(),
                         10, 0.25D, 0.35D, 0.25D, 0.025D);
@@ -106,8 +111,13 @@ public final class TuningForkItem extends Item {
             int distance = (int) Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz));
             player.displayClientMessage(Component.translatable(
                     "message.hollowechoes.fork_found", Component.translatable(target.nameKey()), distance,
-                    Component.translatable(directionName(dx, dz))
+                    Component.translatable(directionName(dx, dz)),
+                    Component.translatable(verticalName(dy))
             ).withStyle(ChatFormatting.AQUA), true);
+            player.displayClientMessage(Component.translatable(
+                    "message.hollowechoes.fork_coordinates",
+                    target.pos().getX(), target.pos().getY(), target.pos().getZ()
+            ).withStyle(ChatFormatting.GRAY), false);
             serverLevel.sendParticles(ParticleTypes.END_ROD,
                     target.pos().getX() + 0.5D, target.pos().getY() + 0.6D, target.pos().getZ() + 0.5D,
                     8, 0.22D, 0.3D, 0.22D, 0.018D);
@@ -186,6 +196,12 @@ public final class TuningForkItem extends Item {
                 mob -> mob.isAlive() && mob instanceof Enemy)
                 .stream().min((a, b) -> Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
                 .orElse(null);
+    }
+
+    private static String verticalName(double dy) {
+        if (dy > 2.0D) return "direction.hollowechoes.above";
+        if (dy < -2.0D) return "direction.hollowechoes.below";
+        return "direction.hollowechoes.level";
     }
 
     private static String directionName(double dx, double dz) {
