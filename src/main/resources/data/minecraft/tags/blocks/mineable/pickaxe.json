@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hollowechoes:echo_ore",
+    "hollowechoes:deepslate_echo_ore",
+    "hollowechoes:echo_lamp"
+  ]
+}

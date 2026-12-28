@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SAS", "SAS", "SAS"],
+  "key": {
+    "S": {"item": "hollowechoes:echo_shard"},
+    "A": {"item": "minecraft:amethyst_shard"}
+  },
+  "result": {"item": "hollowechoes:echo_lamp", "count": 1}
+}
