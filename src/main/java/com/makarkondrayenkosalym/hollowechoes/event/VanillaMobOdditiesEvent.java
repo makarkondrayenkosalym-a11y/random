@@ -1,6 +1,7 @@
 package com.makarkondrayenkosalym.hollowechoes.event;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -12,21 +13,22 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Tiny, infrequent vanilla-mob anomalies. All gameplay changes run on the server.
+ * Low-frequency, server-authoritative oddities for familiar vanilla mobs.
+ * Every spawned item is capped per pig; this event never edits terrain.
  */
 @Mod.EventBusSubscriber(modid = HollowEchoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class VanillaMobOdditiesEvent {
@@ -35,6 +37,7 @@ public final class VanillaMobOdditiesEvent {
     private static final String TREASURE_PIG_TAG = "hollowechoes_treasure_pig";
     private static final String TREASURE_PIG_DIGS_TAG = "hollowechoes_treasure_pig_digs";
     private static final String TREASURE_PIG_NEXT_DIG_TAG = "hollowechoes_treasure_pig_next_dig";
+
     private static final DyeColor[] PRISM_PALETTE = {
             DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW, DyeColor.LIME,
             DyeColor.CYAN, DyeColor.LIGHT_BLUE, DyeColor.BLUE, DyeColor.PURPLE,
@@ -43,29 +46,23 @@ public final class VanillaMobOdditiesEvent {
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide || !(event.getLevel() instanceof ServerLevel level)
-                || !(event.getEntity() instanceof Sheep sheep)
-                || sheep.getPersistentData().getBoolean(PRISM_SHEEP_TAG)
-                || level.random.nextInt(4200) != 0) {
+        if (event.getLevel().isClientSide || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
 
-        sheep.getPersistentData().putBoolean(PRISM_SHEEP_TAG, true);
-        sheep.getPersistentData().putInt(PRISM_TICK_TAG, 0);
-        sheep.setColor(PRISM_PALETTE[level.random.nextInt(PRISM_PALETTE.length)]);
-        sheep.setCustomName(Component.translatable("entity.hollowechoes.prism_sheep"));
-        sheep.setCustomNameVisible(true);
-        sheep.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5, 0));
-        level.sendParticles(ParticleTypes.END_ROD, sheep.getX(), sheep.getY() + 0.7D, sheep.getZ(),
-                14, 0.35D, 0.4D, 0.35D, 0.035D);
-        level.playSound(null, sheep.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
-                SoundSource.NEUTRAL, 0.75F, 1.55F);
-    }
-
-    @SubscribeEvent
-    public static void onEntityJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide || !(event.getLevel() instanceof ServerLevel level)) {
-            return;
+        if (event.getEntity() instanceof Sheep sheep
+                && !sheep.getPersistentData().getBoolean(PRISM_SHEEP_TAG)
+                && level.random.nextInt(4200) == 0) {
+            sheep.getPersistentData().putBoolean(PRISM_SHEEP_TAG, true);
+            sheep.getPersistentData().putInt(PRISM_TICK_TAG, 0);
+            sheep.setColor(PRISM_PALETTE[level.random.nextInt(PRISM_PALETTE.length)]);
+            sheep.setCustomName(Component.translatable("entity.hollowechoes.prism_sheep"));
+            sheep.setCustomNameVisible(true);
+            sheep.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5, 0));
+            level.sendParticles(ParticleTypes.END_ROD, sheep.getX(), sheep.getY() + 0.7D, sheep.getZ(),
+                    14, 0.35D, 0.4D, 0.35D, 0.035D);
+            level.playSound(null, sheep.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.NEUTRAL, 0.75F, 1.55F);
         }
 
         if (event.getEntity() instanceof Pig pig
