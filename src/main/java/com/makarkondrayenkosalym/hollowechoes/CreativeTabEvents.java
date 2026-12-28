@@ -20,8 +20,15 @@ public final class CreativeTabEvents {
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModItems.ECHO_ORE.get());
             event.accept(ModItems.DEEPSLATE_ECHO_ORE.get());
+            event.accept(ModItems.WILD_MINT.get());
+            event.accept(ModItems.SUNROOT_BLOOM.get());
+            event.accept(ModItems.FROSTCAP.get());
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModItems.ECHO_LAMP.get());
+        } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(ModItems.MINT_INFUSION.get());
+            event.accept(ModItems.SUNROOT_TONIC.get());
+            event.accept(ModItems.FROSTCAP_BREW.get());
         }
     }
 }

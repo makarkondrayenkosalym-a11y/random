@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hollowechoes:has_frostcap",
+  "features": "hollowechoes:frostcap",
+  "step": "vegetal_decoration"
+}

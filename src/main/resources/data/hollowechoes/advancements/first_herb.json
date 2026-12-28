@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {"item": "hollowechoes:wild_mint"},
+    "title": {"translate": "advancements.hollowechoes.first_herb.title"},
+    "description": {"translate": "advancements.hollowechoes.first_herb.description"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "found_herb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {"items": [
+            "hollowechoes:wild_mint",
+            "hollowechoes:sunroot_bloom",
+            "hollowechoes:frostcap"
+          ]}
+        ]
+      }
+    }
+  },
+  "requirements": [["found_herb"]]
+}

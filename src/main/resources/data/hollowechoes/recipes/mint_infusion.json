@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "hollowechoes:wild_mint"},
+    {"item": "minecraft:sugar"},
+    {"item": "minecraft:honey_bottle"}
+  ],
+  "result": {"item": "hollowechoes:mint_infusion", "count": 1}
+}

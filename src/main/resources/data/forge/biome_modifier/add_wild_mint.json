@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hollowechoes:has_wild_mint",
+  "features": "hollowechoes:wild_mint",
+  "step": "vegetal_decoration"
+}
