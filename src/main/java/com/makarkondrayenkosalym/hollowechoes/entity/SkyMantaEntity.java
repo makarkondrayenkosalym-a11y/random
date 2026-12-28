@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.FlyingMob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobType;
@@ -28,7 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 
-public final class SkyMantaEntity extends FlyingMob implements Enemy {
+public final class SkyMantaEntity extends PathfinderMob implements Enemy {
     public SkyMantaEntity(EntityType<? extends SkyMantaEntity> type, Level level) {
         super(type, level);
         this.moveControl = new FlyingMoveControl(this, 18, true);
