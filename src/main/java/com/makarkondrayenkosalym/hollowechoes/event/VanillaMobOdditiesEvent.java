@@ -2,43 +2,76 @@ package com.makarkondrayenkosalym.hollowechoes.event;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoesAchievements;
+import com.makarkondrayenkosalym.hollowechoes.item.ModItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.Comparator;
+
 /**
- * Low-frequency, server-authoritative oddities for familiar vanilla mobs.
- * Every spawned item is capped per pig; this event never edits terrain.
+ * Small, server-authoritative personality behaviours for vanilla mobs.
+ * Special variants keep their original vanilla entity type and model.
  */
 @Mod.EventBusSubscriber(modid = HollowEchoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class VanillaMobOdditiesEvent {
     private static final String PRISM_SHEEP_TAG = "hollowechoes_prism_sheep";
     private static final String PRISM_TICK_TAG = "hollowechoes_prism_tick";
+
     private static final String TREASURE_PIG_TAG = "hollowechoes_treasure_pig";
     private static final String TREASURE_PIG_DIGS_TAG = "hollowechoes_treasure_pig_digs";
     private static final String TREASURE_PIG_NEXT_DIG_TAG = "hollowechoes_treasure_pig_next_dig";
+
+    private static final String GUARD_PIG_TAG = "hollowechoes_guard_pig";
+    private static final String GUARD_PIG_FENCES_TAG = "hollowechoes_guard_pig_fences";
+    private static final String GUARD_PIG_NEXT_SHOT_TAG = "hollowechoes_guard_pig_next_shot";
+    private static final String GUARD_PIG_NEXT_BUILD_TAG = "hollowechoes_guard_pig_next_build";
+
+    private static final String GARDENER_COW_TAG = "hollowechoes_gardener_cow";
+    private static final String GARDENER_COW_PLANTED_TAG = "hollowechoes_gardener_cow_planted";
+    private static final String GARDENER_COW_NEXT_PLANT_TAG = "hollowechoes_gardener_cow_next_plant";
+    private static final String GARDENER_COW_NEXT_TALK_TAG = "hollowechoes_gardener_cow_next_talk";
+
+    private static final String TRADER_ZOMBIE_TAG = "hollowechoes_trader_zombie";
+    private static final String TRADER_CHECKED_TAG = "hollowechoes_trader_checked";
+    private static final String TRADER_TRADE_COUNT_TAG = "hollowechoes_trader_trade_count";
+    private static final int MAX_TRADES = 4;
+
+    private static final String WOLF_WARNING_NEXT_TAG = "hollowechoes_wolf_warning_next";
 
     private static final DyeColor[] PRISM_PALETTE = {
             DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW, DyeColor.LIME,
@@ -60,35 +93,215 @@ public final class VanillaMobOdditiesEvent {
             sheep.setColor(PRISM_PALETTE[level.random.nextInt(PRISM_PALETTE.length)]);
             sheep.setCustomName(Component.translatable("entity.hollowechoes.prism_sheep"));
             sheep.setCustomNameVisible(true);
-            sheep.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5, 0));
+            sheep.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.GLOWING, 20 * 5, 0));
             level.sendParticles(ParticleTypes.END_ROD, sheep.getX(), sheep.getY() + 0.7D, sheep.getZ(),
                     14, 0.35D, 0.4D, 0.35D, 0.035D);
             level.playSound(null, sheep.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.NEUTRAL, 0.75F, 1.55F);
         }
 
-        if (event.getEntity() instanceof Pig pig
-                && !pig.getPersistentData().getBoolean(TREASURE_PIG_TAG)
-                && level.random.nextInt(1800) == 0) {
-            pig.getPersistentData().putBoolean(TREASURE_PIG_TAG, true);
-            pig.getPersistentData().putInt(TREASURE_PIG_DIGS_TAG, 0);
-            pig.getPersistentData().putLong(TREASURE_PIG_NEXT_DIG_TAG,
-                    level.getGameTime() + 120L + level.random.nextInt(160));
-            pig.setCustomName(Component.translatable("entity.hollowechoes.treasure_pig"));
-            pig.setCustomNameVisible(true);
-            pig.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 4, 0));
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                    pig.getX(), pig.getY() + 0.65D, pig.getZ(), 8, 0.28D, 0.3D, 0.28D, 0.02D);
-            level.playSound(null, pig.blockPosition(), SoundEvents.ITEM_PICKUP,
-                    SoundSource.NEUTRAL, 0.55F, 0.7F);
+        if (event.getEntity() instanceof Pig pig) {
+            if (!pig.getPersistentData().getBoolean(GUARD_PIG_TAG)
+                    && level.random.nextInt(280) == 0) {
+                pig.getPersistentData().putBoolean(GUARD_PIG_TAG, true);
+                pig.getPersistentData().putInt(GUARD_PIG_FENCES_TAG, 0);
+                pig.getPersistentData().putLong(GUARD_PIG_NEXT_SHOT_TAG, level.getGameTime() + 40L);
+                pig.getPersistentData().putLong(GUARD_PIG_NEXT_BUILD_TAG, level.getGameTime() + 100L);
+                pig.setCustomName(Component.translatable("entity.hollowechoes.guard_pig"));
+                pig.setCustomNameVisible(true);
+                level.sendParticles(ParticleTypes.CRIT, pig.getX(), pig.getY() + 0.7D, pig.getZ(),
+                        8, 0.3D, 0.25D, 0.3D, 0.04D);
+                level.playSound(null, pig.blockPosition(), SoundEvents.CROSSBOW_LOADING_END,
+                        SoundSource.NEUTRAL, 0.7F, 0.75F);
+            }
+
+            if (!pig.getPersistentData().getBoolean(TREASURE_PIG_TAG)
+                    && level.random.nextInt(1800) == 0) {
+                pig.getPersistentData().putBoolean(TREASURE_PIG_TAG, true);
+                pig.getPersistentData().putInt(TREASURE_PIG_DIGS_TAG, 0);
+                pig.getPersistentData().putLong(TREASURE_PIG_NEXT_DIG_TAG,
+                        level.getGameTime() + 120L + level.random.nextInt(160));
+                pig.setCustomName(Component.translatable("entity.hollowechoes.treasure_pig"));
+                pig.setCustomNameVisible(true);
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                        pig.getX(), pig.getY() + 0.65D, pig.getZ(), 8, 0.28D, 0.3D, 0.28D, 0.02D);
+                level.playSound(null, pig.blockPosition(), SoundEvents.ITEM_PICKUP,
+                        SoundSource.NEUTRAL, 0.55F, 0.7F);
+            }
         }
+
+        if (event.getEntity() instanceof Cow cow
+                && !cow.getPersistentData().getBoolean(GARDENER_COW_TAG)
+                && level.random.nextInt(300) == 0) {
+            cow.getPersistentData().putBoolean(GARDENER_COW_TAG, true);
+            cow.getPersistentData().putInt(GARDENER_COW_PLANTED_TAG, 0);
+            cow.getPersistentData().putLong(GARDENER_COW_NEXT_PLANT_TAG, level.getGameTime() + 100L);
+            cow.getPersistentData().putLong(GARDENER_COW_NEXT_TALK_TAG, level.getGameTime() + 160L);
+            cow.setCustomName(Component.translatable("entity.hollowechoes.gardener_cow"));
+            cow.setCustomNameVisible(true);
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                    cow.getX(), cow.getY() + 1.0D, cow.getZ(), 7, 0.3D, 0.35D, 0.3D, 0.02D);
+            level.playSound(null, cow.blockPosition(), SoundEvents.VILLAGER_YES,
+                    SoundSource.NEUTRAL, 0.55F, 0.9F);
+        }
+
+        if (event.getEntity() instanceof Zombie zombie
+                && zombie.getType() == net.minecraft.world.entity.EntityType.ZOMBIE
+                && !zombie.isBaby()
+                && !zombie.getPersistentData().getBoolean(TRADER_CHECKED_TAG)) {
+            zombie.getPersistentData().putBoolean(TRADER_CHECKED_TAG, true);
+            // One in five ordinary zombies becomes a trader without changing its entity type.
+            if (level.random.nextInt(5) == 0) {
+                markAsTrader(zombie, level);
+            }
+        }
+    }
+
+    private static void markAsTrader(Zombie zombie, ServerLevel level) {
+        zombie.getPersistentData().putBoolean(TRADER_ZOMBIE_TAG, true);
+        zombie.getPersistentData().putInt(TRADER_TRADE_COUNT_TAG, 0);
+        zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        zombie.setDropChance(EquipmentSlot.HEAD, 0.0F);
+        zombie.setCustomName(Component.translatable("entity.hollowechoes.barter_zombie"));
+        zombie.setCustomNameVisible(true);
+        zombie.setPersistenceRequired();
+        zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 60 * 10, 0));
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                zombie.getX(), zombie.getY() + 1.0D, zombie.getZ(), 10, 0.35D, 0.45D, 0.35D, 0.02D);
+        level.playSound(null, zombie.blockPosition(), SoundEvents.VILLAGER_AMBIENT,
+                SoundSource.NEUTRAL, 0.85F, 0.75F);
+    }
+
+    @SubscribeEvent
+    public static void onTraderTargetChange(LivingChangeTargetEvent event) {
+        if (event.getEntity() instanceof Zombie zombie
+                && zombie.getPersistentData().getBoolean(TRADER_ZOMBIE_TAG)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onTraderInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getTarget() instanceof Zombie zombie)
+                || !zombie.getPersistentData().getBoolean(TRADER_ZOMBIE_TAG)) {
+            return;
+        }
+
+        event.setCancellationResult(InteractionResult.CONSUME);
+        event.setCanceled(true);
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+
+        tradeWithZombie(player, zombie, event.getHand());
+    }
+
+    private static void tradeWithZombie(ServerPlayer player, Zombie zombie, InteractionHand hand) {
+        ItemStack offer = player.getItemInHand(hand);
+        int completed = zombie.getPersistentData().getInt(TRADER_TRADE_COUNT_TAG);
+        if (completed >= MAX_TRADES) {
+            player.displayClientMessage(Component.translatable("message.hollowechoes.barter_zombie.finished")
+                    .withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+
+        ItemStack reward;
+        String tradeKey;
+        if (offer.is(Items.ROTTEN_FLESH)) {
+            reward = new ItemStack(Items.EMERALD, 1 + zombie.getRandom().nextInt(2));
+            tradeKey = "message.hollowechoes.barter_zombie.rotten_flesh";
+        } else if (offer.is(Items.GOLD_INGOT)) {
+            int roll = zombie.getRandom().nextInt(3);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(Items.IRON_INGOT, 4);
+                case 1 -> new ItemStack(Items.ARROW, 8);
+                default -> new ItemStack(Items.EMERALD, 2);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.gold";
+        } else if (offer.is(Items.EMERALD)) {
+            int roll = zombie.getRandom().nextInt(12);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(Items.DIAMOND, 1);
+                case 1 -> new ItemStack(ModItems.ECHO_SHARD.get(), 2);
+                case 2, 3, 4 -> new ItemStack(Items.ENDER_PEARL, 2);
+                default -> new ItemStack(Items.GOLD_INGOT, 3);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.emerald";
+        } else if (offer.is(Items.COPPER_INGOT)) {
+            int roll = zombie.getRandom().nextInt(3);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(Items.IRON_NUGGET, 4 + zombie.getRandom().nextInt(3));
+                case 1 -> new ItemStack(Items.ARROW, 6);
+                default -> new ItemStack(Items.COOKED_PORKCHOP, 2);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.copper";
+        } else if (offer.is(Items.AMETHYST_SHARD)) {
+            int roll = zombie.getRandom().nextInt(4);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(ModItems.ECHO_SHARD.get(), 1);
+                case 1 -> new ItemStack(Items.GLOWSTONE_DUST, 2);
+                case 2 -> new ItemStack(Items.GOLD_NUGGET, 3);
+                default -> new ItemStack(Items.PHANTOM_MEMBRANE, 1);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.amethyst";
+        } else if (offer.is(Items.IRON_INGOT)) {
+            int roll = zombie.getRandom().nextInt(3);
+            reward = switch (roll) {
+                case 0 -> new ItemStack(Items.ARROW, 8);
+                case 1 -> new ItemStack(Items.BREAD, 2);
+                default -> new ItemStack(Items.GOLD_NUGGET, 4);
+            };
+            tradeKey = "message.hollowechoes.barter_zombie.iron";
+        } else {
+            player.displayClientMessage(Component.translatable("message.hollowechoes.barter_zombie.offer")
+                    .withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+
+        if (!player.getAbilities().instabuild) {
+            offer.shrink(1);
+        }
+        if (!player.getInventory().add(reward)) {
+            player.drop(reward, false);
+        }
+        completed++;
+        zombie.getPersistentData().putInt(TRADER_TRADE_COUNT_TAG, completed);
+        zombie.level().playSound(null, zombie.blockPosition(), SoundEvents.VILLAGER_YES,
+                SoundSource.NEUTRAL, 0.8F, 0.75F + zombie.getRandom().nextFloat() * 0.35F);
+        player.displayClientMessage(Component.translatable(tradeKey, reward.getCount(),
+                reward.getHoverName()).withStyle(ChatFormatting.GREEN), true);
+        player.displayClientMessage(Component.translatable(
+                "message.hollowechoes.barter_zombie.remaining", MAX_TRADES - completed
+        ).withStyle(ChatFormatting.GRAY), true);
+        HollowEchoesAchievements.award(player, "first_barter", "traded");
     }
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         Entity entity = event.getEntity();
-        if (entity.level().isClientSide || !(entity.level() instanceof ServerLevel level)
-                || entity.tickCount % 80 != 0) {
+        if (entity.level().isClientSide || !(entity.level() instanceof ServerLevel level)) {
+            return;
+        }
+
+        if (entity instanceof Zombie zombie && zombie.getPersistentData().getBoolean(TRADER_ZOMBIE_TAG)
+                && entity.tickCount % 40 == 0) {
+            tickTraderZombie(level, zombie);
+        }
+        if (entity instanceof Pig pig && pig.getPersistentData().getBoolean(GUARD_PIG_TAG)
+                && entity.tickCount % 20 == 0) {
+            tickGuardPig(level, pig);
+        }
+        if (entity instanceof Cow cow && cow.getPersistentData().getBoolean(GARDENER_COW_TAG)
+                && entity.tickCount % 40 == 0) {
+            tickGardenerCow(level, cow);
+        }
+        if (entity instanceof Wolf wolf && entity.tickCount % 40 == 0) {
+            tickWolfWarning(level, wolf);
+        }
+
+        if (entity.tickCount % 80 != 0) {
             return;
         }
 
@@ -113,7 +326,6 @@ public final class VanillaMobOdditiesEvent {
         if (entity instanceof Creeper creeper && creeper.isAlive()
                 && creeper.getSwellDir() <= 0 && !creeper.isIgnited() && !creeper.isPowered()
                 && level.random.nextInt(34) == 0) {
-            // A harmless sneeze: never triggers or accelerates the creeper's fuse.
             creeper.setDeltaMovement(creeper.getDeltaMovement().add(0.0D, 0.13D, 0.0D));
             creeper.hasImpulse = true;
             level.sendParticles(ParticleTypes.CLOUD, creeper.getX(), creeper.getY() + 1.25D, creeper.getZ(),
@@ -125,12 +337,217 @@ public final class VanillaMobOdditiesEvent {
 
         if (entity instanceof Skeleton skeleton && skeleton.isAlive()
                 && skeleton.getTarget() != null && level.random.nextInt(32) == 0) {
-            // The skeleton briefly fumbles its bow. This is a tiny window, not a stun-lock.
-            skeleton.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 14, 0));
+            skeleton.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 14, 0));
             level.sendParticles(ParticleTypes.CRIT, skeleton.getX(), skeleton.getY() + 1.25D, skeleton.getZ(),
                     6, 0.18D, 0.2D, 0.18D, 0.025D);
             level.playSound(null, skeleton.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
                     SoundSource.HOSTILE, 0.35F, 0.55F);
+        }
+    }
+
+    private static void tickTraderZombie(ServerLevel level, Zombie zombie) {
+        zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 3, 0, true, false));
+        if (zombie.isOnFire() && level.isDay() && level.canSeeSky(zombie.blockPosition())) {
+            zombie.clearFire();
+        }
+        if (zombie.getTarget() != null) {
+            zombie.setTarget(null);
+        }
+    }
+
+    private static void tickGuardPig(ServerLevel level, Pig pig) {
+        if (!pig.isAlive() || pig.isPassenger()) {
+            return;
+        }
+
+        Monster target = null;
+        double bestDistance = 16.0D * 16.0D;
+        for (Monster candidate : level.getEntitiesOfClass(Monster.class,
+                pig.getBoundingBox().inflate(16.0D), mob -> mob.isAlive() && !mob.isAlliedTo(pig))) {
+            double distance = pig.distanceToSqr(candidate);
+            if (distance < bestDistance && pig.hasLineOfSight(candidate)) {
+                target = candidate;
+                bestDistance = distance;
+            }
+        }
+        if (target == null) {
+            return;
+        }
+
+        long now = level.getGameTime();
+        if (now >= pig.getPersistentData().getLong(GUARD_PIG_NEXT_SHOT_TAG)) {
+            pig.getPersistentData().putLong(GUARD_PIG_NEXT_SHOT_TAG, now + 54L);
+            Arrow arrow = new Arrow(level, pig);
+            double dx = target.getX() - pig.getX();
+            double dz = target.getZ() - pig.getZ();
+            double dy = target.getY(0.35D) - arrow.getY();
+            arrow.setBaseDamage(2.6D);
+            arrow.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.13D,
+                    dz, 1.45F, 9.0F);
+            level.addFreshEntity(arrow);
+            pig.playSound(SoundEvents.CROSSBOW_SHOOT, 0.7F,
+                    0.7F + level.random.nextFloat() * 0.25F);
+            level.sendParticles(ParticleTypes.CRIT, pig.getX(), pig.getY() + 0.65D, pig.getZ(),
+                    3, 0.15D, 0.12D, 0.15D, 0.03D);
+        }
+
+        if (now >= pig.getPersistentData().getLong(GUARD_PIG_NEXT_BUILD_TAG)
+                && pig.getPersistentData().getInt(GUARD_PIG_FENCES_TAG) < 6) {
+            pig.getPersistentData().putLong(GUARD_PIG_NEXT_BUILD_TAG, now + 180L);
+            buildPigBarricade(level, pig, target);
+        }
+    }
+
+    private static void buildPigBarricade(ServerLevel level, Pig pig, Monster target) {
+        Direction toward = Direction.getNearest(
+                target.getX() - pig.getX(), 0.0D, target.getZ() - pig.getZ());
+        BlockPos center = pig.blockPosition().relative(toward, 2);
+        Direction side = toward.getClockWise();
+        int placed = 0;
+
+        for (int lane = -1; lane <= 1
+                && pig.getPersistentData().getInt(GUARD_PIG_FENCES_TAG) < 6; lane++) {
+            BlockPos wallPos = center.relative(side, lane);
+            BlockPos floorPos = wallPos.below();
+            if (!level.hasChunkAt(wallPos) || !level.isEmptyBlock(wallPos)
+                    || !level.getFluidState(wallPos).isEmpty()
+                    || !level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)) {
+                continue;
+            }
+
+            if (level.setBlock(wallPos, Blocks.OAK_FENCE.defaultBlockState(), 3)) {
+                pig.getPersistentData().putInt(GUARD_PIG_FENCES_TAG,
+                        pig.getPersistentData().getInt(GUARD_PIG_FENCES_TAG) + 1);
+                placed++;
+            }
+        }
+
+        if (placed > 0) {
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.OAK_FENCE.defaultBlockState()),
+                    center.getX() + 0.5D, center.getY() + 0.5D, center.getZ() + 0.5D,
+                    8, 0.8D, 0.4D, 0.8D, 0.08D);
+            pig.playSound(SoundEvents.WOOD_PLACE, 0.8F, 0.85F);
+            for (ServerPlayer viewer : level.getPlayers(player ->
+                    player.distanceToSqr(pig) <= 18.0D * 18.0D)) {
+                viewer.displayClientMessage(Component.translatable("event.hollowechoes.guard_pig_builds"), true);
+            }
+        }
+    }
+
+    private static void tickGardenerCow(ServerLevel level, Cow cow) {
+        if (!cow.isAlive() || cow.isPassenger()) {
+            return;
+        }
+
+        ServerPlayer nearby = nearestPlayer(level, cow, 12.0D);
+        if (nearby == null) {
+            return;
+        }
+
+        long now = level.getGameTime();
+        if (now >= cow.getPersistentData().getLong(GARDENER_COW_NEXT_TALK_TAG)
+                && level.random.nextInt(5) == 0) {
+            cow.getPersistentData().putLong(GARDENER_COW_NEXT_TALK_TAG, now + 20L * 35L);
+            nearby.displayClientMessage(Component.translatable(
+                    "message.hollowechoes.gardener_cow.say." + level.random.nextInt(6))
+                    .withStyle(ChatFormatting.GREEN), true);
+            cow.playSound(SoundEvents.COW_AMBIENT, 0.65F, 0.85F + level.random.nextFloat() * 0.25F);
+        }
+
+        if (cow.getPersistentData().getInt(GARDENER_COW_PLANTED_TAG) >= 8
+                || now < cow.getPersistentData().getLong(GARDENER_COW_NEXT_PLANT_TAG)
+                || level.random.nextInt(3) != 0) {
+            return;
+        }
+
+        BlockPos plot = findEmptyFarmland(level, nearby);
+        cow.getPersistentData().putLong(GARDENER_COW_NEXT_PLANT_TAG, now + 20L * 18L);
+        if (plot == null) {
+            return;
+        }
+
+        BlockState crop = switch (level.random.nextInt(4)) {
+            case 0 -> Blocks.CARROTS.defaultBlockState();
+            case 1 -> Blocks.POTATOES.defaultBlockState();
+            case 2 -> Blocks.BEETROOTS.defaultBlockState();
+            default -> Blocks.WHEAT.defaultBlockState();
+        };
+        if (!crop.canSurvive(level, plot) || !level.isEmptyBlock(plot)) {
+            return;
+        }
+
+        if (level.setBlock(plot, crop, 3)) {
+            cow.getPersistentData().putInt(GARDENER_COW_PLANTED_TAG,
+                    cow.getPersistentData().getInt(GARDENER_COW_PLANTED_TAG) + 1);
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                    plot.getX() + 0.5D, plot.getY() + 0.6D, plot.getZ() + 0.5D,
+                    6, 0.22D, 0.2D, 0.22D, 0.015D);
+            cow.playSound(SoundEvents.CROP_PLANTED, 0.6F, 0.85F + level.random.nextFloat() * 0.3F);
+            nearby.displayClientMessage(Component.translatable("message.hollowechoes.gardener_cow.planted")
+                    .withStyle(ChatFormatting.GREEN), true);
+        }
+    }
+
+    private static BlockPos findEmptyFarmland(ServerLevel level, ServerPlayer player) {
+        BlockPos origin = player.blockPosition();
+        for (int attempt = 0; attempt < 36; attempt++) {
+            int x = origin.getX() + level.random.nextInt(9) - 4;
+            int y = origin.getY() + level.random.nextInt(3) - 1;
+            int z = origin.getZ() + level.random.nextInt(9) - 4;
+            BlockPos cropPos = new BlockPos(x, y, z);
+            BlockPos soilPos = cropPos.below();
+            if (!level.hasChunkAt(cropPos) || !level.hasChunkAt(soilPos)
+                    || !level.getBlockState(soilPos).is(Blocks.FARMLAND)
+                    || !level.isEmptyBlock(cropPos)) {
+                continue;
+            }
+            return cropPos;
+        }
+        return null;
+    }
+
+    private static void tickWolfWarning(ServerLevel level, Wolf wolf) {
+        if (!wolf.isTame() || !(wolf.getOwner() instanceof ServerPlayer owner)
+                || owner.distanceToSqr(wolf) > 24.0D * 24.0D
+                || level.getGameTime() < wolf.getPersistentData().getLong(WOLF_WARNING_NEXT_TAG)) {
+            return;
+        }
+
+        Monster closest = null;
+        double bestDistance = 12.0D * 12.0D;
+        for (Monster monster : level.getEntitiesOfClass(Monster.class,
+                wolf.getBoundingBox().inflate(12.0D), Mob -> Mob.isAlive())) {
+            double distance = wolf.distanceToSqr(monster);
+            if (distance < bestDistance) {
+                closest = monster;
+                bestDistance = distance;
+            }
+        }
+        if (closest != null) {
+            wolf.getPersistentData().putLong(WOLF_WARNING_NEXT_TAG, level.getGameTime() + 20L * 25L);
+            wolf.playSound(SoundEvents.WOLF_GROWL, 0.8F, 0.9F);
+            owner.displayClientMessage(Component.translatable("message.hollowechoes.wolf_warning")
+                    .withStyle(ChatFormatting.YELLOW), true);
+        }
+    }
+
+    private static ServerPlayer nearestPlayer(ServerLevel level, Entity entity, double range) {
+        return level.getPlayers(player -> player.isAlive()
+                        && player.distanceToSqr(entity) <= range * range)
+                .stream().min(Comparator.comparingDouble(player -> player.distanceToSqr(entity)))
+                .orElse(null);
+    }
+
+    private static void tickTraderZombie(ServerLevel level, Zombie zombie) {
+        zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 3, 0, true, false));
+        if (zombie.isOnFire() && level.isDay() && level.canSeeSky(zombie.blockPosition())) {
+            zombie.clearFire();
+        }
+        if (zombie.getTarget() != null) {
+            zombie.setTarget(null);
         }
     }
 
@@ -176,11 +593,9 @@ public final class VanillaMobOdditiesEvent {
         level.addFreshEntity(drop);
 
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground),
-                pig.getX(), pig.getY() + 0.1D, pig.getZ(),
-                12, 0.22D, 0.12D, 0.22D, 0.06D);
+                pig.getX(), pig.getY() + 0.1D, pig.getZ(), 12, 0.22D, 0.12D, 0.22D, 0.06D);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                pig.getX(), pig.getY() + 0.65D, pig.getZ(),
-                3, 0.2D, 0.22D, 0.2D, 0.015D);
+                pig.getX(), pig.getY() + 0.65D, pig.getZ(), 3, 0.2D, 0.22D, 0.2D, 0.015D);
         level.playSound(null, pig.blockPosition(), SoundEvents.GRAVEL_BREAK,
                 SoundSource.NEUTRAL, 0.65F, 0.65F + level.random.nextFloat() * 0.3F);
 
