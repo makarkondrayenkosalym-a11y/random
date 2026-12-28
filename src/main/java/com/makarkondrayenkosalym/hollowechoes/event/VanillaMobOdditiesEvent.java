@@ -540,17 +540,6 @@ public final class VanillaMobOdditiesEvent {
                 .orElse(null);
     }
 
-    private static void tickTraderZombie(ServerLevel level, Zombie zombie) {
-        zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 3, 0, true, false));
-        if (zombie.isOnFire() && level.isDay() && level.canSeeSky(zombie.blockPosition())) {
-            zombie.clearFire();
-        }
-        if (zombie.getTarget() != null) {
-            zombie.setTarget(null);
-        }
-    }
-
     private static void tickTreasurePig(ServerLevel level, Pig pig) {
         if (!pig.isAlive() || !pig.onGround() || pig.isPassenger()
                 || pig.getPersistentData().getInt(TREASURE_PIG_DIGS_TAG) >= 3
