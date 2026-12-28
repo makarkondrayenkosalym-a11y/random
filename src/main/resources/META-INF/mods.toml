@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="hollowechoes"
+version="1.0.0"
+displayName="Hollow Echoes"
+authors="makarkondrayenkosalym-a11y"
+description='''An exploration-focused underground discovery system for Minecraft 1.20.1.'''
+
+[[dependencies.hollowechoes]]
+modId="forge"
+mandatory=true
+versionRange="[47.2.0,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.hollowechoes]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

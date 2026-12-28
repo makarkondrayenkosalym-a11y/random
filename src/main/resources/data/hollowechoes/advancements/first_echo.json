@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {"item": "hollowechoes:echo_shard"},
+    "title": {"translate": "advancements.hollowechoes.first_echo.title"},
+    "description": {"translate": "advancements.hollowechoes.first_echo.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "found_echo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["hollowechoes:echo_shard"]}]}
+    }
+  },
+  "requirements": [["found_echo"]],
+  "rewards": {"experience": 20}
+}

@@ -1,0 +1,21 @@
+{
+  "block.hollowechoes.echo_ore": "Resonant Ore",
+  "block.hollowechoes.deepslate_echo_ore": "Deepslate Resonant Ore",
+  "block.hollowechoes.echo_lamp": "Echo Lamp",
+  "item.hollowechoes.echo_shard": "Echo Shard",
+  "item.hollowechoes.tuning_fork": "Tuning Fork",
+  "tooltip.hollowechoes.tuning_fork": "Right-click to sense nearby ores. Recharges in 5 seconds.",
+  "message.hollowechoes.no_echo": "The fork falls silent. No ore answers nearby.",
+  "message.hollowechoes.echo_found": "A resonance answers: about %1$s blocks to the %2$s.",
+  "message.hollowechoes.lamp_rings": "The lamp answers with a clear, quiet note.",
+  "advancements.hollowechoes.first_echo.title": "Something Answered",
+  "advancements.hollowechoes.first_echo.description": "Find your first Echo Shard.",
+  "direction.hollowechoes.east": "east",
+  "direction.hollowechoes.south_east": "south-east",
+  "direction.hollowechoes.south": "south",
+  "direction.hollowechoes.south_west": "south-west",
+  "direction.hollowechoes.west": "west",
+  "direction.hollowechoes.north_west": "north-west",
+  "direction.hollowechoes.north": "north",
+  "direction.hollowechoes.north_east": "north-east"
+}

@@ -1,0 +1,21 @@
+{
+  "block.hollowechoes.echo_ore": "Резонансная руда",
+  "block.hollowechoes.deepslate_echo_ore": "Глубинная резонансная руда",
+  "block.hollowechoes.echo_lamp": "Эхо-лампа",
+  "item.hollowechoes.echo_shard": "Осколок эха",
+  "item.hollowechoes.tuning_fork": "Резонансный камертон",
+  "tooltip.hollowechoes.tuning_fork": "ПКМ: определить направление к ближайшей руде. Перезарядка — 5 секунд.",
+  "message.hollowechoes.no_echo": "Камертон молчит. Поблизости нет руды, которая могла бы откликнуться.",
+  "message.hollowechoes.echo_found": "Резонанс найден: примерно в %1$s блоках к направлению «%2$s».",
+  "message.hollowechoes.lamp_rings": "Эхо-лампа отозвалась чистым тихим звоном.",
+  "advancements.hollowechoes.first_echo.title": "Кто-то откликнулся",
+  "advancements.hollowechoes.first_echo.description": "Найдите свой первый осколок эха.",
+  "direction.hollowechoes.east": "востоку",
+  "direction.hollowechoes.south_east": "юго-востоку",
+  "direction.hollowechoes.south": "югу",
+  "direction.hollowechoes.south_west": "юго-западу",
+  "direction.hollowechoes.west": "западу",
+  "direction.hollowechoes.north_west": "северо-западу",
+  "direction.hollowechoes.north": "северу",
+  "direction.hollowechoes.north_east": "северо-востоку"
+}
