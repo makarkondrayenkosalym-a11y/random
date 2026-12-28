@@ -524,8 +524,9 @@ public final class VanillaMobOdditiesEvent {
         double dz = target.getZ() - origin.getZ();
         double length = Math.sqrt(dx * dx + dz * dz);
         if (length < 0.001D) {
-            dx = target.getRandom().nextDouble() - 0.5D;
-            dz = target.getRandom().nextDouble() - 0.5D;
+            // Exact overlaps are rare; use a stable diagonal fallback instead of a random Entity API.
+            dx = 0.1D;
+            dz = 0.1D;
             length = Math.sqrt(dx * dx + dz * dz);
         }
         target.setDeltaMovement(target.getDeltaMovement().multiply(0.25D, 0.5D, 0.25D)
