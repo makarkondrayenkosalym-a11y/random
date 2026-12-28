@@ -114,3 +114,42 @@ The rare trophies from Hollow Echoes bosses are active tools, not inventory deco
 ### Visual and sound pass (1.9.0)
 - Cross-model plants, thorns and soft travel blocks now use dedicated cutout render layers so transparent pixels remain transparent instead of appearing as opaque squares.
 - The Rubber Chicken has its own registered squeak sound event and can summon a flock. The current bundled OGG is an original synthesized squeak rather than the CC0 web recording; the sound is deliberately short so it does not dominate multiplayer audio.
+
+
+## 2.0.0 — Full Oddities Overhaul
+
+The mod now makes its small mechanics more readable and useful, and lets ordinary vanilla objects misbehave.
+
+### Better transparency
+- Cross-model plants, mushrooms and thorns retain their cutout render pass, so fully transparent pixels stay invisible without blending the whole plant.
+- The camp lantern uses a translucent render pass for its half-transparent glass instead of the binary cutout pass. The glass can now show the world through its soft alpha pixels.
+
+### Four-mode Resonant Tuning Fork
+Hold Shift and right-click to cycle through four clearly named modes:
+1. **Ores:** resonant and vanilla ores, ancient debris and budding amethyst.
+2. **Treasure:** spawners, chests, barrels and ender chests.
+3. **Hostiles:** the nearest hostile mob.
+4. **Oddities:** any Hollow Echoes creature and ordinary vanilla boats.
+
+Right-click searches the active mode and reports the target, approximate distance and compass direction. A silence message names the active mode instead of incorrectly claiming that there is no ore.
+
+### Oracle and rubber chicken
+- The Pocket Oracle keeps its nine outcomes and the chicken-rain outcome now creates up to 20 chickens, respecting the local population limit.
+- The Rubber Chicken produces a short, dedicated squeaky-toy sound and brings up to 20 real chickens. A 64-chicken local cap and 90-second cooldown prevent unlimited entity spam.
+
+### Boss relics have active abilities
+- **Keel Heart:** grants brief water-breathing and swimming buffs, then sends a defensive tide pulse that knocks hostile mobs away.
+- **Storm Pearl:** calls a targeted lightning strike within line of sight and briefly lifts and marks hostile targets.
+- **Star Fragment:** detonates a starburst at the aimed location, burning and knocking back nearby hostiles.
+- **Tempest Core:** forms a short-lived vortex ahead that draws in creatures and dropped items while granting the user brief slow falling and protection.
+
+Each relic displays its effect and cooldown in its tooltip and can be reused after its cooldown.
+
+### Odd creatures and vanilla behaviour
+- **War Pig:** builds a limited number of oak-fence barricades when threatened and fires arrows at hostile targets.
+- **Barter Zombie:** a wandering merchant that does not burn in sunlight. It trades rotten flesh, gold and emeralds for resources, with four deals per merchant.
+- **Walking Boat:** the separate four-legged boat creature still prowls beaches.
+- **Ordinary empty boats:** vanilla boats and chest boats left on sand, gravel or other dry coastal ground occasionally hop and drift toward nearby water. They stop hopping whenever they have a passenger.
+
+### Asset repairs
+Replaced malformed creature texture files and the previously damaged Rubber Chicken OGG with validated assets. The toy squeak bundled with this release is a compact custom sound effect; it is not misrepresented as the online recording.

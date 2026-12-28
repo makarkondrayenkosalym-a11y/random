@@ -23,7 +23,7 @@
   "item.hollowechoes.trail_ration": "Походный паёк",
   "item.hollowechoes.odd_omen": "Карманный оракул",
   "item.hollowechoes.rubber_chicken": "Резиновая курица",
-  "tooltip.hollowechoes.tuning_fork": "ПКМ — поиск в радиусе 20 блоков. Shift+ПКМ переключает руды, тайники и мобов. Перезарядка 5 секунд.",
+  "tooltip.hollowechoes.tuning_fork": "ПКМ ищет ближайший отклик. Shift+ПКМ переключает четыре режима. Радиус зависит от режима; перезарядка 5 секунд.",
   "tooltip.hollowechoes.mint_infusion": "Даёт скорость на 25 секунд. После питья возвращает пустую бутылку.",
   "tooltip.hollowechoes.sunroot_tonic": "Даёт огнестойкость на 15 секунд. После питья возвращает пустую бутылку.",
   "tooltip.hollowechoes.frostcap_brew": "Даёт ночное зрение на 45 секунд. После питья возвращает пустую бутылку.",
@@ -147,7 +147,7 @@
   "advancements.hollowechoes.tempest_survivor.description": "Переживите смерч и его изменчивое притяжение.",
   "sound.hollowechoes.rubber_chicken_squeak": "Резкий писк резиновой курицы",
   "message.hollowechoes.fork_found": "Резонанс: %1$s — примерно %2$s блоков на %3$s.",
-  "message.hollowechoes.fork_found_mob": "Камертон слышит %1$s: %2$s блоков на %3$s.",
+  "message.hollowechoes.fork_found_mob": "Камертон слышит %1$s: примерно %2$s блоков на %3$s.",
   "item.hollowechoes.war_pig_spawn_egg": "Яйцо призыва свиньи-артиллериста",
   "item.hollowechoes.barter_zombie_spawn_egg": "Яйцо призыва зомби-барыги",
   "item.hollowechoes.walking_boat_spawn_egg": "Яйцо призыва бегающей лодки",
@@ -157,7 +157,7 @@
   "message.hollowechoes.oracle.chickens_arrived": "Оракул не соврал: с неба свалились %1$s куриц!",
   "message.hollowechoes.rubber_chicken_parade": "ПИИИИК! Прибежали все %1$s куриц. Это уже не игрушка.",
   "message.hollowechoes.rubber_chicken_limited": "Куриный лимит почти исчерпан: появилось %1$s куриц.",
-  "tooltip.hollowechoes.tuning_fork_modes": "Режимы: руды / тайники / враждебные существа.",
+  "tooltip.hollowechoes.tuning_fork_modes": "Режимы: руды / тайники / враждебные мобы / странности Hollow Echoes и лодки.",
   "message.hollowechoes.fork_mode_changed": "Камертон настроен: %1$s.",
   "message.hollowechoes.fork_mode.ores": "руды",
   "message.hollowechoes.fork_mode.treasure": "тайники и сундуки",
@@ -197,5 +197,8 @@
   "advancements.hollowechoes.first_barter.title": "Гнилой бизнес",
   "advancements.hollowechoes.first_barter.description": "Совершите первую сделку с зомби-барыгой.",
   "advancements.hollowechoes.first_walking_boat.title": "Лодка на ногах",
-  "advancements.hollowechoes.first_walking_boat.description": "Найдите лодку, которая решила ходить по суше."
+  "advancements.hollowechoes.first_walking_boat.description": "Найдите лодку, которая решила ходить по суше.",
+  "message.hollowechoes.fork_silent": "Камертон молчит: в режиме «%1$s» рядом ничего не найдено.",
+  "message.hollowechoes.fork_mode.oddities": "странности Hollow Echoes и обычные лодки",
+  "event.hollowechoes.vanilla_boat_hop": "Пустая лодка подпрыгнула и зашлёпала к воде. Кажется, она хочет домой."
 }

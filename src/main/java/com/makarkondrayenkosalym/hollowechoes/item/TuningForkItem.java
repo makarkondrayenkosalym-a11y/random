@@ -75,7 +75,7 @@ public final class TuningForkItem extends Item {
             Mob target = findNearestHostile(serverLevel, player);
             if (target == null) {
                 playSilence(serverLevel, player);
-                player.displayClientMessage(Component.translatable("message.hollowechoes.no_echo")
+                player.displayClientMessage(Component.translatable("message.hollowechoes.fork_silent", Component.translatable(MODES[mode]))
                         .withStyle(ChatFormatting.GRAY), true);
             } else {
                 double dx = target.getX() - player.getX();
@@ -97,7 +97,7 @@ public final class TuningForkItem extends Item {
         ResonanceTarget target = findNearestBlock(serverLevel, origin, mode);
         if (target == null) {
             playSilence(serverLevel, player);
-            player.displayClientMessage(Component.translatable("message.hollowechoes.no_echo")
+            player.displayClientMessage(Component.translatable("message.hollowechoes.fork_silent", Component.translatable(MODES[mode]))
                     .withStyle(ChatFormatting.GRAY), true);
         } else {
             double dx = target.pos().getX() - origin.getX();

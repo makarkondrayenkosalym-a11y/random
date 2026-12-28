@@ -41,7 +41,8 @@ public final class HollowEchoesClientEvents {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.BOUNCECAP.get(), cutout);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.SPORE_POD.get(), cutout);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.CAMP_BEDROLL.get(), RenderType.cutout());
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.CAMP_LANTERN.get(), RenderType.cutout());
+            // Semi-transparent lantern glass must be alpha blended, not binary cut out.
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.CAMP_LANTERN.get(), RenderType.translucent());
         });
     }
 

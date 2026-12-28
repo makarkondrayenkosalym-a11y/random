@@ -58,6 +58,12 @@ public final class BarterZombieEntity extends Zombie {
     }
 
     @Override
+    protected boolean isSunSensitive() {
+        // A wandering merchant should not burn away before a player can trade with it.
+        return false;
+    }
+
+    @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack offer = player.getItemInHand(hand);
         if (this.level().isClientSide) {

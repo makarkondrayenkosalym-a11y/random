@@ -23,7 +23,7 @@
   "item.hollowechoes.trail_ration": "Trail Ration",
   "item.hollowechoes.odd_omen": "Pocket Oracle",
   "item.hollowechoes.rubber_chicken": "Rubber Chicken",
-  "tooltip.hollowechoes.tuning_fork": "Right-click to search within 20 blocks. Shift+right-click switches between ores, treasure and mobs. Cooldown: 5 seconds.",
+  "tooltip.hollowechoes.tuning_fork": "Right-click to find the nearest resonance. Shift+right-click cycles four modes. Search radius depends on mode; cooldown: 5 seconds.",
   "tooltip.hollowechoes.mint_infusion": "Grants Speed for 25 seconds. Returns an empty bottle.",
   "tooltip.hollowechoes.sunroot_tonic": "Grants Fire Resistance for 15 seconds. Returns an empty bottle.",
   "tooltip.hollowechoes.frostcap_brew": "Grants Night Vision for 45 seconds. Returns an empty bottle.",
@@ -147,7 +147,7 @@
   "advancements.hollowechoes.tempest_survivor.description": "Survive the cyclone and its turbulent gravity.",
   "sound.hollowechoes.rubber_chicken_squeak": "Rubber chicken squeak",
   "message.hollowechoes.fork_found": "Resonance: %1$s — about %2$s blocks to the %3$s.",
-  "message.hollowechoes.fork_found_mob": "The fork hears %1$s: %2$s blocks to the %3$s.",
+  "message.hollowechoes.fork_found_mob": "The fork hears %1$s: about %2$s blocks to the %3$s.",
   "item.hollowechoes.war_pig_spawn_egg": "War Pig Spawn Egg",
   "item.hollowechoes.barter_zombie_spawn_egg": "Barter Zombie Spawn Egg",
   "item.hollowechoes.walking_boat_spawn_egg": "Walking Boat Spawn Egg",
@@ -157,7 +157,7 @@
   "message.hollowechoes.oracle.chickens_arrived": "The oracle was right: %1$s chickens just fell from the sky!",
   "message.hollowechoes.rubber_chicken_parade": "SQUEEEEEAK! All %1$s chickens answered. This is no longer a toy.",
   "message.hollowechoes.rubber_chicken_limited": "The nearby chicken limit is almost reached: %1$s chickens appeared.",
-  "tooltip.hollowechoes.tuning_fork_modes": "Modes: ores / treasure / hostile creatures.",
+  "tooltip.hollowechoes.tuning_fork_modes": "Modes: ores / treasure / hostile mobs / Hollow Echoes oddities and boats.",
   "message.hollowechoes.fork_mode_changed": "Fork tuned to: %1$s.",
   "message.hollowechoes.fork_mode.ores": "ores",
   "message.hollowechoes.fork_mode.treasure": "treasure and containers",
@@ -197,5 +197,8 @@
   "advancements.hollowechoes.first_barter.title": "Rotten Business",
   "advancements.hollowechoes.first_barter.description": "Complete your first trade with a Barter Zombie.",
   "advancements.hollowechoes.first_walking_boat.title": "Boat on Legs",
-  "advancements.hollowechoes.first_walking_boat.description": "Find a boat that decided to walk on land."
+  "advancements.hollowechoes.first_walking_boat.description": "Find a boat that decided to walk on land.",
+  "message.hollowechoes.fork_silent": "The fork falls silent: nothing nearby answers in “%1$s” mode.",
+  "message.hollowechoes.fork_mode.oddities": "Hollow Echoes oddities and ordinary boats",
+  "event.hollowechoes.vanilla_boat_hop": "An empty boat hopped and splashed toward the water. Looks like it wants to go home."
 }
