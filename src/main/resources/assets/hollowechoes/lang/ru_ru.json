@@ -259,5 +259,20 @@
   "message.hollowechoes.gardener_cow.say.3": "Корова мычит: «Муу. Это значит, что морковь надо поливать».",
   "message.hollowechoes.gardener_cow.say.4": "Корова мычит: «Я бы посадила пшеницу, но у меня копытца».",
   "message.hollowechoes.gardener_cow.say.5": "Корова мычит: «Плата за работу — сено. И никаких вопросов».",
-  "message.hollowechoes.wolf_warning": "Твой волк учуял опасность поблизости!"
+  "message.hollowechoes.wolf_warning": "Твой волк учуял опасность поблизости!",
+  "event.hollowechoes.april_fools.name.5": "Перевёрнутая роща",
+  "event.hollowechoes.april_fools.inverted_tree": "ДЕРЕВО РАСТЁТ НЕ ТУДА. Кажется, корни смотрят в небо!",
+  "entity.hollowechoes.philosopher_villager": "Философ-житель",
+  "entity.hollowechoes.ram_goat": "Козёл-охранник",
+  "entity.hollowechoes.pollen_bee": "Пчела-агроном",
+  "message.hollowechoes.philosopher_villager.0": "Житель шепчет: «А если кровать на самом деле просто очень длинный сундук?»",
+  "message.hollowechoes.philosopher_villager.1": "Житель задумчиво говорит: «Почему мы называем это шахтой, если там нет шахмат?»",
+  "message.hollowechoes.philosopher_villager.2": "Житель сообщает: «Я видел, как лодка прыгала. Теперь я ничему не удивляюсь».",
+  "message.hollowechoes.philosopher_villager.3": "Житель размышляет: «Крипер — это просто кактус, который слишком много гуляет».",
+  "message.hollowechoes.philosopher_villager.4": "Житель шепчет: «Солнце квадратное. Значит, сыр тоже может быть квадратным».",
+  "message.hollowechoes.philosopher_villager.5": "Житель заявляет: «Если поставить два забора рядом, получится очень длинный забор».",
+  "message.hollowechoes.philosopher_villager.6": "Житель вздыхает: «Я всю жизнь искал смысл. Он оказался в бочке».",
+  "message.hollowechoes.philosopher_villager.7": "Житель говорит: «Не доверяй лестницам. Они всегда куда-то ведут».",
+  "message.hollowechoes.ram_goat.hit": "Козёл врезался в монстра и отправил его в полёт!",
+  "message.hollowechoes.pollen_bee.grew": "Пчела-агроном ускорила рост растения."
 }
