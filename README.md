@@ -166,3 +166,37 @@ Replaced malformed creature texture files and the previously damaged Rubber Chic
 - Plant, thorn, bedroll and lantern textures use dedicated cutout rendering so transparent pixels do not turn into opaque squares.
 
 The bundled Rubber Chicken squeak is a short original synthesized toy sound; no third-party recording is redistributed.
+
+
+## 2.1.0 — Chaos Unleashed
+
+The 2.0 relics and vanilla beach-boat behaviour are retained. This release adds more surprises without turning ordinary play into constant entity spam.
+
+### Pocket Oracle: twenty possible outcomes
+- The original short effects and twenty-chicken shower remain.
+- New outcomes can call in a flock of bats, a frog parade, colourful sheep or suspiciously cheerful pigs; cause baked-potato rain; highlight nearby mobs; briefly lift hostiles; speed up peaceful creatures; or produce a small emerald surprise.
+- Summons use safe-ground checks and local population limits. Bats are placed above clear ground rather than inside blocks.
+
+### Resonant Tuning Fork
+- Four modes: **ores**, **treasure** (chests, barrels, ender chests and spawners), **hostiles**, and **oddities**.
+- The oddities mode detects Hollow Echoes creatures and ordinary vanilla boats.
+- A result now reports the target, approximate distance, compass direction, whether it is above/below you, and its exact XYZ block coordinates. The scan does not force-load chunks.
+
+### Vanilla world misbehaviour
+- **Prism Sheep:** an extremely rare sheep cycles through bright wool colours and sheds subtle amethyst-like particles.
+- **Creeper sneeze:** an unlit creeper can occasionally sneeze and hop. This never starts or advances its fuse.
+- **Skeleton fumble:** a skeleton in combat may briefly stumble with its bow.
+- **Beach boats:** empty ordinary vanilla boats continue to hop and scoot towards nearby water. They stop when occupied.
+- The separate four-legged Walking Boat no longer naturally spawns and is hidden from the creative tab. Its entity registration remains in place for compatibility with existing worlds and saved entities.
+
+### Visual handling
+- Cross-shaped plants and soft transparent plant models use a crisp alpha cutout render pass, avoiding the mipmapped colour fringes that can make transparent pixels look opaque.
+- The Camp Lantern keeps its translucent render pass so the glass can show the world through its partially transparent pixels.
+
+### Existing curios and creatures retained
+- Keel Heart, Storm Pearl, Star Fragment and Tempest Core keep their active abilities and cooldowns from 2.0.0.
+- The War Pig still shoots arrows and builds a limited barricade while fighting.
+- The Barter Zombie still trades rotten flesh, gold and emeralds.
+- The Rubber Chicken continues to use the bundled short synthesized squeak and can summon up to twenty chickens. The bundled audio remains an original sound, not an unlicensed recording taken from a sound-effects website.
+
+Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
