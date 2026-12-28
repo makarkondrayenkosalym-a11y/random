@@ -53,8 +53,8 @@ public final class OddOmenItem extends Item {
                 case 2 -> player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 12));
                 case 3 -> player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 20));
                 case 4 -> player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5));
-                case 5 -> player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 20 * 4));
-                case 6 -> player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 6));
+                case 5 -> player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 20 * 4));
+                case 6 -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 6));
                 default -> {
                     // Sometimes the oracle has nothing useful to say.
                 }
