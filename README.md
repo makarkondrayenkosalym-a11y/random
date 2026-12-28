@@ -80,3 +80,7 @@ MIT. See [LICENSE](LICENSE).
 - Meteor showers send five falling magma blocks down around players. Impacts make small craters and may leave Star Fragments.
 - Selected thunderstorms cause gravity waves that lift nearby animals, monsters and exposed players. Roofs protect against the wave.
 - New Storm Pearl and Star Fragment items, spawn egg and challenge advancements.
+
+
+### 1.8.1 visual hotfix
+- Reworked the Sky Manta's 128×128 UV atlas with distinct dorsal plating, luminous wing veins, membrane panels, fins and bioluminescent tendrils.
