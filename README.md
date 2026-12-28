@@ -365,3 +365,21 @@ The nonsense is no longer limited to a few farm animals. Most ordinary mobs now 
 Around 76–90% of mobs receive one persistent quirk depending on their category. Each quirk triggers only every few seconds with a per-mob timer; effects are server-authoritative and do not spawn extra mobs or edit blocks.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.8.0 — Reality Meltdown
+
+The mobs were only the beginning. Short world-wide reality glitches now erupt in the Overworld.
+
+Seven temporary anomalies can begin without warning and last 36 seconds:
+- **Hotbar Roulette:** two hotbar slots swap every five seconds. Items are never removed or duplicated, and the shuffle pauses while a container is open.
+- **Gravity Sneeze:** players repeatedly bob upward, then drift down under Slow Falling.
+- **Item Rebellion:** nearby dropped items spring into the air and scatter without being consumed.
+- **The Floor Is A Trampoline:** solid ground occasionally bounces the player upward, with particles made from the actual floor block.
+- **Block Echoes:** nearby blocks emit their own block particles and strange chimes. No terrain is changed.
+- **Mob Blackout:** nearby mobs receive random speed, jump, glowing or slow-fall effects and spin around.
+- **Camera Has Opinions:** the player's view spins in abrupt turns while portal particles flicker around them.
+
+Anomalies are server-authoritative, local to the Overworld's loaded player area, and use short cooldowns. They do not delete inventory, break blocks, spawn extra mobs, or force-load chunks. A quiet interval separates each anomaly.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
