@@ -229,5 +229,7 @@
   "entity.hollowechoes.treasure_pig.finished": "Treasure Sniffer Pig (dug everything up)",
   "message.hollowechoes.barter_zombie.copper": "Copper deal: %1$s %2$s.",
   "message.hollowechoes.barter_zombie.amethyst": "Amethyst exchange: %1$s %2$s.",
-  "message.hollowechoes.barter_zombie.iron": "Iron deal: %1$s %2$s."
+  "message.hollowechoes.barter_zombie.iron": "Iron deal: %1$s %2$s.",
+  "advancements.hollowechoes.treasure_pig.title": "A Nose for Treasure",
+  "advancements.hollowechoes.treasure_pig.description": "Find a treasure-sniffing pig and watch it dig up its first find."
 }
