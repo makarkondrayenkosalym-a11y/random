@@ -186,7 +186,7 @@
   "message.hollowechoes.star_fragment_activated": "ОСКОЛОК ЗВЕЗДЫ ВСПЫХНУЛ! Враги горят.",
   "message.hollowechoes.tempest_core_activated": "ЯДРО БУРИ СОЗДАЛО ВИХРЬ!",
   "event.hollowechoes.war_pig_builds": "СВИНЬЯ СТРОИТ УКРЕПЛЕНИЕ! Она ещё и стреляет?!",
-  "message.hollowechoes.barter_zombie.offer": "Зомби-барыга принимает гнилую плоть, золото или изумруды.",
+  "message.hollowechoes.barter_zombie.offer": "Зомби-барыга принимает гнилую плоть, золото, изумруды, медь, аметисты или железо.",
   "message.hollowechoes.barter_zombie.finished": "Сделок больше не будет. Зомби-барыга закрыл лавку.",
   "message.hollowechoes.barter_zombie.rotten_flesh": "Продано %1$s ед. за %2$s.",
   "message.hollowechoes.barter_zombie.gold": "Золото обменено на %1$s ед. %2$s.",
@@ -224,5 +224,10 @@
   "message.hollowechoes.oracle.potatoes_arrived": "С неба упало %1$s печёных картофелин.",
   "message.hollowechoes.oracle.glowing_mobs": "Подсвечено существ поблизости: %1$s.",
   "message.hollowechoes.oracle.hostiles_lifted": "Поднято в воздух враждебных существ: %1$s.",
-  "message.hollowechoes.oracle.critters_racing": "Ускорено мирных существ: %1$s."
+  "message.hollowechoes.oracle.critters_racing": "Ускорено мирных существ: %1$s.",
+  "entity.hollowechoes.treasure_pig": "Свинья-кладоискатель",
+  "entity.hollowechoes.treasure_pig.finished": "Свинья-кладоискатель (всё выкопала)",
+  "message.hollowechoes.barter_zombie.copper": "Медная сделка: %1$s ед. %2$s.",
+  "message.hollowechoes.barter_zombie.amethyst": "Аметистовый обмен: %1$s ед. %2$s.",
+  "message.hollowechoes.barter_zombie.iron": "Железная сделка: %1$s ед. %2$s."
 }
