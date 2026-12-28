@@ -334,3 +334,17 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - All new behaviours are server-side, low-frequency and local. The grove never edits an occupied block.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.6.0 — Animal Uprising
+
+Ordinary animals have decided that being passive is no longer an option.
+
+- **Every pig is defensive.** When one pig is attacked, nearby pigs rally to its defence, rush the attacker and ram it. The herd response is capped locally and expires after a short fight.
+- **Half of all cows can fly.** A marked cow launches away when struck, then floats down with temporary slow falling. This is a true escape reaction, not a cosmetic particle trick.
+- **Sheep stampedes.** Hitting one sheep can panic and accelerate a nearby flock, sending the whole group scattering.
+- **Rocket chickens.** Half of ordinary chickens react to danger with an absurd upward burst and a short slow-fall glide.
+- **Goat retaliation.** A goat that gets hit can immediately headbutt its attacker.
+
+The behaviours retain vanilla entity types and models. They are server-authoritative, use per-entity cooldowns, and keep group reactions local to avoid runaway entity or tick costs.
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
