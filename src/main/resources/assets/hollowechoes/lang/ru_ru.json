@@ -274,5 +274,10 @@
   "message.hollowechoes.philosopher_villager.6": "Житель вздыхает: «Я всю жизнь искал смысл. Он оказался в бочке».",
   "message.hollowechoes.philosopher_villager.7": "Житель говорит: «Не доверяй лестницам. Они всегда куда-то ведут».",
   "message.hollowechoes.ram_goat.hit": "Козёл врезался в монстра и отправил его в полёт!",
-  "message.hollowechoes.pollen_bee.grew": "Пчела-агроном ускорила рост растения."
+  "message.hollowechoes.pollen_bee.grew": "Пчела-агроном ускорила рост растения.",
+  "message.hollowechoes.pig_herd_defends": "СВИНЬИ ВСЁ ЗАПОМНИЛИ! Всё стадо несётся в атаку!",
+  "message.hollowechoes.cow_launch": "МУУ-РАКЕТА! Корова успешно взлетела.",
+  "message.hollowechoes.sheep_stampede": "ОВЕЧЬЯ ПАНИКА! Шерстяное безумие распространяется.",
+  "message.hollowechoes.chicken_rocket": "Курица официально отказалась подчиняться гравитации.",
+  "message.hollowechoes.goat_counter": "Козёл отправил жалобу лбом."
 }
