@@ -14,14 +14,14 @@ public final class CreativeTabEvents {
     @SubscribeEvent
     public static void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.ECHO_SHARD);
+            event.accept(ModItems.ECHO_SHARD.get());
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModItems.TUNING_FORK);
+            event.accept(ModItems.TUNING_FORK.get());
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-            event.accept(ModItems.ECHO_ORE);
-            event.accept(ModItems.DEEPSLATE_ECHO_ORE);
+            event.accept(ModItems.ECHO_ORE.get());
+            event.accept(ModItems.DEEPSLATE_ECHO_ORE.get());
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(ModItems.ECHO_LAMP);
+            event.accept(ModItems.ECHO_LAMP.get());
         }
     }
 }
