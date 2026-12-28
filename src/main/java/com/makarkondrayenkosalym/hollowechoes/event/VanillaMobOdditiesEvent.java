@@ -165,7 +165,6 @@ public final class VanillaMobOdditiesEvent {
         zombie.setDropChance(EquipmentSlot.HEAD, 0.0F);
         zombie.setCustomName(Component.translatable("entity.hollowechoes.barter_zombie"));
         zombie.setCustomNameVisible(true);
-        zombie.setPersistenceRequired();
         zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                 net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 60 * 10, 0));
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
