@@ -33,7 +33,9 @@ public final class HollowEchoesClientEvents {
     @SubscribeEvent
     public static void setTransparentBlockRenderLayers(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            RenderType cutout = RenderType.cutoutMipped();
+            // Use alpha cutout (not mipmapped cutout): tiny transparent pixels in cross-shaped and soft models
+            // must remain crisp instead of creating coloured halos around every texture colour.
+            RenderType cutout = RenderType.cutout();
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_MINT.get(), cutout);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.SUNROOT_BLOOM.get(), cutout);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FROSTCAP.get(), cutout);
