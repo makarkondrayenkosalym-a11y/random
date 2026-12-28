@@ -56,7 +56,7 @@ public final class KeelHeartItem extends Item {
             serverLevel.sendParticles(ParticleTypes.SPLASH,
                     player.getX(), player.getY(), player.getZ(),
                     48, 2.6D, 0.6D, 2.6D, 0.12D);
-            serverLevel.playSound(null, player.blockPosition(), SoundEvents.CONDUIT_ACTIVATED,
+            serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.PLAYERS, 1.15F, 0.72F);
             player.displayClientMessage(Component.translatable("message.hollowechoes.keel_heart_activated")
                     .withStyle(ChatFormatting.AQUA), true);

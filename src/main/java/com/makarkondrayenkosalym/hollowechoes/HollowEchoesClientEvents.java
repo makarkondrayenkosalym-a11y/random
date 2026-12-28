@@ -67,7 +67,7 @@ public final class HollowEchoesClientEvents {
         event.registerEntityRenderer(ModEntities.TEMPEST_LEVIATHAN.get(), TempestLeviathanRenderer::new);
         event.registerEntityRenderer(ModEntities.WAR_PIG.get(), WarPigRenderer::new);
         event.registerEntityRenderer(ModEntities.WALKING_BOAT.get(), WalkingBoatRenderer::new);
-        event.registerEntityRenderer(ModEntities.BARTER_ZOMBIE.get(), context -> new ZombieRenderer<>(context));
+        event.registerEntityRenderer(ModEntities.BARTER_ZOMBIE.get(), context -> new ZombieRenderer(context));
     }
 
     private HollowEchoesClientEvents() {
