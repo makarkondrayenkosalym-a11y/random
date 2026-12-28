@@ -18,7 +18,6 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -284,6 +283,10 @@ public final class AprilFoolsEvents {
     }
 
     private static boolean spawnPotato(ServerLevel level, ServerPlayer player) {
+        if (level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(24.0D),
+                ItemEntity::isAlive).size() >= 24) {
+            return false;
+        }
         int x = player.blockPosition().getX() + level.random.nextInt(13) - 6;
         int z = player.blockPosition().getZ() + level.random.nextInt(13) - 6;
         if (!level.hasChunkAt(new BlockPos(x, player.blockPosition().getY(), z))) {
