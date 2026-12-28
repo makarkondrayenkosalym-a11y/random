@@ -515,7 +515,7 @@ public final class VanillaMobOdditiesEvent {
         chicken.playSound(SoundEvents.CHICKEN_HURT, 0.65F, 1.7F);
         level.sendParticles(ParticleTypes.CLOUD, chicken.getX(), chicken.getY() + 0.25D, chicken.getZ(),
                 7, 0.2D, 0.15D, 0.2D, 0.035D);
-        level.sendParticles(ParticleTypes.FEATHER, chicken.getX(), chicken.getY() + 0.4D, chicken.getZ(),
+        level.sendParticles(ParticleTypes.POOF, chicken.getX(), chicken.getY() + 0.4D, chicken.getZ(),
                 9, 0.22D, 0.2D, 0.22D, 0.06D);
     }
 
