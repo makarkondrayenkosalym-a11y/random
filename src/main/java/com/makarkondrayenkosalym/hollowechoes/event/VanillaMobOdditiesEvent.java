@@ -19,6 +19,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Goat;
+import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
@@ -27,11 +29,13 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -72,6 +76,13 @@ public final class VanillaMobOdditiesEvent {
     private static final int MAX_TRADES = 4;
 
     private static final String WOLF_WARNING_NEXT_TAG = "hollowechoes_wolf_warning_next";
+
+    private static final String PHILOSOPHER_VILLAGER_TAG = "hollowechoes_philosopher_villager";
+    private static final String PHILOSOPHER_NEXT_TALK_TAG = "hollowechoes_philosopher_next_talk";
+    private static final String RAM_GOAT_TAG = "hollowechoes_ram_goat";
+    private static final String RAM_GOAT_NEXT_TAG = "hollowechoes_ram_goat_next";
+    private static final String POLLEN_BEE_TAG = "hollowechoes_pollen_bee";
+    private static final String POLLEN_BEE_NEXT_TAG = "hollowechoes_pollen_bee_next";
 
     private static final DyeColor[] PRISM_PALETTE = {
             DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW, DyeColor.LIME,
@@ -155,6 +166,44 @@ public final class VanillaMobOdditiesEvent {
             if (level.random.nextInt(5) == 0) {
                 markAsTrader(zombie, level);
             }
+        }
+
+        if (event.getEntity() instanceof Villager villager && !villager.isBaby()
+                && !villager.getPersistentData().getBoolean(PHILOSOPHER_VILLAGER_TAG)
+                && level.random.nextInt(340) == 0) {
+            villager.getPersistentData().putBoolean(PHILOSOPHER_VILLAGER_TAG, true);
+            villager.getPersistentData().putLong(PHILOSOPHER_NEXT_TALK_TAG, level.getGameTime() + 100L);
+            villager.setCustomName(Component.translatable("entity.hollowechoes.philosopher_villager"));
+            villager.setCustomNameVisible(true);
+            level.sendParticles(ParticleTypes.ENCHANT,
+                    villager.getX(), villager.getY() + 1.4D, villager.getZ(),
+                    10, 0.3D, 0.25D, 0.3D, 0.04D);
+        }
+
+        if (event.getEntity() instanceof Goat goat
+                && !goat.getPersistentData().getBoolean(RAM_GOAT_TAG)
+                && level.random.nextInt(220) == 0) {
+            goat.getPersistentData().putBoolean(RAM_GOAT_TAG, true);
+            goat.getPersistentData().putLong(RAM_GOAT_NEXT_TAG, level.getGameTime() + 60L);
+            goat.setCustomName(Component.translatable("entity.hollowechoes.ram_goat"));
+            goat.setCustomNameVisible(true);
+            level.sendParticles(ParticleTypes.CRIT,
+                    goat.getX(), goat.getY() + 0.7D, goat.getZ(),
+                    9, 0.28D, 0.25D, 0.28D, 0.035D);
+            level.playSound(null, goat.blockPosition(), SoundEvents.GOAT_AMBIENT,
+                    SoundSource.NEUTRAL, 0.65F, 1.45F);
+        }
+
+        if (event.getEntity() instanceof Bee bee
+                && !bee.getPersistentData().getBoolean(POLLEN_BEE_TAG)
+                && level.random.nextInt(180) == 0) {
+            bee.getPersistentData().putBoolean(POLLEN_BEE_TAG, true);
+            bee.getPersistentData().putLong(POLLEN_BEE_NEXT_TAG, level.getGameTime() + 300L);
+            bee.setCustomName(Component.translatable("entity.hollowechoes.pollen_bee"));
+            bee.setCustomNameVisible(true);
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                    bee.getX(), bee.getY() + 0.2D, bee.getZ(),
+                    7, 0.22D, 0.25D, 0.22D, 0.02D);
         }
     }
 
@@ -298,6 +347,18 @@ public final class VanillaMobOdditiesEvent {
         }
         if (entity instanceof Wolf wolf && entity.tickCount % 40 == 0) {
             tickWolfWarning(level, wolf);
+        }
+        if (entity instanceof Villager villager && villager.getPersistentData().getBoolean(PHILOSOPHER_VILLAGER_TAG)
+                && entity.tickCount % 40 == 0) {
+            tickPhilosopherVillager(level, villager);
+        }
+        if (entity instanceof Goat goat && goat.getPersistentData().getBoolean(RAM_GOAT_TAG)
+                && entity.tickCount % 20 == 0) {
+            tickRamGoat(level, goat);
+        }
+        if (entity instanceof Bee bee && bee.getPersistentData().getBoolean(POLLEN_BEE_TAG)
+                && entity.tickCount % 80 == 0) {
+            tickPollenBee(level, bee);
         }
 
         if (entity.tickCount % 80 != 0) {
@@ -530,6 +591,107 @@ public final class VanillaMobOdditiesEvent {
             owner.displayClientMessage(Component.translatable("message.hollowechoes.wolf_warning")
                     .withStyle(ChatFormatting.YELLOW), true);
         }
+    }
+
+    private static void tickPhilosopherVillager(ServerLevel level, Villager villager) {
+        long now = level.getGameTime();
+        if (now < villager.getPersistentData().getLong(PHILOSOPHER_NEXT_TALK_TAG)
+                || level.random.nextInt(4) != 0) {
+            return;
+        }
+        ServerPlayer player = nearestPlayer(level, villager, 10.0D);
+        if (player == null) {
+            return;
+        }
+
+        villager.getPersistentData().putLong(PHILOSOPHER_NEXT_TALK_TAG, now + 20L * 35L);
+        int thought = level.random.nextInt(8);
+        player.displayClientMessage(Component.translatable(
+                "message.hollowechoes.philosopher_villager." + thought)
+                .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        villager.playSound(SoundEvents.VILLAGER_AMBIENT, 0.55F,
+                0.75F + level.random.nextFloat() * 0.35F);
+        level.sendParticles(ParticleTypes.ENCHANT,
+                villager.getX(), villager.getY() + 1.35D, villager.getZ(),
+                5, 0.2D, 0.2D, 0.2D, 0.04D);
+    }
+
+    private static void tickRamGoat(ServerLevel level, Goat goat) {
+        long now = level.getGameTime();
+        if (now < goat.getPersistentData().getLong(RAM_GOAT_NEXT_TAG)
+                || goat.isPassenger() || !goat.isAlive()) {
+            return;
+        }
+
+        Monster target = null;
+        double bestDistance = 8.0D * 8.0D;
+        for (Monster candidate : level.getEntitiesOfClass(Monster.class,
+                goat.getBoundingBox().inflate(8.0D), mob -> mob.isAlive() && !mob.isAlliedTo(goat))) {
+            double distance = goat.distanceToSqr(candidate);
+            if (distance < bestDistance && goat.hasLineOfSight(candidate)) {
+                target = candidate;
+                bestDistance = distance;
+            }
+        }
+        if (target == null) {
+            return;
+        }
+
+        goat.getPersistentData().putLong(RAM_GOAT_NEXT_TAG, now + 20L * 12L);
+        double dx = target.getX() - goat.getX();
+        double dz = target.getZ() - goat.getZ();
+        double length = Math.max(0.001D, Math.sqrt(dx * dx + dz * dz));
+        double pushX = dx / length;
+        double pushZ = dz / length;
+
+        target.hurt(level.damageSources().mobAttack(goat), 4.0F);
+        target.setDeltaMovement(target.getDeltaMovement().add(pushX * 0.9D, 0.38D, pushZ * 0.9D));
+        target.hasImpulse = true;
+        goat.setDeltaMovement(goat.getDeltaMovement().add(-pushX * 0.12D, 0.08D, -pushZ * 0.12D));
+        goat.playSound(SoundEvents.GOAT_RAM_IMPACT, 0.9F,
+                0.75F + level.random.nextFloat() * 0.25F);
+        level.sendParticles(ParticleTypes.CRIT,
+                target.getX(), target.getY() + target.getBbHeight() * 0.5D, target.getZ(),
+                10, 0.28D, 0.25D, 0.28D, 0.035D);
+    }
+
+    private static void tickPollenBee(ServerLevel level, Bee bee) {
+        if (!bee.isAlive() || !bee.hasNectar()
+                || level.getGameTime() < bee.getPersistentData().getLong(POLLEN_BEE_NEXT_TAG)) {
+            return;
+        }
+
+        BlockPos origin = bee.blockPosition();
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                for (int dy = -1; dy <= 2; dy++) {
+                    BlockPos pos = origin.offset(dx, dy, dz);
+                    if (!level.hasChunkAt(pos)) {
+                        continue;
+                    }
+                    BlockState state = level.getBlockState(pos);
+                    if (!(state.getBlock() instanceof CropBlock crop)) {
+                        continue;
+                    }
+
+                    int age = crop.getAge(state);
+                    if (age >= crop.getMaxAge()) {
+                        continue;
+                    }
+
+                    level.setBlock(pos, state.setValue(crop.getAgeProperty(), age + 1), 2);
+                    bee.getPersistentData().putLong(POLLEN_BEE_NEXT_TAG, level.getGameTime() + 20L * 50L);
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                            pos.getX() + 0.5D, pos.getY() + 0.7D, pos.getZ() + 0.5D,
+                            7, 0.2D, 0.2D, 0.2D, 0.025D);
+                    level.playSound(null, pos, SoundEvents.CROP_PLANTED,
+                            SoundSource.NEUTRAL, 0.35F, 1.3F);
+                    return;
+                }
+            }
+        }
+
+        bee.getPersistentData().putLong(POLLEN_BEE_NEXT_TAG, level.getGameTime() + 100L);
     }
 
     private static ServerPlayer nearestPlayer(ServerLevel level, Entity entity, double range) {
