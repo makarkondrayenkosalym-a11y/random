@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/lantern",
+  "textures": {
+    "lantern": "hollowechoes:block/camp_lantern_on",
+    "particle": "hollowechoes:block/camp_lantern_on"
+  }
+}
