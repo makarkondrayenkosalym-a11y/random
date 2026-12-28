@@ -1,0 +1,20 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "minecraft:chicken"},
+    "title": {"translate": "advancements.hollowechoes.sky_chickens.title"},
+    "description": {"translate": "advancements.hollowechoes.sky_chickens.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 0.0,
+    "y": -4.0
+  },
+  "criteria": {
+    "chicken_rain": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [["chicken_rain"]]
+}

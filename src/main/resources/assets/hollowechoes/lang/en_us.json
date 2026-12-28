@@ -89,5 +89,9 @@
   "event.hollowechoes.wrong_night": "The night answers with an unfamiliar rustle. Something is close...",
   "event.hollowechoes.no_ambush": "The rustling fades. Nothing came this time.",
   "advancements.hollowechoes.first_pantry_thief.title": "Where Did My Food Go?!",
-  "advancements.hollowechoes.first_pantry_thief.description": "Defeat a Pantry Thief for the first time."
+  "advancements.hollowechoes.first_pantry_thief.description": "Defeat a Pantry Thief for the first time.",
+  "advancements.hollowechoes.first_bog_hopper.title": "A Bouncy Problem",
+  "advancements.hollowechoes.first_bog_hopper.description": "Defeat a Bog Hopper.",
+  "advancements.hollowechoes.wrong_night.title": "The Night Came for You",
+  "advancements.hollowechoes.wrong_night.description": "Survive a real Hollow Echoes night ambush."
 }

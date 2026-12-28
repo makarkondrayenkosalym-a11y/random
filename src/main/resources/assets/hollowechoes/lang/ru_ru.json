@@ -89,5 +89,9 @@
   "event.hollowechoes.wrong_night": "Ночь ответила чужим шорохом. Кто-то уже рядом...",
   "event.hollowechoes.no_ambush": "Шорох затих. На этот раз никто не пришёл.",
   "advancements.hollowechoes.first_pantry_thief.title": "Где моя еда?!",
-  "advancements.hollowechoes.first_pantry_thief.description": "Впервые победите пайкоеда."
+  "advancements.hollowechoes.first_pantry_thief.description": "Впервые победите пайкоеда.",
+  "advancements.hollowechoes.first_bog_hopper.title": "Прыгучая проблема",
+  "advancements.hollowechoes.first_bog_hopper.description": "Победите болотного прыгуна.",
+  "advancements.hollowechoes.wrong_night.title": "Ночь пришла за тобой",
+  "advancements.hollowechoes.wrong_night.description": "Переживите настоящую ночную засаду Hollow Echoes."
 }

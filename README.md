@@ -1,8 +1,11 @@
 # Hollow Echoes
 
-An exploration and small-world-survival mod for **Minecraft 1.20.1**.
+An exploration and small-world-survival mod for **Minecraft 1.20.1**, built for **Forge 47.2.0** and **Java 17**.
+
+Hollow Echoes adds odd creatures, dangerous plants, unusual survival gear, strange events, and small changes to familiar vanilla interactions. The goal is to make an ordinary world feel a little less trustworthy without replacing the whole game.
 
 ## Requirements
+
 - Minecraft 1.20.1
 - Minecraft Forge 47.2.0
 - Java 17
@@ -29,37 +32,33 @@ A compact travel loop for players who explore far from their base.
 - **Trail Ration:** craft cooked beef, bread and wild mint into a filling meal (8 hunger points).
 
 ### Questionable curios
-A tiny collection of harmless oddities for players who enjoy unpredictable tools.
-- **Pocket Oracle:** craft it from an Echo Shard, amethyst and a bone. Right-click for one of eight short omens: a brief buff, a brief nuisance, or absolutely nothing. It never consumes itself and has a 25-second cooldown.
+- **Pocket Oracle:** right-click for one of nine strange effects or a rare shower of three chickens. Outcomes include brief buffs, glowing, nausea, slowness, weakness and night vision. It has a 30-second cooldown and never consumes itself.
 - **Rubber Chicken:** craft it from a feather, leather, yellow wool and string. Its ridiculous squawk calls living chickens within 16 blocks toward you. It has a 35-second cooldown and does not consume itself.
-- Both curios have their own pixel-art item textures and discovery advancements.
+
+### Oddity survival
+The Overworld is no longer quite as safe after dark.
+- **Land Squid:** a small, fast land predator that spawns in coastal, wooded and grassy biomes at night. Its slap briefly blinds and weakens you.
+- **Sand Skitter:** a spiny desert hunter that leaps toward targets and leaves poison and slowness after a bite.
+- **Echo Mite:** a tiny cave predator that can spawn below Y=48. Its bite causes hunger and disorientation.
+- **Bog Hopper:** a swamp predator with a heavy leap. Its hit can poison, disorient and slow you.
+- **Pantry Thief:** a quick scavenger from plains and forests. A successful bite can steal one edible item from your inventory; it runs faster after getting a snack.
+- **Thorn Patch:** naturally generates in deserts, badlands and savannas. Crossing it hurts and slows living creatures.
+- **Bouncecap Mushroom:** a strange forest mushroom that throws living creatures high into the air and briefly disorients them.
+- **Spore Pod:** a poisonous plant found in swamps and dark forests. Standing on it releases a spore puff that poisons and confuses.
+- **Wrong Night:** once per night, each player has a small chance to hear an ominous sound and draw a two-creature ambush from local oddities.
+
+### Vanilla world anomalies (1.6.0)
+Hollow Echoes also interferes with a few familiar parts of Minecraft:
+- **The Wrong Bell:** ringing a vanilla bell at night has a one-in-three chance to reveal nearby hostile mobs with Glowing and summon an Echo Mite outside the immediate area. Each player gets a short cooldown so the bell cannot be spammed.
+- **Strange Aftertaste:** after eating ordinary vanilla food, there is a one-in-64 chance of receiving a brief unexpected effect. It can be useful or inconvenient; modded foods are not affected.
+
+### Creative inventory and advancements
+- **Hollow Echoes — Oddities** contains the mod's blocks, plants and creature spawn eggs.
+- **Hollow Echoes — Items** contains portable equipment, food, drinks and curios.
+- All Hollow Echoes advancements now live under one dedicated root tab instead of appearing as unrelated tabs. The tab uses a custom dark amethyst background and includes the older achievements as well as the new Oracle, bell and food discoveries.
 
 ### Build
 Run `gradle --no-daemon clean build` with Java 17 and Gradle 8.8. The GitHub Actions workflow builds the mod on pushes and pull requests and uploads the JAR as an artifact.
 
 ## License
 MIT. See [LICENSE](LICENSE).
-
-### Oddity survival (1.4.0)
-The Overworld is no longer quite as safe after dark.
-- **Land Squid:** a small, fast land predator that spawns in coastal, wooded and grassy biomes at night. Its slap briefly blinds and weakens you.
-- **Sand Skitter:** a spiny desert hunter that leaps toward targets and leaves poison and slowness after a bite.
-- **Echo Mite:** a tiny cave predator that can spawn below Y=48. Its bite causes hunger and disorientation.
-- **Thorn Patch:** naturally generates in deserts, badlands and savannas. Crossing it hurts and slows living creatures. It can be broken and replanted.
-- The three creatures have different health, speed, attack strength, sounds, loot and spawn eggs.
-
-### Dedicated creative tab
-All Hollow Echoes blocks, plants, food, tools, curios and creature spawn eggs are now collected in the **Hollow Echoes** tab instead of being scattered across vanilla tabs.
-
-
-### Unstable survival (1.5.0)
-Exploring the Overworld now comes with a few new kinds of trouble.
-- **Bog Hopper:** a swamp predator with a heavy leap. Its hit can poison, disorient and slow you.
-- **Pantry Thief:** a quick little scavenger from plains and forests. There is a chance that a successful bite steals one edible item from your inventory; it runs faster after getting a snack.
-- **Wrong Night:** once per night, each player has a small chance to hear an ominous cave-like sound and draw a two-creature ambush from the local oddities.
-- **Bouncecap Mushroom:** a strange forest mushroom that throws living creatures high into the air and briefly disorients them.
-- **Spore Pod:** a poisonous plant found in swamps and dark forests. Standing on it releases a spore puff that poisons and confuses.
-- Both new creatures have spawn eggs, distinct textures, loot tables and natural biome spawning. Both plants generate naturally in their own biome groups.
-
-The separate **Hollow Echoes** creative tab now includes the new blocks and spawn eggs as well.
-

@@ -1,6 +1,7 @@
 package com.makarkondrayenkosalym.hollowechoes.event;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
+import com.makarkondrayenkosalym.hollowechoes.HollowEchoesAchievements;
 import com.makarkondrayenkosalym.hollowechoes.entity.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -90,6 +91,8 @@ public final class OddityNightEvents {
 
         if (spawned == 0) {
             player.displayClientMessage(Component.translatable("event.hollowechoes.no_ambush"), true);
+        } else {
+            HollowEchoesAchievements.award(player, "wrong_night", "ambushed");
         }
     }
 

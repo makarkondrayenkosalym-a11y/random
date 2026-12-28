@@ -1,0 +1,20 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:echo_mite_spawn_egg"},
+    "title": {"translate": "advancements.hollowechoes.wrong_night.title"},
+    "description": {"translate": "advancements.hollowechoes.wrong_night.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 0.0,
+    "y": 3.0
+  },
+  "criteria": {
+    "ambushed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [["ambushed"]]
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:bog_hopper_spawn_egg"},
+    "title": {"translate": "advancements.hollowechoes.first_bog_hopper.title"},
+    "description": {"translate": "advancements.hollowechoes.first_bog_hopper.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 2.0,
+    "y": 2.0
+  },
+  "criteria": {
+    "defeat_bog_hopper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {"entity": {"type": "hollowechoes:bog_hopper"}}
+    }
+  },
+  "requirements": [["defeat_bog_hopper"]]
+}
