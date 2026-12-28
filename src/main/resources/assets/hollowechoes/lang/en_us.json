@@ -186,7 +186,7 @@
   "message.hollowechoes.star_fragment_activated": "THE STAR FRAGMENT ERUPTS! Your enemies are burning.",
   "message.hollowechoes.tempest_core_activated": "THE TEMPEST CORE HAS FORMED A VORTEX!",
   "event.hollowechoes.war_pig_builds": "THE PIG IS BUILDING COVER! AND IT'S SHOOTING ARROWS?!",
-  "message.hollowechoes.barter_zombie.offer": "The Barter Zombie accepts rotten flesh, gold or emeralds.",
+  "message.hollowechoes.barter_zombie.offer": "The Barter Zombie accepts rotten flesh, gold, emeralds, copper, amethyst or iron.",
   "message.hollowechoes.barter_zombie.finished": "No more deals. The Barter Zombie has closed its stall.",
   "message.hollowechoes.barter_zombie.rotten_flesh": "Traded for %1$s %2$s.",
   "message.hollowechoes.barter_zombie.gold": "Gold exchanged for %1$s %2$s.",
@@ -224,5 +224,10 @@
   "message.hollowechoes.oracle.potatoes_arrived": "%1$s baked potatoes fell from the sky.",
   "message.hollowechoes.oracle.glowing_mobs": "Nearby creatures highlighted: %1$s.",
   "message.hollowechoes.oracle.hostiles_lifted": "Hostile creatures lifted into the air: %1$s.",
-  "message.hollowechoes.oracle.critters_racing": "Peaceful creatures given a speed boost: %1$s."
+  "message.hollowechoes.oracle.critters_racing": "Peaceful creatures given a speed boost: %1$s.",
+  "entity.hollowechoes.treasure_pig": "Treasure Sniffer Pig",
+  "entity.hollowechoes.treasure_pig.finished": "Treasure Sniffer Pig (dug everything up)",
+  "message.hollowechoes.barter_zombie.copper": "Copper deal: %1$s %2$s.",
+  "message.hollowechoes.barter_zombie.amethyst": "Amethyst exchange: %1$s %2$s.",
+  "message.hollowechoes.barter_zombie.iron": "Iron deal: %1$s %2$s."
 }
