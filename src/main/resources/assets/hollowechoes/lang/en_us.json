@@ -274,5 +274,10 @@
   "message.hollowechoes.philosopher_villager.6": "The villager sighs: \"I searched for meaning my whole life. It was in a barrel.\"",
   "message.hollowechoes.philosopher_villager.7": "The villager says: \"Never trust ladders. They always lead somewhere.\"",
   "message.hollowechoes.ram_goat.hit": "The goat rammed a monster and sent it flying!",
-  "message.hollowechoes.pollen_bee.grew": "The master gardener bee accelerated a crop's growth."
+  "message.hollowechoes.pollen_bee.grew": "The master gardener bee accelerated a crop's growth.",
+  "message.hollowechoes.pig_herd_defends": "THE PIGS REMEMBER. The whole herd is charging!",
+  "message.hollowechoes.cow_launch": "MOO-ROCKET! A cow has achieved take-off.",
+  "message.hollowechoes.sheep_stampede": "SHEEP STAMPEDE! The woolly panic is spreading.",
+  "message.hollowechoes.chicken_rocket": "A chicken has rejected gravity.",
+  "message.hollowechoes.goat_counter": "The goat has filed its complaint with its forehead."
 }
