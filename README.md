@@ -274,3 +274,39 @@ The Overworld now occasionally decides that normal Minecraft rules are optional.
 - Existing Hollow Echoes creatures, relics, the Pocket Oracle, the Resonant Tuning Fork and treasure traders remain available.
 
 Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.4.0 — Vanilla Mob Life
+
+This update focuses on the creatures players already know. Special behaviours are attached to ordinary vanilla entities rather than replacing them with new mob types.
+
+### Ordinary pigs become defenders
+- A rare regular pig (about one in 280) can become a **Guard Pig**.
+- It stays a normal pig, but fires arrows at nearby hostile monsters, including zombies.
+- When a hostile gets close, it can build a small oak-fence barricade between itself and the threat.
+- Each Guard Pig can place at most six fence blocks over its lifetime. It does not replace existing blocks.
+
+### One in five regular zombies becomes a trader
+- **20% of adult vanilla zombies** can become traders. They retain the normal zombie entity type and model; a leather helmet and merchant name mark the variant.
+- They no longer target players and are protected from sunlight so they can be approached.
+- They accept rotten flesh, gold, emeralds, copper, amethyst and iron, with the established reward pools and four-trade limit.
+- The previous custom trader-zombie biome spawn is disabled. The registered legacy entity remains for compatibility with existing saved worlds.
+
+### A cow that actually helps
+- A rare regular cow can become a **Gardener Cow** and remain an ordinary cow.
+- When a player is nearby, it plants wheat, carrots, potatoes or beetroot on empty, already-tilled farmland within the nearby garden area.
+- It can plant at most eight crops, waits between planting attempts, and occasionally shares a few ridiculous messages with its player.
+- It does not till soil or overwrite existing crops and blocks.
+
+### More personality in the world
+- Tamed wolves warn their owner when a hostile mob approaches.
+- Rainbow sheep, treasure-sniffing pigs, sneezing creepers and fumbling skeletons remain.
+- The ordinary empty boat shoreline hop now has one active server handler; a duplicate handler was removed to prevent double impulses.
+- The custom War Pig and Barter Zombie biome spawn entries are disabled. Their old entity registrations are retained for existing worlds, but their spawn eggs are no longer in the standard creative tab.
+
+### Performance and safety
+- Behaviours are server-authoritative and tick at low frequency.
+- Search areas are local and use already-loaded chunks.
+- Crop planting only fills empty farmland; pig barricades only use air blocks with solid ground; existing structures are not replaced.
+
+Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
