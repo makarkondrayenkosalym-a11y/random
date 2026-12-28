@@ -13,6 +13,10 @@ public final class OddityRenderer<T extends OddityMonster> extends MobRenderer<T
             new ResourceLocation(HollowEchoes.MOD_ID, "textures/entity/sand_skitter.png");
     private static final ResourceLocation ECHO_MITE_TEXTURE =
             new ResourceLocation(HollowEchoes.MOD_ID, "textures/entity/echo_mite.png");
+    private static final ResourceLocation BOG_HOPPER_TEXTURE =
+            new ResourceLocation(HollowEchoes.MOD_ID, "textures/entity/bog_hopper.png");
+    private static final ResourceLocation PANTRY_THIEF_TEXTURE =
+            new ResourceLocation(HollowEchoes.MOD_ID, "textures/entity/pantry_thief.png");
 
     public OddityRenderer(EntityRendererProvider.Context context) {
         super(context, new OddityModel<>(context.bakeLayer(OddityModel.LAYER_LOCATION)), 0.28F);
@@ -24,6 +28,8 @@ public final class OddityRenderer<T extends OddityMonster> extends MobRenderer<T
             case LAND_SQUID -> 0.76F;
             case SAND_SKITTER -> 0.82F;
             case ECHO_MITE -> 0.61F;
+            case BOG_HOPPER -> 0.91F;
+            case PANTRY_THIEF -> 0.72F;
         };
         poseStack.scale(scale, scale, scale);
     }
@@ -34,6 +40,8 @@ public final class OddityRenderer<T extends OddityMonster> extends MobRenderer<T
             case LAND_SQUID -> LAND_SQUID_TEXTURE;
             case SAND_SKITTER -> SAND_SKITTER_TEXTURE;
             case ECHO_MITE -> ECHO_MITE_TEXTURE;
+            case BOG_HOPPER -> BOG_HOPPER_TEXTURE;
+            case PANTRY_THIEF -> PANTRY_THIEF_TEXTURE;
         };
     }
 }

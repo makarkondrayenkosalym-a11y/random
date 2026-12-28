@@ -1,0 +1,5 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#hollowechoes:has_pantry_thief",
+  "spawners": [{"type": "hollowechoes:pantry_thief", "weight": 20, "minCount": 1, "maxCount": 1}]
+}

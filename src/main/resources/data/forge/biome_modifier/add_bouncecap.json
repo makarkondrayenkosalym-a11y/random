@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hollowechoes:has_bouncecap",
+  "features": "hollowechoes:bouncecap",
+  "step": "vegetal_decoration"
+}

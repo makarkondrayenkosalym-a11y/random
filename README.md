@@ -51,3 +51,15 @@ The Overworld is no longer quite as safe after dark.
 ### Dedicated creative tab
 All Hollow Echoes blocks, plants, food, tools, curios and creature spawn eggs are now collected in the **Hollow Echoes** tab instead of being scattered across vanilla tabs.
 
+
+### Unstable survival (1.5.0)
+Exploring the Overworld now comes with a few new kinds of trouble.
+- **Bog Hopper:** a swamp predator with a heavy leap. Its hit can poison, disorient and slow you.
+- **Pantry Thief:** a quick little scavenger from plains and forests. There is a chance that a successful bite steals one edible item from your inventory; it runs faster after getting a snack.
+- **Wrong Night:** once per night, each player has a small chance to hear an ominous cave-like sound and draw a two-creature ambush from the local oddities.
+- **Bouncecap Mushroom:** a strange forest mushroom that throws living creatures high into the air and briefly disorients them.
+- **Spore Pod:** a poisonous plant found in swamps and dark forests. Standing on it releases a spore puff that poisons and confuses.
+- Both new creatures have spawn eggs, distinct textures, loot tables and natural biome spawning. Both plants generate naturally in their own biome groups.
+
+The separate **Hollow Echoes** creative tab now includes the new blocks and spawn eggs as well.
+

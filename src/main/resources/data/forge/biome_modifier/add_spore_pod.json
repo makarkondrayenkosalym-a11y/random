@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hollowechoes:has_spore_pod",
+  "features": "hollowechoes:spore_pod",
+  "step": "vegetal_decoration"
+}

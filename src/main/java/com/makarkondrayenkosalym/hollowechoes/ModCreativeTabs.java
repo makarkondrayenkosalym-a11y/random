@@ -34,11 +34,14 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ODD_OMEN.get());
                         output.accept(ModItems.RUBBER_CHICKEN.get());
                         output.accept(ModItems.THORN_PATCH.get());
+                        output.accept(ModItems.BOUNCECAP.get());
+                        output.accept(ModItems.SPORE_POD.get());
                         output.accept(ModItems.LAND_SQUID_SPAWN_EGG.get());
                         output.accept(ModItems.SAND_SKITTER_SPAWN_EGG.get());
                         output.accept(ModItems.ECHO_MITE_SPAWN_EGG.get());
-                    })
-                    .build());
+                        output.accept(ModItems.BOG_HOPPER_SPAWN_EGG.get());
+                        output.accept(ModItems.PANTRY_THIEF_SPAWN_EGG.get());
+                    }).build());
 
     private ModCreativeTabs() {
     }
