@@ -67,6 +67,8 @@ public final class ModItems {
             new OddOmenItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> RUBBER_CHICKEN = ITEMS.register("rubber_chicken", () ->
             new RubberChickenItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> APRIL_FOOLS_BOX = ITEMS.register("april_fools_box", () ->
+            new AprilFoolsBoxItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> LAND_SQUID_SPAWN_EGG = ITEMS.register("land_squid_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.LAND_SQUID, 0x7550A7, 0xD5B6E9, new Item.Properties()));
