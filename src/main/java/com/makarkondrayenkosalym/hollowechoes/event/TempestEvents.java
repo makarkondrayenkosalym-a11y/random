@@ -102,7 +102,8 @@ public final class TempestEvents {
             int distance = 28 + level.random.nextInt(42);
             int x = origin.getX() + (int) Math.round(Math.cos(angle) * distance);
             int z = origin.getZ() + (int) Math.round(Math.sin(angle) * distance);
-            BlockPos surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+            int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+            BlockPos surface = new BlockPos(x, surfaceY, z);
             if (level.hasChunkAt(surface) && level.getBiome(surface).is(BiomeTags.IS_OCEAN)
                     && surface.getY() > level.getMinBuildHeight() + 20) {
                 return surface;
