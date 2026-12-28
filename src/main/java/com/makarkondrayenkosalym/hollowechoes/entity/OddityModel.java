@@ -2,6 +2,7 @@ package com.makarkondrayenkosalym.hollowechoes.entity;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -68,6 +69,14 @@ public final class OddityModel<T extends OddityMonster> extends EntityModel<T> {
         body.addOrReplaceChild(name,
                 CubeListBuilder.create().texOffs(32, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F),
                 PartPose.offset(x, y, z));
+    }
+
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer,
+                               int packedLight, int packedOverlay,
+                               float red, float green, float blue, float alpha) {
+        body.render(poseStack, vertexConsumer, packedLight, packedOverlay,
+                red, green, blue, alpha);
     }
 
     @Override
