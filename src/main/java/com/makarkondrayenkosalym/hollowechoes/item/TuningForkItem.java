@@ -39,7 +39,7 @@ public final class TuningForkItem extends Item {
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
 
             if (target == null) {
-                serverLevel.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS,
+                serverLevel.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
                         net.minecraft.sounds.SoundSource.PLAYERS, 0.55F, 0.65F);
                 player.displayClientMessage(Component.translatable("message.hollowechoes.no_echo")
                         .withStyle(ChatFormatting.GRAY), true);
