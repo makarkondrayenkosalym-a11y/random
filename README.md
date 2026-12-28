@@ -234,3 +234,18 @@ The 2.0 relics and ordinary beach-boat behaviour are retained. This release adds
 - The Rubber Chicken continues to use the bundled short synthesized squeak and can summon up to twenty chickens. The bundled audio remains an original sound, not an unlicensed recording taken from a sound-effects website.
 
 Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.2.0 — Treasure Traders
+
+### Treasure-sniffing pigs
+- A very rare ordinary pig can appear as a **Treasure Sniffer Pig**. It wanders normally, then occasionally digs up a small find: iron nuggets, carrots, flint, copper, gold nuggets, or (rarely) an emerald.
+- It can make at most three finds, with a cooldown between digs. It does not break or replace terrain, so it cannot damage builds or tunnel through the world.
+- Nearby players receive a small discovery advancement when they witness its first find.
+
+### More barter, stranger bargains
+- The Barter Zombie now accepts **copper ingots**, **amethyst shards** and **iron ingots**, in addition to rotten flesh, gold and emeralds.
+- Each currency has its own reward pool: supplies, arrows, food, nuggets, glowstone dust, phantom membrane and occasional Echo Shards.
+- The four-trade limit remains in place so the new options do not become an unlimited farm.
+
+Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
