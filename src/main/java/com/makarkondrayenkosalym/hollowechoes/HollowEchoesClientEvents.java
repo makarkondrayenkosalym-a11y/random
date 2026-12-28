@@ -33,7 +33,7 @@ public final class HollowEchoesClientEvents {
     @SubscribeEvent
     public static void setTransparentBlockRenderLayers(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            RenderType cutout = RenderType.cutoutMipped();
+            RenderType cutout = RenderType.cutout();
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_MINT.get(), cutout);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.SUNROOT_BLOOM.get(), cutout);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FROSTCAP.get(), cutout);
