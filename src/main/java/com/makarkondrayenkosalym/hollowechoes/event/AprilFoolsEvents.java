@@ -3,6 +3,7 @@ package com.makarkondrayenkosalym.hollowechoes.event;
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoesAchievements;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +20,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
@@ -37,6 +42,7 @@ public final class AprilFoolsEvents {
     private static final int MOB_DISCO = 2;
     private static final int POTATO_WEATHER = 3;
     private static final int SUGAR_RUSH = 4;
+    private static final int INVERTED_GROVE = 5;
     private static final Map<ServerLevel, DailyState> STATES = new WeakHashMap<>();
 
     @SubscribeEvent
@@ -75,7 +81,7 @@ public final class AprilFoolsEvents {
     }
 
     private static void beginDailyEvent(ServerLevel level, DailyState state) {
-        state.activeEvent = level.random.nextInt(5);
+        state.activeEvent = level.random.nextInt(6);
         state.activeUntil = level.getGameTime() + EVENT_DURATION;
         state.spawnedCount = 0;
 
@@ -91,6 +97,16 @@ public final class AprilFoolsEvents {
         for (ServerPlayer player : level.players()) {
             level.sendParticles(ParticleTypes.FIREWORK, player.getX(), player.getY() + 1.0D, player.getZ(),
                     12, 0.7D, 0.5D, 0.7D, 0.025D);
+        }
+
+        if (state.activeEvent == INVERTED_GROVE) {
+            // One or two strange trees per entire event, never replacing existing blocks.
+            for (ServerPlayer player : level.players()) {
+                if (state.spawnedCount >= 2) {
+                    break;
+                }
+                state.spawnedCount += spawnInvertedTree(level, player);
+            }
         }
     }
 
@@ -128,10 +144,111 @@ public final class AprilFoolsEvents {
                                 5, 0.45D, 0.5D, 0.45D, 0.04D);
                     }
                 }
+                case INVERTED_GROVE -> {
+                    if (now % 80L == 0L) {
+                        applyGravityHiccup(level, player, 22.0D, 100);
+                        level.sendParticles(ParticleTypes.PORTAL,
+                                player.getX(), player.getY() + 1.0D, player.getZ(),
+                                14, 0.8D, 0.55D, 0.8D, 0.08D);
+                    }
+                }
                 default -> {
                 }
             }
         }
+    }
+
+    private static int spawnInvertedTree(ServerLevel level, ServerPlayer player) {
+        for (int attempt = 0; attempt < 18; attempt++) {
+            double angle = level.random.nextDouble() * Math.PI * 2.0D;
+            int distance = 12 + level.random.nextInt(13);
+            int x = player.blockPosition().getX() + (int) Math.round(Math.cos(angle) * distance);
+            int z = player.blockPosition().getZ() + (int) Math.round(Math.sin(angle) * distance);
+            if (!level.hasChunkAt(new BlockPos(x, player.blockPosition().getY(), z))) {
+                continue;
+            }
+
+            int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            BlockPos ground = new BlockPos(x, surfaceY - 1, z);
+            BlockState groundState = level.getBlockState(ground);
+            if (!(groundState.is(Blocks.GRASS_BLOCK) || groundState.is(Blocks.DIRT)
+                    || groundState.is(Blocks.PODZOL) || groundState.is(Blocks.MYCELIUM)
+                    || groundState.is(Blocks.MOSS_BLOCK))
+                    || player.distanceToSqr(x + 0.5D, surfaceY, z + 0.5D) < 10.0D * 10.0D
+                    || surfaceY + 10 >= level.getMaxBuildHeight()) {
+                continue;
+            }
+
+            boolean clear = true;
+            for (int dx = -2; dx <= 2 && clear; dx++) {
+                for (int dz = -2; dz <= 2 && clear; dz++) {
+                    for (int dy = 0; dy <= 10; dy++) {
+                        BlockPos check = new BlockPos(x + dx, surfaceY + dy, z + dz);
+                        if (!level.hasChunkAt(check) || !level.isEmptyBlock(check)
+                                || !level.getFluidState(check).isEmpty()) {
+                            clear = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!clear) {
+                continue;
+            }
+
+            BlockState log = switch (level.random.nextInt(3)) {
+                case 0 -> Blocks.OAK_LOG.defaultBlockState();
+                case 1 -> Blocks.BIRCH_LOG.defaultBlockState();
+                default -> Blocks.DARK_OAK_LOG.defaultBlockState();
+            };
+            BlockState leaves = switch (log.getBlock().toString()) {
+                case "Block{minecraft:birch_log}" -> Blocks.BIRCH_LEAVES.defaultBlockState();
+                case "Block{minecraft:dark_oak_log}" -> Blocks.DARK_OAK_LEAVES.defaultBlockState();
+                default -> Blocks.OAK_LEAVES.defaultBlockState();
+            };
+            leaves = leaves.setValue(LeavesBlock.PERSISTENT, true);
+
+            // The canopy grows at the bottom, while the trunk and root-like branches point skyward.
+            for (int dy = 0; dy <= 2; dy++) {
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        int score = dx * dx + dz * dz + (dy - 1) * (dy - 1);
+                        if (score <= 5 && (level.random.nextInt(5) != 0 || score <= 2)) {
+                            level.setBlock(new BlockPos(x + dx, surfaceY + dy, z + dz), leaves, 3);
+                        }
+                    }
+                }
+            }
+
+            for (int y = surfaceY + 2; y <= surfaceY + 8; y++) {
+                level.setBlock(new BlockPos(x, y, z), log, 3);
+            }
+
+            BlockPos root = new BlockPos(x, surfaceY + 8, z);
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockState sidewaysLog = log.setValue(RotatedPillarBlock.AXIS, direction.getAxis());
+                level.setBlock(root.relative(direction), sidewaysLog, 3);
+                if (level.random.nextBoolean()) {
+                    level.setBlock(root.relative(direction, 2), sidewaysLog, 3);
+                }
+            }
+            level.setBlock(root.above(), log, 3);
+            level.setBlock(root.above(2), log, 3);
+
+            level.sendParticles(ParticleTypes.PORTAL, x + 0.5D, surfaceY + 4.0D, z + 0.5D,
+                    45, 2.1D, 3.0D, 2.1D, 0.12D);
+            level.sendParticles(ParticleTypes.END_ROD, x + 0.5D, surfaceY + 8.0D, z + 0.5D,
+                    10, 0.65D, 0.45D, 0.65D, 0.025D);
+            level.playSound(null, new BlockPos(x, surfaceY, z), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.AMBIENT, 0.9F, 0.55F + level.random.nextFloat() * 0.25F);
+            for (ServerPlayer viewer : level.getPlayers(p ->
+                    p.distanceToSqr(x + 0.5D, surfaceY, z + 0.5D) < 40.0D * 40.0D)) {
+                viewer.displayClientMessage(Component.translatable("event.hollowechoes.april_fools.inverted_tree"),
+                        true);
+            }
+            return 1;
+        }
+        return 0;
     }
 
     @SubscribeEvent
