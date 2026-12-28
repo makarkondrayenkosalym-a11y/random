@@ -231,5 +231,22 @@
   "message.hollowechoes.barter_zombie.amethyst": "Amethyst exchange: %1$s %2$s.",
   "message.hollowechoes.barter_zombie.iron": "Iron deal: %1$s %2$s.",
   "advancements.hollowechoes.treasure_pig.title": "A Nose for Treasure",
-  "advancements.hollowechoes.treasure_pig.description": "Find a treasure-sniffing pig and watch it dig up its first find."
+  "advancements.hollowechoes.treasure_pig.description": "Find a treasure-sniffing pig and watch it dig up its first find.",
+  "item.hollowechoes.april_fools_box": "April Fools' Box",
+  "tooltip.hollowechoes.april_fools_box": "Right-click for a random prank nearby. Cooldown: 60 seconds.",
+  "event.hollowechoes.april_fools.begins": "APRIL FOOLS ANOMALY: %1$s!",
+  "event.hollowechoes.april_fools.name.0": "Rubber Gravity",
+  "event.hollowechoes.april_fools.name.1": "Chicken Rain",
+  "event.hollowechoes.april_fools.name.2": "Mob Disco",
+  "event.hollowechoes.april_fools.name.3": "Potato Weather",
+  "event.hollowechoes.april_fools.name.4": "Worldwide Sugar Rush",
+  "event.hollowechoes.april_fools.ends": "The April Fools anomaly has ended. The world is pretending to be normal again.",
+  "message.hollowechoes.april_box.chickens": "The box popped open: %1$s chickens are falling from the sky!",
+  "message.hollowechoes.april_box.potatoes": "POTATO FRONT! %1$s baked potatoes just landed nearby.",
+  "message.hollowechoes.april_box.disco": "MOB DISCO! Creatures sent dancing: %1$s.",
+  "message.hollowechoes.april_box.glow": "Everything is glowing! Mobs highlighted: %1$s.",
+  "message.hollowechoes.april_box.gravity": "Gravity took a day off. Creatures bouncing: %1$s.",
+  "message.hollowechoes.april_box.sugar": "SUGAR OVERLOAD! Mobs given a speed boost: %1$s.",
+  "advancements.hollowechoes.april_fools.title": "THAT'S NOT A BUG",
+  "advancements.hollowechoes.april_fools.description": "Trigger an April Fools prank or survive a world anomaly."
 }
