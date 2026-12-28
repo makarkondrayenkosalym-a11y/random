@@ -259,5 +259,20 @@
   "message.hollowechoes.gardener_cow.say.3": "The cow moos: \"Moo. That means the carrots need watering.\"",
   "message.hollowechoes.gardener_cow.say.4": "The cow moos: \"I'd plant wheat, but I have hooves.\"",
   "message.hollowechoes.gardener_cow.say.5": "The cow moos: \"Payment is hay. No questions.\"",
-  "message.hollowechoes.wolf_warning": "Your wolf senses danger nearby!"
+  "message.hollowechoes.wolf_warning": "Your wolf senses danger nearby!",
+  "event.hollowechoes.april_fools.name.5": "Upside-Down Grove",
+  "event.hollowechoes.april_fools.inverted_tree": "THE TREE IS GROWING THE WRONG WAY. Its roots are pointing at the sky!",
+  "entity.hollowechoes.philosopher_villager": "Philosopher Villager",
+  "entity.hollowechoes.ram_goat": "Guardian Goat",
+  "entity.hollowechoes.pollen_bee": "Master Gardener Bee",
+  "message.hollowechoes.philosopher_villager.0": "The villager whispers: \"What if a bed is just a really long chest?\"",
+  "message.hollowechoes.philosopher_villager.1": "The villager wonders: \"Why is it called a mine if nobody plays chess?\"",
+  "message.hollowechoes.philosopher_villager.2": "The villager says: \"I saw a boat hopping. Nothing surprises me now.\"",
+  "message.hollowechoes.philosopher_villager.3": "The villager muses: \"A creeper is just a cactus that walks too much.\"",
+  "message.hollowechoes.philosopher_villager.4": "The villager whispers: \"The sun is square. Cheese can be square too.\"",
+  "message.hollowechoes.philosopher_villager.5": "The villager declares: \"Put two fences together and you get one very long fence.\"",
+  "message.hollowechoes.philosopher_villager.6": "The villager sighs: \"I searched for meaning my whole life. It was in a barrel.\"",
+  "message.hollowechoes.philosopher_villager.7": "The villager says: \"Never trust ladders. They always lead somewhere.\"",
+  "message.hollowechoes.ram_goat.hit": "The goat rammed a monster and sent it flying!",
+  "message.hollowechoes.pollen_bee.grew": "The master gardener bee accelerated a crop's growth."
 }
