@@ -60,5 +60,16 @@ Hollow Echoes also interferes with a few familiar parts of Minecraft:
 ### Build
 Run `gradle --no-daemon clean build` with Java 17 and Gradle 8.8. The GitHub Actions workflow builds the mod on pushes and pull requests and uploads the JAR as an artifact.
 
+### The Keelwalker (1.7.0)
+A rare nightmare prowls the world's coasts: **the Keelwalker**, a derelict ship that walks on four wooden legs.
+- It spawns very rarely on beaches, stony shores and river banks, usually as a solitary encounter.
+- Its custom animated model has a weathered hull, a mast, a torn ghost-sail and four articulated legs.
+- It has 58 health, heavy armour, a purple notched boss bar and a long-range player hunt.
+- At close range it slams its deck into the ground, damaging and throwing back nearby creatures.
+- At half health it enters a rage phase, gains speed and briefly hardens its hull. Its deck crash becomes more dangerous.
+- Defeating it drops a **Keel Heart**, ship planks and a chance of a Nautilus Shell. A new challenge advancement rewards 150 experience.
+
+The Keelwalker is intentionally rare: it is a shoreline mini-boss, not another creature that fills every beach.
+
 ## License
 MIT. See [LICENSE](LICENSE).

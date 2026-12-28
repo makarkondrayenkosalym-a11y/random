@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#hollowechoes:keelwalker_coasts",
+  "spawners": [
+    {
+      "type": "hollowechoes:keelwalker",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:keel_heart"},
+    "title": {"translate": "advancements.hollowechoes.keelwalker_hunter.title"},
+    "description": {"translate": "advancements.hollowechoes.keelwalker_hunter.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 4.0,
+    "y": -3.0
+  },
+  "criteria": {
+    "defeat_keelwalker": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {"type": "hollowechoes:keelwalker"}
+      }
+    }
+  },
+  "requirements": [["defeat_keelwalker"]],
+  "rewards": {"experience": 150}
+}

@@ -3,6 +3,8 @@ package com.makarkondrayenkosalym.hollowechoes;
 import com.makarkondrayenkosalym.hollowechoes.entity.BogHopperEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.EchoMiteEntity;
 import com.makarkondrayenkosalym.hollowechoes.entity.LandSquidEntity;
+import com.makarkondrayenkosalym.hollowechoes.entity.KeelwalkerModel;
+import com.makarkondrayenkosalym.hollowechoes.entity.KeelwalkerRenderer;
 import com.makarkondrayenkosalym.hollowechoes.entity.ModEntities;
 import com.makarkondrayenkosalym.hollowechoes.entity.OddityModel;
 import com.makarkondrayenkosalym.hollowechoes.entity.OddityRenderer;
@@ -18,6 +20,7 @@ public final class HollowEchoesClientEvents {
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(OddityModel.LAYER_LOCATION, OddityModel::createBodyLayer);
+        event.registerLayerDefinition(KeelwalkerModel.LAYER_LOCATION, KeelwalkerModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -27,6 +30,7 @@ public final class HollowEchoesClientEvents {
         event.registerEntityRenderer(ModEntities.ECHO_MITE.get(), OddityRenderer<EchoMiteEntity>::new);
         event.registerEntityRenderer(ModEntities.BOG_HOPPER.get(), OddityRenderer<BogHopperEntity>::new);
         event.registerEntityRenderer(ModEntities.PANTRY_THIEF.get(), OddityRenderer<PantryThiefEntity>::new);
+        event.registerEntityRenderer(ModEntities.KEELWALKER.get(), KeelwalkerRenderer::new);
     }
 
     private HollowEchoesClientEvents() {
