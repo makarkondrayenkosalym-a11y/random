@@ -57,6 +57,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.TRAIL_RATION.get());
                         output.accept(ModItems.ODD_OMEN.get());
                         output.accept(ModItems.RUBBER_CHICKEN.get());
+                        output.accept(ModItems.APRIL_FOOLS_BOX.get());
                     }).build());
 
     private ModCreativeTabs() {
