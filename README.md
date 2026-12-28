@@ -348,3 +348,20 @@ Ordinary animals have decided that being passive is no longer an option.
 
 The behaviours retain vanilla entity types and models. They are server-authoritative, use per-entity cooldowns, and keep group reactions local to avoid runaway entity or tick costs.
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.7.0 — Mob Mayhem
+
+The nonsense is no longer limited to a few farm animals. Most ordinary mobs now have a persistent random personality quirk while keeping their vanilla entity type, model and spawn rules.
+
+- **Animals:** sudden sprint bursts, absurd hops, full-body spins or temporary glowing.
+- **Hostile mobs:** occasional rival fights, frantic spinning, glowing super-jumps or portal-like bursts.
+- **Aquatic mobs:** bubble-powered vertical launches or high-speed spinning swims.
+- **Flying mobs:** erratic corkscrew boosts and sideways dives.
+- **Villagers:** inexplicable sprinting fits or 360-degree hops.
+- **Slimes:** oversized bounce launches with slime particles.
+- **Other mobs:** random spins, short dashes or glowing jumps.
+
+Around 76–90% of mobs receive one persistent quirk depending on their category. Each quirk triggers only every few seconds with a per-mob timer; effects are server-authoritative and do not spawn extra mobs or edit blocks.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
