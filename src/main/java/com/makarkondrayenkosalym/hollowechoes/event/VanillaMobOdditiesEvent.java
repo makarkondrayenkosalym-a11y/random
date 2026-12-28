@@ -19,6 +19,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Pig;
@@ -41,6 +42,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -83,6 +85,18 @@ public final class VanillaMobOdditiesEvent {
     private static final String RAM_GOAT_NEXT_TAG = "hollowechoes_ram_goat_next";
     private static final String POLLEN_BEE_TAG = "hollowechoes_pollen_bee";
     private static final String POLLEN_BEE_NEXT_TAG = "hollowechoes_pollen_bee_next";
+
+    private static final String PIG_DEFENSE_TARGET_TAG = "hollowechoes_pig_defense_target";
+    private static final String PIG_DEFENSE_UNTIL_TAG = "hollowechoes_pig_defense_until";
+    private static final String PIG_DEFENSE_NEXT_HIT_TAG = "hollowechoes_pig_defense_next_hit";
+    private static final String COW_FLIGHT_CHECKED_TAG = "hollowechoes_cow_flight_checked";
+    private static final String COW_FLIGHT_TAG = "hollowechoes_cow_flight";
+    private static final String COW_FLIGHT_NEXT_TAG = "hollowechoes_cow_flight_next";
+    private static final String SHEEP_STAMPEDE_NEXT_TAG = "hollowechoes_sheep_stampede_next";
+    private static final String CHICKEN_ROCKET_CHECKED_TAG = "hollowechoes_chicken_rocket_checked";
+    private static final String CHICKEN_ROCKET_TAG = "hollowechoes_chicken_rocket";
+    private static final String CHICKEN_ROCKET_NEXT_TAG = "hollowechoes_chicken_rocket_next";
+    private static final String GOAT_COUNTER_NEXT_TAG = "hollowechoes_goat_counter_next";
 
     private static final DyeColor[] PRISM_PALETTE = {
             DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW, DyeColor.LIME,
@@ -142,19 +156,32 @@ public final class VanillaMobOdditiesEvent {
             }
         }
 
-        if (event.getEntity() instanceof Cow cow
-                && !cow.getPersistentData().getBoolean(GARDENER_COW_TAG)
-                && level.random.nextInt(300) == 0) {
-            cow.getPersistentData().putBoolean(GARDENER_COW_TAG, true);
-            cow.getPersistentData().putInt(GARDENER_COW_PLANTED_TAG, 0);
-            cow.getPersistentData().putLong(GARDENER_COW_NEXT_PLANT_TAG, level.getGameTime() + 100L);
-            cow.getPersistentData().putLong(GARDENER_COW_NEXT_TALK_TAG, level.getGameTime() + 160L);
-            cow.setCustomName(Component.translatable("entity.hollowechoes.gardener_cow"));
-            cow.setCustomNameVisible(true);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                    cow.getX(), cow.getY() + 1.0D, cow.getZ(), 7, 0.3D, 0.35D, 0.3D, 0.02D);
-            level.playSound(null, cow.blockPosition(), SoundEvents.VILLAGER_YES,
-                    SoundSource.NEUTRAL, 0.55F, 0.9F);
+        if (event.getEntity() instanceof Cow cow) {
+            if (!cow.getPersistentData().getBoolean(COW_FLIGHT_CHECKED_TAG)) {
+                cow.getPersistentData().putBoolean(COW_FLIGHT_CHECKED_TAG, true);
+                // Half of all ordinary cows are born with the completely unreasonable escape response.
+                cow.getPersistentData().putBoolean(COW_FLIGHT_TAG, level.random.nextBoolean());
+            }
+
+            if (!cow.getPersistentData().getBoolean(GARDENER_COW_TAG)
+                    && level.random.nextInt(300) == 0) {
+                cow.getPersistentData().putBoolean(GARDENER_COW_TAG, true);
+                cow.getPersistentData().putInt(GARDENER_COW_PLANTED_TAG, 0);
+                cow.getPersistentData().putLong(GARDENER_COW_NEXT_PLANT_TAG, level.getGameTime() + 100L);
+                cow.getPersistentData().putLong(GARDENER_COW_NEXT_TALK_TAG, level.getGameTime() + 160L);
+                cow.setCustomName(Component.translatable("entity.hollowechoes.gardener_cow"));
+                cow.setCustomNameVisible(true);
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                        cow.getX(), cow.getY() + 1.0D, cow.getZ(), 7, 0.3D, 0.35D, 0.3D, 0.02D);
+                level.playSound(null, cow.blockPosition(), SoundEvents.VILLAGER_YES,
+                        SoundSource.NEUTRAL, 0.55F, 0.9F);
+            }
+        }
+
+        if (event.getEntity() instanceof Chicken chicken
+                && !chicken.getPersistentData().getBoolean(CHICKEN_ROCKET_CHECKED_TAG)) {
+            chicken.getPersistentData().putBoolean(CHICKEN_ROCKET_CHECKED_TAG, true);
+            chicken.getPersistentData().putBoolean(CHICKEN_ROCKET_TAG, level.random.nextBoolean());
         }
 
         if (event.getEntity() instanceof Zombie zombie
@@ -327,6 +354,186 @@ public final class VanillaMobOdditiesEvent {
     }
 
     @SubscribeEvent
+    public static void onAnimalHurt(LivingHurtEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (victim.level().isClientSide || !(victim.level() instanceof ServerLevel level)) {
+            return;
+        }
+
+        Entity source = event.getSource().getEntity();
+        LivingEntity attacker = source instanceof LivingEntity living && living.isAlive() ? living : null;
+        long now = level.getGameTime();
+
+        // Every ordinary pig joins the defence of the herd when one pig is attacked.
+        if (victim instanceof Pig pig && attacker != null && attacker != pig && !(attacker instanceof Pig)) {
+            rallyPigHerd(level, pig, attacker, now);
+        }
+
+        // Half of all cows launch themselves away when hurt. The slow-fall makes the absurd escape visible.
+        if (victim instanceof Cow cow && cow.getPersistentData().getBoolean(COW_FLIGHT_TAG)
+                && attacker != null && now >= cow.getPersistentData().getLong(COW_FLIGHT_NEXT_TAG)) {
+            launchCow(level, cow, attacker, now);
+        }
+
+        // Sheep panic as a herd rather than politely running one at a time.
+        if (victim instanceof Sheep sheep && attacker != null) {
+            triggerSheepStampede(level, sheep, attacker, now);
+        }
+
+        // Half of chickens have developed a highly unreliable emergency flight system.
+        if (victim instanceof Chicken chicken && chicken.getPersistentData().getBoolean(CHICKEN_ROCKET_TAG)
+                && now >= chicken.getPersistentData().getLong(CHICKEN_ROCKET_NEXT_TAG)) {
+            launchChicken(level, chicken, attacker, now);
+        }
+
+        // Goats now consider being hit an invitation to headbutt the offender.
+        if (victim instanceof Goat goat && attacker != null && attacker != goat
+                && now >= goat.getPersistentData().getLong(GOAT_COUNTER_NEXT_TAG)) {
+            goat.getPersistentData().putLong(GOAT_COUNTER_NEXT_TAG, now + 20L * 5L);
+            attacker.hurt(level.damageSources().mobAttack(goat), 2.0F);
+            shoveAwayFrom(goat, attacker, 0.55D, 0.22D);
+            goat.playSound(SoundEvents.GOAT_RAM_IMPACT, 0.8F, 1.25F);
+            level.sendParticles(ParticleTypes.CRIT, attacker.getX(),
+                    attacker.getY() + attacker.getBbHeight() * 0.5D, attacker.getZ(),
+                    7, 0.22D, 0.2D, 0.22D, 0.035D);
+        }
+    }
+
+    private static void rallyPigHerd(ServerLevel level, Pig injured, LivingEntity attacker, long now) {
+        int rallied = 0;
+        for (Pig pig : level.getEntitiesOfClass(Pig.class, injured.getBoundingBox().inflate(14.0D),
+                candidate -> candidate.isAlive() && !candidate.isPassenger())) {
+            if (rallied >= 12) {
+                break;
+            }
+            pig.getPersistentData().putUUID(PIG_DEFENSE_TARGET_TAG, attacker.getUUID());
+            pig.getPersistentData().putLong(PIG_DEFENSE_UNTIL_TAG, now + 20L * 8L);
+            pig.getPersistentData().putLong(PIG_DEFENSE_NEXT_HIT_TAG, now + 8L + level.random.nextInt(8));
+            pig.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 90, 1, true, false));
+            pig.getNavigation().moveTo(attacker, 1.35D);
+        }
+
+        injured.playSound(SoundEvents.PIG_HURT, 0.8F, 0.75F + level.random.nextFloat() * 0.3F);
+        level.sendParticles(ParticleTypes.ANGRY_VILLAGER,
+                injured.getX(), injured.getY() + 0.65D, injured.getZ(), 5, 0.3D, 0.25D, 0.3D, 0.02D);
+    }
+
+    private static void tickDefensivePig(ServerLevel level, Pig pig) {
+        if (!pig.getPersistentData().contains(PIG_DEFENSE_TARGET_TAG) || !pig.isAlive() || pig.isPassenger()) {
+            return;
+        }
+
+        long now = level.getGameTime();
+        if (now > pig.getPersistentData().getLong(PIG_DEFENSE_UNTIL_TAG)) {
+            clearPigDefence(pig);
+            return;
+        }
+
+        Entity entity = level.getEntity(pig.getPersistentData().getUUID(PIG_DEFENSE_TARGET_TAG));
+        if (!(entity instanceof LivingEntity target) || !target.isAlive()
+                || pig.distanceToSqr(target) > 24.0D * 24.0D) {
+            clearPigDefence(pig);
+            return;
+        }
+
+        if (pig.distanceToSqr(target) > 2.8D * 2.8D) {
+            pig.getNavigation().moveTo(target, 1.35D);
+            return;
+        }
+
+        if (now < pig.getPersistentData().getLong(PIG_DEFENSE_NEXT_HIT_TAG)) {
+            return;
+        }
+
+        pig.getPersistentData().putLong(PIG_DEFENSE_NEXT_HIT_TAG, now + 24L);
+        target.hurt(level.damageSources().mobAttack(pig), 3.0F);
+        shoveAwayFrom(pig, target, 0.72D, 0.28D);
+        pig.playSound(SoundEvents.PIG_HURT, 0.8F, 1.35F);
+        level.sendParticles(ParticleTypes.CRIT, target.getX(),
+                target.getY() + target.getBbHeight() * 0.5D, target.getZ(),
+                6, 0.2D, 0.2D, 0.2D, 0.03D);
+    }
+
+    private static void clearPigDefence(Pig pig) {
+        pig.getPersistentData().remove(PIG_DEFENSE_TARGET_TAG);
+        pig.getPersistentData().remove(PIG_DEFENSE_UNTIL_TAG);
+        pig.getNavigation().stop();
+    }
+
+    private static void launchCow(ServerLevel level, Cow cow, LivingEntity attacker, long now) {
+        cow.getPersistentData().putLong(COW_FLIGHT_NEXT_TAG, now + 20L * 5L);
+        shoveAwayFrom(attacker, cow, 0.85D, 1.25D + level.random.nextDouble() * 0.35D);
+        cow.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.SLOW_FALLING, 90, 0, true, false));
+        cow.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 60, 1, true, false));
+        cow.playSound(SoundEvents.COW_HURT, 0.9F, 1.65F);
+        level.sendParticles(ParticleTypes.CLOUD, cow.getX(), cow.getY() + 0.5D, cow.getZ(),
+                14, 0.32D, 0.2D, 0.32D, 0.045D);
+        level.sendParticles(ParticleTypes.POOF, cow.getX(), cow.getY() + 0.6D, cow.getZ(),
+                6, 0.3D, 0.25D, 0.3D, 0.025D);
+    }
+
+    private static void triggerSheepStampede(ServerLevel level, Sheep injured, LivingEntity attacker, long now) {
+        if (now < injured.getPersistentData().getLong(SHEEP_STAMPEDE_NEXT_TAG)) {
+            return;
+        }
+
+        int stampeded = 0;
+        for (Sheep sheep : level.getEntitiesOfClass(Sheep.class, injured.getBoundingBox().inflate(9.0D),
+                candidate -> candidate.isAlive() && !candidate.isPassenger())) {
+            if (stampeded >= 10) {
+                break;
+            }
+            if (now < sheep.getPersistentData().getLong(SHEEP_STAMPEDE_NEXT_TAG)) {
+                continue;
+            }
+
+            sheep.getPersistentData().putLong(SHEEP_STAMPEDE_NEXT_TAG, now + 20L * 4L);
+            sheep.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 75, 1, true, false));
+            shoveAwayFrom(attacker, sheep, 0.62D + level.random.nextDouble() * 0.28D,
+                    0.20D + level.random.nextDouble() * 0.12D);
+            sheep.playSound(SoundEvents.SHEEP_AMBIENT, 0.55F, 1.35F + level.random.nextFloat() * 0.45F);
+            level.sendParticles(ParticleTypes.CLOUD, sheep.getX(), sheep.getY() + 0.55D, sheep.getZ(),
+                    4, 0.22D, 0.18D, 0.22D, 0.025D);
+            stampeded++;
+        }
+    }
+
+    private static void launchChicken(ServerLevel level, Chicken chicken, LivingEntity attacker, long now) {
+        chicken.getPersistentData().putLong(CHICKEN_ROCKET_NEXT_TAG, now + 20L * 4L);
+        if (attacker != null) {
+            shoveAwayFrom(attacker, chicken, 0.35D, 1.15D + level.random.nextDouble() * 0.3D);
+        } else {
+            chicken.setDeltaMovement(chicken.getDeltaMovement().add(0.0D, 1.3D, 0.0D));
+            chicken.hasImpulse = true;
+        }
+        chicken.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.SLOW_FALLING, 70, 0, true, false));
+        chicken.playSound(SoundEvents.CHICKEN_HURT, 0.65F, 1.7F);
+        level.sendParticles(ParticleTypes.CLOUD, chicken.getX(), chicken.getY() + 0.25D, chicken.getZ(),
+                7, 0.2D, 0.15D, 0.2D, 0.035D);
+        level.sendParticles(ParticleTypes.FEATHER, chicken.getX(), chicken.getY() + 0.4D, chicken.getZ(),
+                9, 0.22D, 0.2D, 0.22D, 0.06D);
+    }
+
+    private static void shoveAwayFrom(Entity origin, Entity target, double horizontal, double vertical) {
+        double dx = target.getX() - origin.getX();
+        double dz = target.getZ() - origin.getZ();
+        double length = Math.sqrt(dx * dx + dz * dz);
+        if (length < 0.001D) {
+            dx = target.getRandom().nextDouble() - 0.5D;
+            dz = target.getRandom().nextDouble() - 0.5D;
+            length = Math.sqrt(dx * dx + dz * dz);
+        }
+        target.setDeltaMovement(target.getDeltaMovement().multiply(0.25D, 0.5D, 0.25D)
+                .add(dx / length * horizontal, vertical, dz / length * horizontal));
+        target.hasImpulse = true;
+    }
+
+    @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         Entity entity = event.getEntity();
         if (entity.level().isClientSide || !(entity.level() instanceof ServerLevel level)) {
@@ -336,6 +543,9 @@ public final class VanillaMobOdditiesEvent {
         if (entity instanceof Zombie zombie && zombie.getPersistentData().getBoolean(TRADER_ZOMBIE_TAG)
                 && entity.tickCount % 40 == 0) {
             tickTraderZombie(level, zombie);
+        }
+        if (entity instanceof Pig pig && entity.tickCount % 10 == 0) {
+            tickDefensivePig(level, pig);
         }
         if (entity instanceof Pig pig && pig.getPersistentData().getBoolean(GUARD_PIG_TAG)
                 && entity.tickCount % 20 == 0) {
