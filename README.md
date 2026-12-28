@@ -114,3 +114,12 @@ The rare trophies from Hollow Echoes bosses are active tools, not inventory deco
 ### Visual and sound pass (1.9.0)
 - Cross-model plants, thorns and soft travel blocks now use dedicated cutout render layers so transparent pixels remain transparent instead of appearing as opaque squares.
 - The Rubber Chicken has its own registered squeak sound event and can summon a flock. The current bundled OGG is an original synthesized squeak rather than the CC0 web recording; the sound is deliberately short so it does not dominate multiplayer audio.
+
+
+### Chaos Unleashed (1.10.0)
+- Pocket Oracle now has twenty distinct outcomes: short-lived effects, a bat flock, a frog parade, prism-coloured sheep, a pig parade, baked-potato rain, glowing nearby mobs, a brief gravity hiccup, a hostile updraft, a peaceful-mob sprint and a small emerald surprise. Summons use safe ground checks and a local mob cap.
+- Tuning Fork reports the nearest target's type, approximate distance, compass direction, relative height and exact block coordinates. Its three modes remain ores, containers/spawners and hostile creatures; it only scans already-loaded chunks.
+- Transparent cross-shaped plants now use a crisp alpha cutout render layer instead of mipmapped cutout, preventing coloured edge halos. Soft camp models retain alpha cutout.
+- Rare **Prism Sheep** cycle through bright wool colours. Creepers may occasionally sneeze harmlessly without starting their fuse; skeletons can briefly fumble their bow. These are server-side, low-frequency world oddities.
+- Ordinary vanilla boats continue to make small hops when empty and stranded on beach-like ground. The separate four-legged Walking Boat is no longer naturally spawned or shown in the creative tab; its entity registration remains for compatibility with existing worlds.
+- Version bumped to 1.10.0. Target remains Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
