@@ -1,6 +1,7 @@
 package com.makarkondrayenkosalym.hollowechoes.event;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
+import com.makarkondrayenkosalym.hollowechoes.HollowEchoesAchievements;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -181,6 +183,11 @@ public final class VanillaMobOdditiesEvent {
                 3, 0.2D, 0.22D, 0.2D, 0.015D);
         level.playSound(null, pig.blockPosition(), SoundEvents.GRAVEL_BREAK,
                 SoundSource.NEUTRAL, 0.65F, 0.65F + level.random.nextFloat() * 0.3F);
+
+        for (ServerPlayer viewer : level.getPlayers(player ->
+                player.distanceToSqr(pig) <= 16.0D * 16.0D)) {
+            HollowEchoesAchievements.award(viewer, "treasure_pig", "found");
+        }
 
         if (pig.getPersistentData().getInt(TREASURE_PIG_DIGS_TAG) >= 3) {
             pig.setCustomName(Component.translatable("entity.hollowechoes.treasure_pig.finished"));
