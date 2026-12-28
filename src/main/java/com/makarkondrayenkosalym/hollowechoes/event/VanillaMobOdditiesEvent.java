@@ -679,7 +679,7 @@ public final class VanillaMobOdditiesEvent {
                         continue;
                     }
 
-                    level.setBlock(pos, state.setValue(crop.getAgeProperty(), age + 1), 2);
+                    level.setBlock(pos, crop.getStateForAge(age + 1), 2);
                     bee.getPersistentData().putLong(POLLEN_BEE_NEXT_TAG, level.getGameTime() + 20L * 50L);
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                             pos.getX() + 0.5D, pos.getY() + 0.7D, pos.getZ() + 0.5D,
