@@ -118,5 +118,18 @@
   "entity.hollowechoes.keelwalker": "Keelwalker",
   "event.hollowechoes.keelwalker_enraged": "THE KEELWALKER IS ENRAGED! Its deck-crash is even more vicious.",
   "advancements.hollowechoes.keelwalker_hunter.title": "Terror of the Crossing",
-  "advancements.hollowechoes.keelwalker_hunter.description": "Defeat the walking ship and claim its heart."
+  "advancements.hollowechoes.keelwalker_hunter.description": "Defeat the walking ship and claim its heart.",
+  "item.hollowechoes.storm_pearl": "Storm Pearl",
+  "item.hollowechoes.star_fragment": "Star Fragment",
+  "item.hollowechoes.sky_manta_spawn_egg": "Sky Manta Spawn Egg",
+  "entity.hollowechoes.sky_manta": "Sky Manta",
+  "event.hollowechoes.aurora_begins": "THE AURORA AWAKENS! The sky is glowing, and something huge is moving above the clouds...",
+  "event.hollowechoes.meteor_shower_begins": "THE SKY HAS SPLIT! A meteor shower has begun. Find cover!",
+  "event.hollowechoes.meteor_incoming": "HEAR THAT WHISTLE? A METEOR IS FALLING NEARBY!",
+  "event.hollowechoes.meteor_impact": "A meteor struck the ground. Something star-born remains among the rubble...",
+  "event.hollowechoes.gravity_storm_begins": "INVERTED STORM! Gravity is coming unglued. Hold on to the ground!",
+  "advancements.hollowechoes.sky_manta_hunter.title": "Hunter in the Heavens",
+  "advancements.hollowechoes.sky_manta_hunter.description": "Defeat a Sky Manta and claim its Storm Pearl.",
+  "advancements.hollowechoes.astral_weather.title": "When the Sky Falls",
+  "advancements.hollowechoes.astral_weather.description": "Survive a meteor shower until the final impact."
 }

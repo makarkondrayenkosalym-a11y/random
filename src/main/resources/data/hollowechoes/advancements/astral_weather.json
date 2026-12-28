@@ -1,0 +1,21 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:star_fragment"},
+    "title": {"translate": "advancements.hollowechoes.astral_weather.title"},
+    "description": {"translate": "advancements.hollowechoes.astral_weather.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 4.0,
+    "y": -4.0
+  },
+  "criteria": {
+    "survived": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [["survived"]],
+  "rewards": {"experience": 100}
+}

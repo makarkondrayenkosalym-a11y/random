@@ -23,6 +23,10 @@ public final class ModItems {
             new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> KEEL_HEART = ITEMS.register("keel_heart", () ->
             new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> STORM_PEARL = ITEMS.register("storm_pearl", () ->
+            new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> STAR_FRAGMENT = ITEMS.register("star_fragment", () ->
+            new Item(new Item.Properties().stacksTo(32).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("tuning_fork", () ->
             new TuningForkItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> ECHO_LAMP = ITEMS.register("echo_lamp", () ->
@@ -74,6 +78,8 @@ public final class ModItems {
             new ForgeSpawnEggItem(ModEntities.PANTRY_THIEF, 0x9B7048, 0xE7C28A, new Item.Properties()));
     public static final RegistryObject<Item> KEELWALKER_SPAWN_EGG = ITEMS.register("keelwalker_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.KEELWALKER, 0x59402F, 0x4FA3A1, new Item.Properties()));
+    public static final RegistryObject<Item> SKY_MANTA_SPAWN_EGG = ITEMS.register("sky_manta_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.SKY_MANTA, 0x252A69, 0x5EF3DE, new Item.Properties()));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder().nutrition(2).saturationMod(0.3F)

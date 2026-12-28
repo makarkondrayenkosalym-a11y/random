@@ -73,3 +73,10 @@ The Keelwalker is intentionally rare: it is a shoreline mini-boss, not another c
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+
+### Skybreak 1.8.0
+- Rare aurora nights tint the horizon and draw glowing bands across the sky. Sky Mantas appear overhead and attack with electric levitation strikes.
+- Meteor showers send five falling magma blocks down around players. Impacts make small craters and may leave Star Fragments.
+- Selected thunderstorms cause gravity waves that lift nearby animals, monsters and exposed players. Roofs protect against the wave.
+- New Storm Pearl and Star Fragment items, spawn egg and challenge advancements.
