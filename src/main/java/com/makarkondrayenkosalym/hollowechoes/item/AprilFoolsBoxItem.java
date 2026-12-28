@@ -3,11 +3,15 @@ package com.makarkondrayenkosalym.hollowechoes.item;
 import com.makarkondrayenkosalym.hollowechoes.event.AprilFoolsEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import java.util.List;
 import net.minecraft.world.level.Level;
 
 public final class AprilFoolsBoxItem extends Item {
@@ -15,6 +19,11 @@ public final class AprilFoolsBoxItem extends Item {
 
     public AprilFoolsBoxItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.hollowechoes.april_fools_box").withStyle(ChatFormatting.GRAY));
     }
 
     @Override
