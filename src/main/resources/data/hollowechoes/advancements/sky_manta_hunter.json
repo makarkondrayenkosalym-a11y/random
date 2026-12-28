@@ -1,0 +1,22 @@
+{
+  "parent": "hollowechoes:root",
+  "display": {
+    "icon": {"item": "hollowechoes:storm_pearl"},
+    "title": {"translate": "advancements.hollowechoes.sky_manta_hunter.title"},
+    "description": {"translate": "advancements.hollowechoes.sky_manta_hunter.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": -4.0,
+    "y": -4.0
+  },
+  "criteria": {
+    "defeat_sky_manta": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {"entity": {"type": "hollowechoes:sky_manta"}}
+    }
+  },
+  "requirements": [["defeat_sky_manta"]],
+  "rewards": {"experience": 75}
+}

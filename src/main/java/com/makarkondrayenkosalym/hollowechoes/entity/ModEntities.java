@@ -55,6 +55,12 @@ public final class ModEntities {
                     .sized(1.82F, 2.7F).clientTrackingRange(10).updateInterval(2)
                     .build("keelwalker"));
 
+    public static final RegistryObject<EntityType<SkyMantaEntity>> SKY_MANTA =
+            ENTITY_TYPES.register("sky_manta", () -> EntityType.Builder
+                    .of(SkyMantaEntity::new, MobCategory.MONSTER)
+                    .sized(1.7F, 0.8F).clientTrackingRange(12).updateInterval(2)
+                    .build("sky_manta"));
+
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(LAND_SQUID.get(), OddityMonster.createAttributes(14.0D, 0.29D, 3.0D).build());
@@ -63,6 +69,7 @@ public final class ModEntities {
         event.put(BOG_HOPPER.get(), OddityMonster.createAttributes(18.0D, 0.31D, 3.2D).build());
         event.put(PANTRY_THIEF.get(), OddityMonster.createAttributes(9.0D, 0.38D, 1.8D).build());
         event.put(KEELWALKER.get(), KeelwalkerEntity.createAttributes().build());
+        event.put(SKY_MANTA.get(), SkyMantaEntity.createAttributes().build());
     }
 
     @SubscribeEvent

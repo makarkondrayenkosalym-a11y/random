@@ -118,5 +118,18 @@
   "entity.hollowechoes.keelwalker": "Шагающий киль",
   "event.hollowechoes.keelwalker_enraged": "ШАГАЮЩИЙ КИЛЬ ВПАЛ В ЯРОСТЬ! Его топот стал ещё страшнее.",
   "advancements.hollowechoes.keelwalker_hunter.title": "Страх переправы",
-  "advancements.hollowechoes.keelwalker_hunter.description": "Одолейте шагающий корабль и заберите его сердце."
+  "advancements.hollowechoes.keelwalker_hunter.description": "Одолейте шагающий корабль и заберите его сердце.",
+  "item.hollowechoes.storm_pearl": "Грозовая жемчужина",
+  "item.hollowechoes.star_fragment": "Осколок звезды",
+  "item.hollowechoes.sky_manta_spawn_egg": "Яйцо призыва небесного ската",
+  "entity.hollowechoes.sky_manta": "Небесный скат",
+  "event.hollowechoes.aurora_begins": "СЕВЕРНОЕ СИЯНИЕ! Небо светится, и что-то огромное движется над облаками...",
+  "event.hollowechoes.meteor_shower_begins": "НЕБО РАСКОЛОЛОСЬ! Начался метеоритный дождь. Не стой на открытом месте!",
+  "event.hollowechoes.meteor_incoming": "СЛЫШИШЬ СВИСТ? МЕТЕОРИТ ПАДАЕТ РЯДОМ!",
+  "event.hollowechoes.meteor_impact": "Метеорит ударил о землю. Что-то звёздное осталось среди обломков...",
+  "event.hollowechoes.gravity_storm_begins": "ПЕРЕВЁРНУТАЯ ГРОЗА! Притяжение срывается с цепи. Держись за землю!",
+  "advancements.hollowechoes.sky_manta_hunter.title": "Охотник на небесах",
+  "advancements.hollowechoes.sky_manta_hunter.description": "Одолейте небесного ската и заберите его грозовую жемчужину.",
+  "advancements.hollowechoes.astral_weather.title": "Когда небо падает",
+  "advancements.hollowechoes.astral_weather.description": "Переживите метеоритный дождь до последнего удара."
 }
