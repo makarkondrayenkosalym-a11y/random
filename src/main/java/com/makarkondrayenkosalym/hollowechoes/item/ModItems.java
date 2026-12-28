@@ -41,6 +41,16 @@ public final class ModItems {
     public static final RegistryObject<Item> FROSTCAP = ITEMS.register("frostcap", () ->
             new BlockItem(ModBlocks.FROSTCAP.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> CAMP_BEDROLL = ITEMS.register("camp_bedroll", () ->
+            new BlockItem(ModBlocks.CAMP_BEDROLL.get(), new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.UNCOMMON)));
+
+    public static final RegistryObject<Item> CAMP_LANTERN = ITEMS.register("camp_lantern", () ->
+            new BlockItem(ModBlocks.CAMP_LANTERN.get(), new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.UNCOMMON)));
+
     public static final RegistryObject<Item> MINT_INFUSION = ITEMS.register("mint_infusion", () ->
             herbalDrink(MobEffects.MOVEMENT_SPEED, 25, "tooltip.hollowechoes.mint_infusion"));
 
@@ -49,6 +59,15 @@ public final class ModItems {
 
     public static final RegistryObject<Item> FROSTCAP_BREW = ITEMS.register("frostcap_brew", () ->
             herbalDrink(MobEffects.NIGHT_VISION, 45, "tooltip.hollowechoes.frostcap_brew"));
+
+    public static final RegistryObject<Item> TRAIL_RATION = ITEMS.register("trail_ration", () ->
+            new TrailRationItem(new Item.Properties()
+                    .stacksTo(16)
+                    .rarity(Rarity.UNCOMMON)
+                    .food(new FoodProperties.Builder()
+                            .nutrition(8)
+                            .saturationMod(0.8F)
+                            .build())));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder()

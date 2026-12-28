@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["WWW", " S "],
+  "key": {
+    "W": {"tag": "minecraft:wool"},
+    "S": {"item": "minecraft:string"}
+  },
+  "result": {"item": "hollowechoes:camp_bedroll", "count": 1}
+}

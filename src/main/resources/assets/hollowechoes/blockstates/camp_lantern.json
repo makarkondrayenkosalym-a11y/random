@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": {"model": "hollowechoes:block/camp_lantern_off"},
+    "lit=true": {"model": "hollowechoes:block/camp_lantern_on"}
+  }
+}

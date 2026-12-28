@@ -50,6 +50,17 @@ public final class ModBlocks {
             new WildHerbBlock(MobEffects.NIGHT_VISION, 6, false, true,
                     BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
+    public static final RegistryObject<Block> CAMP_BEDROLL = BLOCKS.register("camp_bedroll", () ->
+            new CampBedrollBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)
+                    .strength(0.5F)
+                    .noOcclusion()));
+
+    public static final RegistryObject<Block> CAMP_LANTERN = BLOCKS.register("camp_lantern", () ->
+            new CampLanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)
+                    .strength(2.0F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(CampLanternBlock.LIT) ? 14 : 0)));
+
     private ModBlocks() {
     }
 }

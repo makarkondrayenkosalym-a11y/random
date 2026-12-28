@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "minecraft:cooked_beef"},
+    {"item": "minecraft:bread"},
+    {"item": "hollowechoes:wild_mint"}
+  ],
+  "result": {"item": "hollowechoes:trail_ration", "count": 1}
+}

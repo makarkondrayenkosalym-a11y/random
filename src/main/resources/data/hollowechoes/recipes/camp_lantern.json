@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["NNN", "NPN", "NNN"],
+  "key": {
+    "N": {"item": "minecraft:iron_nugget"},
+    "P": {"item": "minecraft:glass_pane"}
+  },
+  "result": {"item": "hollowechoes:camp_lantern", "count": 1}
+}

@@ -25,10 +25,13 @@ public final class CreativeTabEvents {
             event.accept(ModItems.FROSTCAP.get());
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModItems.ECHO_LAMP.get());
+            event.accept(ModItems.CAMP_BEDROLL.get());
+            event.accept(ModItems.CAMP_LANTERN.get());
         } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModItems.MINT_INFUSION.get());
             event.accept(ModItems.SUNROOT_TONIC.get());
             event.accept(ModItems.FROSTCAP_BREW.get());
+            event.accept(ModItems.TRAIL_RATION.get());
         }
     }
 }
