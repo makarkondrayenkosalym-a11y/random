@@ -36,8 +36,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.KEELWALKER_SPAWN_EGG.get());
                         output.accept(ModItems.SKY_MANTA_SPAWN_EGG.get());
                         output.accept(ModItems.TEMPEST_LEVIATHAN_SPAWN_EGG.get());
-                        output.accept(ModItems.WAR_PIG_SPAWN_EGG.get());
-                        output.accept(ModItems.BARTER_ZOMBIE_SPAWN_EGG.get());
                     }).build());
 
     public static final RegistryObject<CreativeModeTab> HOLLOW_ECHOES_ITEMS =
