@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "hollowechoes:frostcap"},
+    {"item": "minecraft:glow_berries"},
+    {"item": "minecraft:honey_bottle"}
+  ],
+  "result": {"item": "hollowechoes:frostcap_brew", "count": 1}
+}

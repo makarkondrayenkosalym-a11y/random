@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hollowechoes:has_sunroot",
+  "features": "hollowechoes:sunroot_bloom",
+  "step": "vegetal_decoration"
+}

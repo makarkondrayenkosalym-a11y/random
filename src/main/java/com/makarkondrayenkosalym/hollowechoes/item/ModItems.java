@@ -2,6 +2,10 @@ package com.makarkondrayenkosalym.hollowechoes.item;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.makarkondrayenkosalym.hollowechoes.block.ModBlocks;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -27,6 +31,37 @@ public final class ModItems {
 
     public static final RegistryObject<Item> DEEPSLATE_ECHO_ORE = ITEMS.register("deepslate_echo_ore", () ->
             new BlockItem(ModBlocks.DEEPSLATE_ECHO_ORE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> WILD_MINT = ITEMS.register("wild_mint", () ->
+            new BlockItem(ModBlocks.WILD_MINT.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> SUNROOT_BLOOM = ITEMS.register("sunroot_bloom", () ->
+            new BlockItem(ModBlocks.SUNROOT_BLOOM.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> FROSTCAP = ITEMS.register("frostcap", () ->
+            new BlockItem(ModBlocks.FROSTCAP.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> MINT_INFUSION = ITEMS.register("mint_infusion", () ->
+            herbalDrink(MobEffects.MOVEMENT_SPEED, 25, "tooltip.hollowechoes.mint_infusion"));
+
+    public static final RegistryObject<Item> SUNROOT_TONIC = ITEMS.register("sunroot_tonic", () ->
+            herbalDrink(MobEffects.FIRE_RESISTANCE, 15, "tooltip.hollowechoes.sunroot_tonic"));
+
+    public static final RegistryObject<Item> FROSTCAP_BREW = ITEMS.register("frostcap_brew", () ->
+            herbalDrink(MobEffects.NIGHT_VISION, 45, "tooltip.hollowechoes.frostcap_brew"));
+
+    private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
+        FoodProperties food = new FoodProperties.Builder()
+                .nutrition(2)
+                .saturationMod(0.3F)
+                .alwaysEat()
+                .effect(() -> new MobEffectInstance(effect, durationSeconds * 20), 1.0F)
+                .build();
+        return new HerbalDrinkItem(tooltipKey, new Item.Properties()
+                .stacksTo(16)
+                .rarity(Rarity.UNCOMMON)
+                .food(food));
+    }
 
     private ModItems() {
     }

@@ -2,6 +2,7 @@ package com.makarkondrayenkosalym.hollowechoes.block;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -36,6 +37,18 @@ public final class ModBlocks {
                             .strength(2.0F, 4.0F)
                             .lightLevel(state -> 12)
             ));
+
+    public static final RegistryObject<Block> WILD_MINT = BLOCKS.register("wild_mint", () ->
+            new WildHerbBlock(MobEffects.MOVEMENT_SPEED, 8, false, false,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY)));
+
+    public static final RegistryObject<Block> SUNROOT_BLOOM = BLOCKS.register("sunroot_bloom", () ->
+            new WildHerbBlock(MobEffects.FIRE_RESISTANCE, 6, true, false,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY)));
+
+    public static final RegistryObject<Block> FROSTCAP = BLOCKS.register("frostcap", () ->
+            new WildHerbBlock(MobEffects.NIGHT_VISION, 6, false, true,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
     private ModBlocks() {
     }

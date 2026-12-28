@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="hollowechoes"
-version="1.0.0"
+version="1.1.0"
 displayName="Hollow Echoes"
 authors="makarkondrayenkosalym-a11y"
-description='''An exploration-focused underground discovery system for Minecraft 1.20.1.'''
+description='''An exploration-focused Forge mod with underground discoveries and a wild herb foraging system.'''
 
 [[dependencies.hollowechoes]]
 modId="forge"
