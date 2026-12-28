@@ -279,5 +279,14 @@
   "message.hollowechoes.cow_launch": "MOO-ROCKET! A cow has achieved take-off.",
   "message.hollowechoes.sheep_stampede": "SHEEP STAMPEDE! The woolly panic is spreading.",
   "message.hollowechoes.chicken_rocket": "A chicken has rejected gravity.",
-  "message.hollowechoes.goat_counter": "The goat has filed its complaint with its forehead."
+  "message.hollowechoes.goat_counter": "The goat has filed its complaint with its forehead.",
+  "event.hollowechoes.reality_glitch.begins": "REALITY ERROR: %1$s",
+  "event.hollowechoes.reality_glitch.ends": "Reality has reluctantly returned to its previous, less broken state.",
+  "event.hollowechoes.reality_glitch.name.0": "Hotbar Roulette",
+  "event.hollowechoes.reality_glitch.name.1": "Gravity Sneeze",
+  "event.hollowechoes.reality_glitch.name.2": "Item Rebellion",
+  "event.hollowechoes.reality_glitch.name.3": "The Floor Is A Trampoline",
+  "event.hollowechoes.reality_glitch.name.4": "Block Echoes",
+  "event.hollowechoes.reality_glitch.name.5": "Mob Blackout",
+  "event.hollowechoes.reality_glitch.name.6": "Camera Has Opinions"
 }
