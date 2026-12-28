@@ -91,7 +91,7 @@ public final class VanillaMobOdditiesEvent {
             skeleton.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 14, 0));
             level.sendParticles(ParticleTypes.CRIT, skeleton.getX(), skeleton.getY() + 1.25D, skeleton.getZ(),
                     6, 0.18D, 0.2D, 0.18D, 0.025D);
-            level.playSound(null, skeleton.blockPosition(), SoundEvents.BOW_SHOOT,
+            level.playSound(null, skeleton.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
                     SoundSource.HOSTILE, 0.35F, 0.55F);
         }
     }
