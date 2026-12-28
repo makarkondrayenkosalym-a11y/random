@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "SES",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "minecraft:firework_star"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "E": {
+      "item": "hollowechoes:echo_shard"
+    }
+  },
+  "result": {
+    "item": "hollowechoes:april_fools_box",
+    "count": 1
+  }
+}
