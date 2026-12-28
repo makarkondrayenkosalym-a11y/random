@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="hollowechoes"
-version="1.2.0"
+version="1.3.0"
 displayName="Hollow Echoes"
 authors="makarkondrayenkosalym-a11y"
-description='''An exploration-focused Forge mod with underground discoveries, wild herb foraging, and a field camping system.'''
+description='''An exploration-focused Forge mod with underground discoveries, wild herb foraging, field camping, and strange pocket curios.'''
 
 [[dependencies.hollowechoes]]
 modId="forge"

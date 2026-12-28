@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" A ", " E ", " B "],
+  "key": {
+    "A": {"item": "minecraft:amethyst_shard"},
+    "E": {"item": "hollowechoes:echo_shard"},
+    "B": {"item": "minecraft:bone"}
+  },
+  "result": {"item": "hollowechoes:odd_omen", "count": 1}
+}

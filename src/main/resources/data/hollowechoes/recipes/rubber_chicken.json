@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" F ", "LYL", " S "],
+  "key": {
+    "F": {"item": "minecraft:feather"},
+    "L": {"item": "minecraft:leather"},
+    "Y": {"item": "minecraft:yellow_wool"},
+    "S": {"item": "minecraft:string"}
+  },
+  "result": {"item": "hollowechoes:rubber_chicken", "count": 1}
+}

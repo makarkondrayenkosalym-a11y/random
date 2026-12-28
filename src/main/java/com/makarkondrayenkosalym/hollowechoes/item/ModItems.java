@@ -69,6 +69,16 @@ public final class ModItems {
                             .saturationMod(0.8F)
                             .build())));
 
+    public static final RegistryObject<Item> ODD_OMEN = ITEMS.register("odd_omen", () ->
+            new OddOmenItem(new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.EPIC)));
+
+    public static final RegistryObject<Item> RUBBER_CHICKEN = ITEMS.register("rubber_chicken", () ->
+            new RubberChickenItem(new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE)));
+
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder()
                 .nutrition(2)

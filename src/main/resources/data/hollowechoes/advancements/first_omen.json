@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {"item": "hollowechoes:odd_omen"},
+    "title": {"translate": "advancements.hollowechoes.first_omen.title"},
+    "description": {"translate": "advancements.hollowechoes.first_omen.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "found_oracle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["hollowechoes:odd_omen"]}]}
+    }
+  },
+  "requirements": [["found_oracle"]]
+}
