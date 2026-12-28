@@ -112,5 +112,11 @@
   "advancements.hollowechoes.false_bell.title": "Звон не туда",
   "advancements.hollowechoes.false_bell.description": "Позвоните в обычный колокол ночью и получите ответ.",
   "advancements.hollowechoes.strange_aftertaste.title": "Что-то не то в супе",
-  "advancements.hollowechoes.strange_aftertaste.description": "Почувствуйте странное послевкусие от обычной еды."
+  "advancements.hollowechoes.strange_aftertaste.description": "Почувствуйте странное послевкусие от обычной еды.",
+  "item.hollowechoes.keel_heart": "Сердце киля",
+  "item.hollowechoes.keelwalker_spawn_egg": "Яйцо призыва шагающего киля",
+  "entity.hollowechoes.keelwalker": "Шагающий киль",
+  "event.hollowechoes.keelwalker_enraged": "ШАГАЮЩИЙ КИЛЬ ВПАЛ В ЯРОСТЬ! Его топот стал ещё страшнее.",
+  "advancements.hollowechoes.keelwalker_hunter.title": "Страх переправы",
+  "advancements.hollowechoes.keelwalker_hunter.description": "Одолейте шагающий корабль и заберите его сердце."
 }

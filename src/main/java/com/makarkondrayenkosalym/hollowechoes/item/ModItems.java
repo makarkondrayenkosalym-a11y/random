@@ -21,6 +21,8 @@ public final class ModItems {
 
     public static final RegistryObject<Item> ECHO_SHARD = ITEMS.register("echo_shard", () ->
             new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> KEEL_HEART = ITEMS.register("keel_heart", () ->
+            new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("tuning_fork", () ->
             new TuningForkItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> ECHO_LAMP = ITEMS.register("echo_lamp", () ->
@@ -70,6 +72,8 @@ public final class ModItems {
             new ForgeSpawnEggItem(ModEntities.BOG_HOPPER, 0x476E48, 0xC5D877, new Item.Properties()));
     public static final RegistryObject<Item> PANTRY_THIEF_SPAWN_EGG = ITEMS.register("pantry_thief_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.PANTRY_THIEF, 0x9B7048, 0xE7C28A, new Item.Properties()));
+    public static final RegistryObject<Item> KEELWALKER_SPAWN_EGG = ITEMS.register("keelwalker_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.KEELWALKER, 0x59402F, 0x4FA3A1, new Item.Properties()));
 
     private static Item herbalDrink(MobEffect effect, int durationSeconds, String tooltipKey) {
         FoodProperties food = new FoodProperties.Builder().nutrition(2).saturationMod(0.3F)

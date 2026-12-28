@@ -112,5 +112,11 @@
   "advancements.hollowechoes.false_bell.title": "The Wrong Bell",
   "advancements.hollowechoes.false_bell.description": "Ring a vanilla bell at night and receive an answer.",
   "advancements.hollowechoes.strange_aftertaste.title": "Something in the Stew",
-  "advancements.hollowechoes.strange_aftertaste.description": "Experience a strange aftertaste from ordinary food."
+  "advancements.hollowechoes.strange_aftertaste.description": "Experience a strange aftertaste from ordinary food.",
+  "item.hollowechoes.keel_heart": "Keel Heart",
+  "item.hollowechoes.keelwalker_spawn_egg": "Keelwalker Spawn Egg",
+  "entity.hollowechoes.keelwalker": "Keelwalker",
+  "event.hollowechoes.keelwalker_enraged": "THE KEELWALKER IS ENRAGED! Its deck-crash is even more vicious.",
+  "advancements.hollowechoes.keelwalker_hunter.title": "Terror of the Crossing",
+  "advancements.hollowechoes.keelwalker_hunter.description": "Defeat the walking ship and claim its heart."
 }

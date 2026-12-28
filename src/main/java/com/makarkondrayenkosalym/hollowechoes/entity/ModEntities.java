@@ -1,6 +1,7 @@
 package com.makarkondrayenkosalym.hollowechoes.entity;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
+import com.makarkondrayenkosalym.hollowechoes.entity.KeelwalkerEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -48,6 +49,12 @@ public final class ModEntities {
                     .sized(0.58F, 0.66F).clientTrackingRange(8).updateInterval(3)
                     .build("pantry_thief"));
 
+    public static final RegistryObject<EntityType<KeelwalkerEntity>> KEELWALKER =
+            ENTITY_TYPES.register("keelwalker", () -> EntityType.Builder
+                    .of(KeelwalkerEntity::new, MobCategory.MONSTER)
+                    .sized(1.82F, 2.7F).clientTrackingRange(10).updateInterval(2)
+                    .build("keelwalker"));
+
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(LAND_SQUID.get(), OddityMonster.createAttributes(14.0D, 0.29D, 3.0D).build());
@@ -55,6 +62,7 @@ public final class ModEntities {
         event.put(ECHO_MITE.get(), OddityMonster.createAttributes(8.0D, 0.37D, 2.5D).build());
         event.put(BOG_HOPPER.get(), OddityMonster.createAttributes(18.0D, 0.31D, 3.2D).build());
         event.put(PANTRY_THIEF.get(), OddityMonster.createAttributes(9.0D, 0.38D, 1.8D).build());
+        event.put(KEELWALKER.get(), KeelwalkerEntity.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -70,6 +78,8 @@ public final class ModEntities {
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, OddityMonster::checkSurfaceSpawn);
             SpawnPlacements.register(PANTRY_THIEF.get(), SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, OddityMonster::checkSurfaceSpawn);
+            SpawnPlacements.register(KEELWALKER.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, KeelwalkerEntity::checkSpawnRules);
         });
     }
 
