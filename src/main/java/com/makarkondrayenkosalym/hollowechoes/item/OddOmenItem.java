@@ -266,14 +266,17 @@ public final class OddOmenItem extends Item {
             if (!level.hasChunkAt(probe)) continue;
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             int offset = airborne ? 2 : 0;
-            BlockPos feet = new BlockPos(x, y + offset, z);
+            BlockPos groundFeet = new BlockPos(x, y, z);
+            BlockPos spawnFeet = groundFeet.above(offset);
             if (y < level.getMinBuildHeight() + 1 || y >= level.getMaxBuildHeight() - 4
-                    || !level.isEmptyBlock(feet) || !level.isEmptyBlock(feet.above())
-                    || (airborne && !level.isEmptyBlock(feet.above(2)))
-                    || !level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)) {
+                    || !level.isEmptyBlock(spawnFeet) || !level.isEmptyBlock(spawnFeet.above())
+                    || (airborne && (!level.isEmptyBlock(spawnFeet.above(2))
+                    || !level.isEmptyBlock(spawnFeet.above(3))))
+                    || !level.getBlockState(groundFeet.below())
+                    .isFaceSturdy(level, groundFeet.below(), Direction.UP)) {
                 continue;
             }
-            return feet;
+            return groundFeet;
         }
         return null;
     }
