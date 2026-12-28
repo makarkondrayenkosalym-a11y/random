@@ -196,7 +196,8 @@ public final class SkyAnomalyEvents {
         int radius = 16 + level.random.nextInt(14);
         int targetX = player.blockPosition().getX() + (int) Math.round(Math.cos(angle) * radius);
         int targetZ = player.blockPosition().getZ() + (int) Math.round(Math.sin(angle) * radius);
-        BlockPos target = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(targetX, 0, targetZ));
+        int targetY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, targetX, targetZ);
+        BlockPos target = new BlockPos(targetX, targetY, targetZ);
 
         if (!level.hasChunkAt(target) || target.getY() < level.getMinBuildHeight() + 5) {
             return;
@@ -317,7 +318,7 @@ public final class SkyAnomalyEvents {
             double distance = 8.0D + level.random.nextDouble() * 14.0D;
             double x = player.getX() + Math.cos(angle) * distance;
             double z = player.getZ() + Math.sin(angle) * distance;
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos((int) x, 0, (int) z)).getY();
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) x, (int) z);
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
             if (bolt != null) {
                 bolt.moveTo(x, y, z);
