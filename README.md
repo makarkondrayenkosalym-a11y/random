@@ -153,3 +153,16 @@ Each relic displays its effect and cooldown in its tooltip and can be reused aft
 
 ### Asset repairs
 Replaced malformed creature texture files and the previously damaged Rubber Chicken OGG with validated assets. The toy squeak bundled with this release is a compact custom sound effect; it is not misrepresented as the online recording.
+
+
+### More vanilla chaos (1.9.0)
+- **Abandoned vanilla boats:** empty boats left on sand, gravel, grass, stone or snow-covered shores occasionally hop and scoot across the beach. Boats in water or carrying passengers behave normally.
+- **Rubber Chicken:** its own short toy squeak sound summons up to twenty chickens around the player. A nearby population cap avoids flooding a server with hundreds of entities.
+- **Pocket Oracle:** one of nine outcomes, including a twenty-chicken rain, with a clear message and a 30-second cooldown.
+- **Tuning Fork:** right-click searches the nearest ore, treasure container/spawner, or hostile mob depending on its mode. Shift+right-click changes modes; the result includes a name, distance and direction. It checks loaded chunks only.
+- **War Pig:** hostile crossbow pig that shoots during combat and builds a limited number of small oak-fence barricades.
+- **Barter Zombie:** a rare night trader with a leather helmet. It accepts rotten flesh, gold or emeralds for up to four deals.
+- **Keel Heart, Storm Pearl, Star Fragment and Tempest Core** now have separate active abilities with cooldowns.
+- Plant, thorn, bedroll and lantern textures use dedicated cutout rendering so transparent pixels do not turn into opaque squares.
+
+The bundled rubber-chicken squeak is a short original synthesized toy sound. A web-listed CC0 sample was found during research, but the actual sample was not bundled because its downloadable audio file could not be retrieved and validated here.
