@@ -398,3 +398,56 @@ Six new global reality failures join the previous seven:
 There are now thirteen possible Reality Meltdown anomalies, each temporary and separated by a quiet interval. No blocks are replaced, no container inventories are changed, and the meteor shower is visual only.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 3.0.0 — One Species, One Personality
+
+The generic mob roulette has been replaced with a species-specific behaviour system. Every supported vanilla species receives its own persistent quirk; mobs no longer share one generic list of random effects.
+
+### Signature behaviours by species
+- **Rabbit:** checks headroom and launches into an absurd high hop.
+- **Fox:** performs a sideways shadow-dash away from nearby players.
+- **Wolf:** howls and rallies nearby wolves with a short speed boost.
+- **Cat:** dodges sideways rather than fleeing in a straight line.
+- **Horse, donkey, mule and llama:** perform a sudden gallop burst; the effect also works when ridden.
+- **Creeper:** sneezes and hops only while unprimed, never starting its fuse.
+- **Skeleton, stray and wither skeleton:** fumble, spin and briefly slow down.
+- **Zombie, husk and drowned:** call nearby engaged zombies into a short horde rush.
+- **Spider and cave spider:** kick off walls or pounce when chasing.
+- **Enderman:** performs a fake blink with portal particles and speed, without teleporting into blocks.
+- **Witch:** releases a potion sneeze and briefly regenerates.
+- **Dolphin:** gets a bubble-powered swim boost, only while in water.
+- **Squid and glow squid:** produce an ink burst and dart away, only while in water.
+- **Bee:** creates a pollen spiral when carrying nectar.
+- **Bat:** performs an erratic mid-air corkscrew.
+- **Villager:** starts an inexplicable emergency meeting with nearby villagers.
+- **Iron golem:** performs a heavy stomp and briefly braces itself.
+- **Phantom:** makes a short night-time dive toward a nearby player.
+- **Pillager:** performs a sharp backstep when a player gets close.
+- **Guardian and elder guardian:** make a sudden underwater jet turn.
+- **Evoker:** spins and emits soul-and-witch particles.
+- **Snow golem:** performs a snow-dance with a quick spin.
+- **Blaze and ghast:** emit ember or cloud spirals while drifting unpredictably.
+- **Piglin and piglin brute:** perform a short gold-fever dance.
+- **Hoglin and zoglin:** make an aggressive headbutt dash toward their target.
+- **Ravager:** stomps and surges forward.
+- **Vex:** darts sideways in a zigzag.
+- **Shulker:** briefly fortifies itself with a glowing portal-like pulse.
+- **Magma cube:** makes a high, unpredictable bounce.
+- **Strider:** skates across lava with flame and smoke.
+- **Turtle:** makes a slow bubble-powered cruise, only in water.
+- **Panda:** rolls with a little puff cloud.
+- **Polar bear:** gives a warning chime and a short burst of speed.
+- **Parrot:** performs a musical wing-burst.
+- **Ocelot:** pounces toward a nearby player.
+- **Mooshroom:** releases a spore cloud.
+
+### Position, size and compatibility corrections
+- Movement is applied only when the destination bounding box is clear; jumps check headroom before launching.
+- Aquatic quirks are disabled on land; lava skating only works in lava; phantom dives only happen at night near a player.
+- Creeper sneezes never ignite or advance the fuse.
+- Species keep their original vanilla model dimensions and collision boxes. No fake model scaling or mismatched hitboxes.
+- Existing pig defence, half-flying cows, sheep stampedes, rocket chickens, goat counters, treasure pigs and rare personalities remain unchanged.
+- Unrelated modded entity types are left alone.
+
+All quirks are stored per entity and run on long cooldowns. Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
