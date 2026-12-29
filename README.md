@@ -543,3 +543,21 @@ Flower pollen is now white, thick and deeply untrustworthy.
 - Daytime flower pollen is now white ash and snowflake motes too.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+## 3.5.0 — The Dinosaur Is Not a Chicken Anymore
+
+### Tyrant Chicken is now an independent creature
+- The creature no longer extends vanilla `Chicken`. It is a standalone `PathfinderMob` with its own goals, targeting, navigation, attributes and entity registration.
+- Its renderer never uses `ChickenModel`. It has a dedicated Tyrannosaurid model with a long skull and muzzle, separate hinged jaw, visible teeth, thick neck, deep chest, heavy hind legs, tiny T-rex arms and a long counterbalancing tail.
+- The jaw opens during idle and attack animations; the tail sways and the legs/arms animate during movement.
+- Its entity dimensions are now **2.8 × 3.2 blocks**, and the model has its own enlarged shadow footprint.
+- An adult vanilla chicken still has a 1-in-5 chance to transform when struck. The resulting dinosaur is a separate registered mob with 72 health, a 12-damage bite, strong knockback and its block-smashing charge.
+- A dedicated spawn egg is available in the creative Oddities tab for direct testing.
+
+### Goat-led Mob Parade
+- A rare daytime event gathers up to 16 already-loaded nearby mobs into a conga-line parade behind a local goat (or another nearby mob if there is no goat).
+- The parade mobs receive speed, jump and short Slow Falling, cancel their current target, hop, play note particles and follow the leader.
+- The leader gets a temporary glowing crown of happy particles. Player-given mob names are never overwritten.
+- The event does not spawn mobs, change blocks or load extra chunks. It has a long per-world cooldown.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
