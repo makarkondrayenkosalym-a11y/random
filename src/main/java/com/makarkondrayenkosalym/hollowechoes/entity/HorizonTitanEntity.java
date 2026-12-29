@@ -254,7 +254,7 @@ public final class HorizonTitanEntity extends PathfinderMob implements Enemy {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("HorizonVariant", this.getVariant());
         tag.putBoolean("HorizonAggressive", this.isAggressiveMode());
@@ -264,7 +264,7 @@ public final class HorizonTitanEntity extends PathfinderMob implements Enemy {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.setVariant(tag.getInt("HorizonVariant"));
         this.setAggressiveMode(tag.getBoolean("HorizonAggressive"));
