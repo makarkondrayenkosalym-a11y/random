@@ -42,16 +42,16 @@ public final class HorizonTitanEvents {
         long next = player.getPersistentData().getLong(NEXT_TITAN_CHECK);
         if (next == 0L) {
             player.getPersistentData().putLong(NEXT_TITAN_CHECK,
-                    now + 24_000L + level.random.nextInt(32_000));
+                    now + 10_000L + level.random.nextInt(14_000));
             return;
         }
         if (now < next) {
             return;
         }
         player.getPersistentData().putLong(NEXT_TITAN_CHECK,
-                now + 24_000L + level.random.nextInt(48_000));
+                now + 16_000L + level.random.nextInt(24_000));
 
-        if (level.random.nextInt(3) != 0) {
+        if (level.random.nextInt(2) != 0) {
             return;
         }
         if (!level.getEntitiesOfClass(HorizonTitanEntity.class,
