@@ -182,7 +182,7 @@ public final class HorizonTitanEntity extends PathfinderMob implements Enemy {
             if (level.hasChunkAt(surfaceProbe)) {
                 int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         surfaceProbe.getX(), surfaceProbe.getZ());
-                double adjustedY = this.getY() + Mth.clamp(surfaceY - this.getY(), -0.12D, 0.12D);
+                double adjustedY = this.getY() + Mth.clamp(surfaceY - this.getY(), -1.0D, 1.0D);
                 this.setPos(nextX, adjustedY, nextZ);
             }
         }
@@ -236,8 +236,8 @@ public final class HorizonTitanEntity extends PathfinderMob implements Enemy {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (target instanceof LivingEntity living) {
-            this.bite((ServerLevel) this.level(), living);
+        if (target instanceof LivingEntity living && this.level() instanceof ServerLevel serverLevel) {
+            this.bite(serverLevel, living);
             return true;
         }
         return false;
