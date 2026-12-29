@@ -318,5 +318,7 @@
   "message.hollowechoes.pollen_cigarette_used": "WHITE POLLEN! THE WORLD IS MELTING AND THE ANIMALS HAVE LOST THEIR MINDS.",
   "message.hollowechoes.pollen_cigarette_float": "GRAVITY HAS CLOCKED OUT. YOU ARE FLOATING AWAY!",
   "tooltip.hollowechoes.pollen_cigarette": "Right-click for a dense white cloud lasting 14 seconds. Strong vision distortion, dizziness and nearby creature chaos. Cooldown: 28 seconds.",
-  "message.hollowechoes.pollen_madness": "POLLEN FRENZY! THE WHOLE WORLD IS WAVING."
+  "message.hollowechoes.pollen_madness": "POLLEN FRENZY! THE WHOLE WORLD IS WAVING.",
+  "item.hollowechoes.tyrant_chicken_spawn_egg": "Tyrant Chicken Spawn Egg",
+  "event.hollowechoes.animal_parade": "THE GOAT LEADS THE PARADE! EVERY LOCAL MOB HAS LOST ITS MIND."
 }
