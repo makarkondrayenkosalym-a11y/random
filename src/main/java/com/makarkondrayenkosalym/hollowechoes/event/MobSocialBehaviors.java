@@ -64,7 +64,7 @@ public final class MobSocialBehaviors {
                         chicken.getBoundingBox().inflate(11.0D),
                         creeper -> creeper.isAlive() && !creeper.isIgnited()
                                 && creeper.getSwellDir() <= 0 && !creeper.isPowered())
-                .stream().min(Comparator.comparingDouble(chicken::distanceToSqr)).orElse(null);
+                .stream().min(Comparator.comparingDouble((Creeper candidate) -> chicken.distanceToSqr(candidate))).orElse(null);
         if (threat == null || now < threat.getPersistentData().getLong(CREEPER_ALERT_COOLDOWN)) {
             return;
         }
@@ -101,7 +101,7 @@ public final class MobSocialBehaviors {
         List<Pig> herd = level.getEntitiesOfClass(Pig.class, pig.getBoundingBox().inflate(10.0D),
                         candidate -> candidate.isAlive() && !candidate.isPassenger())
                 .stream()
-                .sorted(Comparator.comparingInt(Mob::getId))
+                .sorted(Comparator.comparingInt((Pig candidate) -> candidate.getId()))
                 .limit(8)
                 .toList();
         if (herd.size() < 3 || herd.get(0) != pig
@@ -142,7 +142,7 @@ public final class MobSocialBehaviors {
                         golem.getBoundingBox().inflate(12.0D),
                         villager -> villager.isAlive() && !villager.isSleeping())
                 .stream()
-                .sorted(Comparator.comparingDouble(golem::distanceToSqr))
+                .sorted(Comparator.comparingDouble((Villager candidate) -> golem.distanceToSqr(candidate)))
                 .limit(6)
                 .toList();
         if (villagers.size() < 2) {
