@@ -14,6 +14,7 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -70,12 +71,14 @@ public final class TyrantChickenEntity extends Chicken {
     private void roar() {
         this.level().playSound(null, this.blockPosition(), SoundEvents.RAVAGER_ROAR,
                 SoundSource.HOSTILE, 1.65F, 0.48F + this.level().random.nextFloat() * 0.12F);
-        this.level().sendParticles(ParticleTypes.ANGRY_VILLAGER,
-                this.getX(), this.getY() + this.getBbHeight() * 0.72D, this.getZ(),
-                14, 0.65D, 0.5D, 0.65D, 0.02D);
-        this.level().sendParticles(ParticleTypes.CLOUD,
-                this.getX(), this.getY() + 0.15D, this.getZ(),
-                12, 0.45D, 0.08D, 0.45D, 0.04D);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.ANGRY_VILLAGER,
+                    this.getX(), this.getY() + this.getBbHeight() * 0.72D, this.getZ(),
+                    14, 0.65D, 0.5D, 0.65D, 0.02D);
+            serverLevel.sendParticles(ParticleTypes.CLOUD,
+                    this.getX(), this.getY() + 0.15D, this.getZ(),
+                    12, 0.45D, 0.08D, 0.45D, 0.04D);
+        }
     }
 
     private void smashPath() {
