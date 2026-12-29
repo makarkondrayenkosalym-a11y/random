@@ -2,6 +2,7 @@ package com.makarkondrayenkosalym.hollowechoes.event;
 
 import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.makarkondrayenkosalym.hollowechoes.entity.ModEntities;
+import com.makarkondrayenkosalym.hollowechoes.entity.TyrantChickenEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +21,7 @@ public final class TyrantChickenEvents {
     @SubscribeEvent
     public static void onChickenDamaged(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof Chicken chicken)
-                ||                 || chicken.isBaby()
+                || chicken.isBaby()
                 || chicken.level().isClientSide
                 || !(chicken.level() instanceof ServerLevel level)
                 || level.random.nextInt(5) != 0) {
