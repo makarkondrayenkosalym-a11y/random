@@ -20,6 +20,10 @@ import java.util.List;
 
 public final class PollenCigaretteItem extends Item {
     private static final int COOLDOWN_TICKS = 20 * 28;
+    private static final String CLOUD_UNTIL = "hollowechoes_pollen_cloud_until";
+    private static final String CLOUD_X = "hollowechoes_pollen_cloud_x";
+    private static final String CLOUD_Y = "hollowechoes_pollen_cloud_y";
+    private static final String CLOUD_Z = "hollowechoes_pollen_cloud_z";
 
     public PollenCigaretteItem(Properties properties) {
         super(properties);
@@ -34,29 +38,46 @@ public final class PollenCigaretteItem extends Item {
 
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             double x = player.getX();
-            double y = player.getY() + 1.1D;
+            double y = player.getY() + 1.05D;
             double z = player.getZ();
 
+            // The cloud remains at the smoking spot for fourteen seconds.
+            player.getPersistentData().putLong(CLOUD_UNTIL, serverLevel.getGameTime() + 20L * 14L);
+            player.getPersistentData().putDouble(CLOUD_X, x);
+            player.getPersistentData().putDouble(CLOUD_Y, y);
+            player.getPersistentData().putDouble(CLOUD_Z, z);
+
             serverLevel.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE,
-                    SoundSource.PLAYERS, 0.55F, 1.45F);
+                    SoundSource.PLAYERS, 0.9F, 0.72F);
+            serverLevel.playSound(null, player.blockPosition(), SoundEvents.BEE_LOOP,
+                    SoundSource.AMBIENT, 0.65F, 0.55F);
+
+            // White pollen replaces the former yellow wax sparkles.
+            serverLevel.sendParticles(ParticleTypes.WHITE_ASH, x, y, z,
+                    72, 0.9D, 0.75D, 0.9D, 0.045D);
             serverLevel.sendParticles(ParticleTypes.CLOUD, x, y, z,
-                    18, 0.3D, 0.25D, 0.3D, 0.015D);
-            serverLevel.sendParticles(ParticleTypes.WAX_ON, x, y, z,
-                    26, 0.5D, 0.45D, 0.5D, 0.035D);
-            serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y + 0.15D, z,
-                    12, 0.4D, 0.35D, 0.4D, 0.025D);
+                    34, 0.65D, 0.5D, 0.65D, 0.025D);
+            serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, x, y + 0.2D, z,
+                    28, 0.75D, 0.8D, 0.75D, 0.025D);
 
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 14, 0));
-            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 5, 0));
-            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 20 * 7, 0));
+            // Long nausea gives the vanilla screen-warp shader time to reach full strength.
+            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 20 * 34, 0, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 16, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 10, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 34, 0, false, false));
 
-            if (serverLevel.random.nextInt(5) == 0) {
-                player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 28, 0));
+            if (serverLevel.random.nextInt(4) == 0) {
+                player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 32, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 12, 2));
                 player.displayClientMessage(Component.translatable("message.hollowechoes.pollen_cigarette_float")
+                        .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            } else if (serverLevel.random.nextInt(3) == 0) {
+                player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 12, 0));
+                player.displayClientMessage(Component.translatable("message.hollowechoes.pollen_cigarette_used")
                         .withStyle(ChatFormatting.LIGHT_PURPLE), true);
             } else {
                 player.displayClientMessage(Component.translatable("message.hollowechoes.pollen_cigarette_used")
-                        .withStyle(ChatFormatting.GREEN), true);
+                        .withStyle(ChatFormatting.LIGHT_PURPLE), true);
             }
 
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
