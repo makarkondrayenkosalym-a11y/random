@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.Goat;
+import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.AABB;
@@ -60,7 +60,7 @@ public final class AnimalParadeEvents {
         List<Mob> nearby = level.getEntitiesOfClass(Mob.class, area,
                         mob -> mob.isAlive() && !mob.isPassenger() && !mob.isVehicle())
                 .stream()
-                .sorted(Comparator.comparingDouble(player::distanceToSqr))
+                .sorted(Comparator.comparingDouble((Mob candidate) -> candidate.distanceToSqr(player)))
                 .limit(MAX_PARADE_MOBS)
                 .toList();
         if (nearby.size() < 3) {
