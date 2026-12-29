@@ -302,5 +302,6 @@
   "message.hollowechoes.reality_glitch.whisper.4": "The sky is buffering. Please wait.",
   "message.hollowechoes.reality_glitch.whisper.5": "A nearby stone has strong opinions about you.",
   "message.hollowechoes.reality_glitch.whisper.6": "The moon has been informed.",
-  "message.hollowechoes.reality_glitch.whisper.7": "You are not the only one holding a pickaxe."
+  "message.hollowechoes.reality_glitch.whisper.7": "You are not the only one holding a pickaxe.",
+  "entity.hollowechoes.tyrant_chicken": "Tyrant Chicken"
 }
