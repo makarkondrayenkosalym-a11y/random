@@ -326,5 +326,7 @@
   "event.hollowechoes.mob_strike_start": "ЗАБАСТОВКА МОБОВ! Вся местная фауна требует переговоров. Не двигайся.",
   "event.hollowechoes.mob_court_start": "СУД МОБОВ! %1$s обвиняется в подозрительном поведении. Присяжные, занять места!",
   "event.hollowechoes.pig_herd_rally": "СВИНЬИ СОБРАЛИ СВОЙ СОВЕТ! Вожак требует ускорения!",
-  "event.hollowechoes.golem_ovation": "ЖИТЕЛИ АПЛОДИРУЮТ ГОЛЕМУ! Он явно заслужил повышение."
+  "event.hollowechoes.golem_ovation": "ЖИТЕЛИ АПЛОДИРУЮТ ГОЛЕМУ! Он явно заслужил повышение.",
+  "event.hollowechoes.sheep_stampede": "ОВЕЧЬЯ ПАНИКА! Всё стадо рвануло прочь!",
+  "event.hollowechoes.bees_defend": "ПЧЁЛЫ ПОДНЯЛИ ТРЕВОГУ! Колония защищает свою сестру!"
 }
