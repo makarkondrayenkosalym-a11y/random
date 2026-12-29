@@ -44,7 +44,7 @@ public final class MobStrikeEvents {
         if (event.phase != TickEvent.Phase.END
                 || !(event.player instanceof ServerPlayer player)
                 || !player.isAlive() || player.isSpectator()
-                || player.tickCount % 100 != 0
+                || player.tickCount % 40 != 0
                 || !(player.level() instanceof ServerLevel level)
                 || !level.dimension().equals(Level.OVERWORLD)) {
             return;
@@ -56,17 +56,17 @@ public final class MobStrikeEvents {
             return;
         }
 
-        data.putLong(PLAYER_NEXT_CHECK, now + 1_800L + level.random.nextInt(2_400));
+        data.putLong(PLAYER_NEXT_CHECK, now + 800L + level.random.nextInt(600));
         if (!data.contains(PLAYER_NEXT_EVENT)) {
-            data.putLong(PLAYER_NEXT_EVENT, now + 5_000L + level.random.nextInt(6_000));
+            data.putLong(PLAYER_NEXT_EVENT, now + 1_600L + level.random.nextInt(2_000));
             return;
         }
-        if (now < data.getLong(PLAYER_NEXT_EVENT) || level.random.nextInt(4) != 0) {
+        if (now < data.getLong(PLAYER_NEXT_EVENT) || level.random.nextInt(2) != 0) {
             return;
         }
 
         List<Mob> participants = level.getEntitiesOfClass(Mob.class,
-                        player.getBoundingBox().inflate(SEARCH_RADIUS, 10.0D, SEARCH_RADIUS),
+                        player.getBoundingBox().inflate(26.0D, 12.0D, 26.0D),
                         mob -> mob.isAlive() && !mob.isPassenger() && !mob.isVehicle()
                                 && !mob.isNoAi() && mob.getPersistentData().getLong(MOB_UNTIL) <= now)
                 .stream()
@@ -74,13 +74,13 @@ public final class MobStrikeEvents {
                 .limit(MAX_PARTICIPANTS)
                 .toList();
 
-        if (participants.size() < 4) {
+        if (participants.size() < 3) {
             data.putLong(PLAYER_NEXT_EVENT, now + 2_400L);
             return;
         }
 
         data.putLong(PLAYER_NEXT_EVENT,
-                now + 20L * 60L * 13L + level.random.nextInt(20 * 60 * 8));
+                now + 20L * 60L * 6L + level.random.nextInt(20 * 60 * 5));
 
         for (Mob mob : participants) {
             var mobData = mob.getPersistentData();
