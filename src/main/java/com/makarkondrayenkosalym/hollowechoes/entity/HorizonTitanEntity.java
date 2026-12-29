@@ -135,6 +135,11 @@ public final class HorizonTitanEntity extends PathfinderMob implements Enemy {
                 this.setTarget(null);
             }
         } else {
+            if (nearest != null && this.distanceToSqr(nearest) < 140.0D * 140.0D) {
+                double lookX = nearest.getX() - this.getX();
+                double lookZ = nearest.getZ() - this.getZ();
+                this.setYHeadRot((float) (Math.atan2(-lookX, lookZ) * (180.0D / Math.PI)));
+            }
             if (this.tickCount >= this.nextTurnTick) {
                 this.nextTurnTick = this.tickCount + 180 + level.random.nextInt(260);
                 double angle = level.random.nextDouble() * Math.PI * 2.0D;
