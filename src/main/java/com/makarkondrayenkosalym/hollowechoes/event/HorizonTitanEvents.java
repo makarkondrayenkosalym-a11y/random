@@ -106,12 +106,11 @@ public final class HorizonTitanEvents {
             titan.setCustomNameVisible(false);
 
             if (level.addFreshEntity(titan)) {
-                level.playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL,
-                        SoundSource.AMBIENT, 2.8F, 0.48F + level.random.nextFloat() * 0.16F);
+                level.playSound(null, titan.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL,
+                        SoundSource.AMBIENT, 9.0F, 0.48F + level.random.nextFloat() * 0.16F);
                 level.sendParticles(ParticleTypes.ASH,
-                        player.getX() + forwardX * 25.0D, player.getY() + 2.0D,
-                        player.getZ() + forwardZ * 25.0D,
-                        14, 2.0D, 0.6D, 2.0D, 0.02D);
+                        titan.getX(), titan.getY() + 65.0D, titan.getZ(),
+                        32, 12.0D, 4.0D, 12.0D, 0.02D);
                 player.displayClientMessage(Component.translatable(
                         startsHunting ? "event.hollowechoes.titan_hunting" : "event.hollowechoes.titan_horizon")
                         , true);
