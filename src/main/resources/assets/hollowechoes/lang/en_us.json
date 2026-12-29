@@ -315,7 +315,8 @@
   "event.hollowechoes.titan_hunting": "IT HAS TURNED TOWARD YOU. RUN.",
   "event.hollowechoes.titan_noticed_you": "The colossus has noticed you...",
   "message.hollowechoes.pollen_gathered": "Collected pollen: %1$s",
-  "message.hollowechoes.pollen_cigarette_used": "The pollen smoke makes the world feel slightly stranger.",
-  "message.hollowechoes.pollen_cigarette_float": "That pollen is suspiciously potent. You're floating!",
-  "tooltip.hollowechoes.pollen_cigarette": "Right-click for speed, slow falling and a little dizziness. 28-second cooldown."
+  "message.hollowechoes.pollen_cigarette_used": "WHITE POLLEN! THE WORLD IS MELTING AND THE ANIMALS HAVE LOST THEIR MINDS.",
+  "message.hollowechoes.pollen_cigarette_float": "GRAVITY HAS CLOCKED OUT. YOU ARE FLOATING AWAY!",
+  "tooltip.hollowechoes.pollen_cigarette": "Right-click for a dense white cloud lasting 14 seconds. Strong vision distortion, dizziness and nearby creature chaos. Cooldown: 28 seconds.",
+  "message.hollowechoes.pollen_madness": "POLLEN FRENZY! THE WHOLE WORLD IS WAVING."
 }
