@@ -324,5 +324,7 @@
   "event.hollowechoes.mob_planetarium": "ПЛАНЕТАРИЙ МОБОВ! Местная живность вышла на орбиту вокруг тебя!",
   "event.hollowechoes.mob_planetarium_ends": "Орбитальный цирк окончен. Гравитация подала жалобу.",
   "event.hollowechoes.mob_strike_start": "ЗАБАСТОВКА МОБОВ! Вся местная фауна требует переговоров. Не двигайся.",
-  "event.hollowechoes.mob_court_start": "СУД МОБОВ! %1$s обвиняется в подозрительном поведении. Присяжные, занять места!"
+  "event.hollowechoes.mob_court_start": "СУД МОБОВ! %1$s обвиняется в подозрительном поведении. Присяжные, занять места!",
+  "event.hollowechoes.pig_herd_rally": "СВИНЬИ СОБРАЛИ СВОЙ СОВЕТ! Вожак требует ускорения!",
+  "event.hollowechoes.golem_ovation": "ЖИТЕЛИ АПЛОДИРУЮТ ГОЛЕМУ! Он явно заслужил повышение."
 }
