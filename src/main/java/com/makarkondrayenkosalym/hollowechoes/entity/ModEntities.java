@@ -82,7 +82,7 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<TyrantChickenEntity>> TYRANT_CHICKEN =
             ENTITY_TYPES.register("tyrant_chicken", () -> EntityType.Builder
                     .of(TyrantChickenEntity::new, MobCategory.MONSTER)
-                    .sized(1.5F, 1.9F).clientTrackingRange(12).updateInterval(2)
+                    .sized(2.8F, 3.2F).clientTrackingRange(12).updateInterval(2)
                     .build("tyrant_chicken"));
 
     public static final RegistryObject<EntityType<HorizonTitanEntity>> HORIZON_TITAN =
