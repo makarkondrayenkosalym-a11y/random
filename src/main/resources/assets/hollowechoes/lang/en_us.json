@@ -320,5 +320,7 @@
   "tooltip.hollowechoes.pollen_cigarette": "Right-click for a dense white cloud lasting 14 seconds. Strong vision distortion, dizziness and nearby creature chaos. Cooldown: 28 seconds.",
   "message.hollowechoes.pollen_madness": "POLLEN FRENZY! THE WHOLE WORLD IS WAVING.",
   "item.hollowechoes.tyrant_chicken_spawn_egg": "Tyrant Chicken Spawn Egg",
-  "event.hollowechoes.animal_parade": "THE GOAT LEADS THE PARADE! EVERY LOCAL MOB HAS LOST ITS MIND."
+  "event.hollowechoes.animal_parade": "THE GOAT LEADS THE PARADE! EVERY LOCAL MOB HAS LOST ITS MIND.",
+  "event.hollowechoes.mob_planetarium": "MOB PLANETARIUM! The local wildlife has entered orbit around you!",
+  "event.hollowechoes.mob_planetarium_ends": "The orbital circus is over. Gravity has filed a complaint."
 }

@@ -320,5 +320,7 @@
   "tooltip.hollowechoes.pollen_cigarette": "ПКМ — густое белое облако на 14 секунд. Сильное искажение зрения, головокружение и безумие вокруг. Перезарядка 28 секунд.",
   "message.hollowechoes.pollen_madness": "ПЫЛЬЦЕВОЕ БЕЗУМИЕ! ВСЁ ВОКРУГ ПОПЛЫЛО.",
   "item.hollowechoes.tyrant_chicken_spawn_egg": "Яйцо призыва тирано-курицы",
-  "event.hollowechoes.animal_parade": "КОЗЁЛ ВЕДЁТ ПАРАД! ВСЕ МЕСТНЫЕ МОБЫ ПОТЕРЯЛИ РАССУДОК."
+  "event.hollowechoes.animal_parade": "КОЗЁЛ ВЕДЁТ ПАРАД! ВСЕ МЕСТНЫЕ МОБЫ ПОТЕРЯЛИ РАССУДОК.",
+  "event.hollowechoes.mob_planetarium": "ПЛАНЕТАРИЙ МОБОВ! Местная живность вышла на орбиту вокруг тебя!",
+  "event.hollowechoes.mob_planetarium_ends": "Орбитальный цирк окончен. Гравитация подала жалобу."
 }

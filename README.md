@@ -333,6 +333,15 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - The five existing April Fools events and the reusable April Fools' Box remain.
 - All new behaviours are server-side, low-frequency and local. The grove never edits an occupied block.
 
+## Hollow Echoes 3.6.0 — Mob Planetarium
+
+### New Mob Planetarium anomaly
+- A rare local event draws up to 12 already-loaded nearby mobs into short, moving orbits around the player.
+- Orbiters temporarily stop targeting, follow collision-checked curved movement, glow and shed End Rod particles.
+- The event lasts 14 seconds, has a long per-player cooldown, and only checks a compact area around the player.
+- It does not spawn mobs, damage entities, change blocks, rearrange inventories or load chunks.
+- Existing mob AI and attributes are not permanently modified; temporary visual effects expire naturally.
+
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 
 
