@@ -383,3 +383,18 @@ Seven temporary anomalies can begin without warning and last 36 seconds:
 Anomalies are server-authoritative, local to the Overworld's loaded player area, and use short cooldowns. They do not delete inventory, break blocks, spawn extra mobs, or force-load chunks. A quiet interval separates each anomaly.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+
+## 2.9.0 — The World Is Watching
+
+Six new global reality failures join the previous seven:
+- **Sideways Gravity:** players and nearby mobs get sudden horizontal impulses in random directions.
+- **Fake Meteor Party:** sand and gravel block particles appear to rain from the sky. They are only particles; no blocks fall or damage anything.
+- **Chest Gossip:** nearby chests, trapped chests and barrels make suspicious opening and closing sounds and emit enchantment particles. Their inventories are untouched.
+- **Whispering World:** strange messages appear in the action bar while eerie chimes sound from a random nearby direction.
+- **Block Choir:** nearby solid blocks emit their own block particles while playing random note-block tones.
+- **Someone Is Behind You:** fake footsteps and little dust puffs appear just behind the player.
+
+There are now thirteen possible Reality Meltdown anomalies, each temporary and separated by a quiet interval. No blocks are replaced, no container inventories are changed, and the meteor shower is visual only.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
