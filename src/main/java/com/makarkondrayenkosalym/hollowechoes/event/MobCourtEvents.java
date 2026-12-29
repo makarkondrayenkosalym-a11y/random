@@ -144,9 +144,8 @@ public final class MobCourtEvents {
 
         if (now < until) {
             mob.setTarget(null);
-            mob.getNavigation().stop();
-
             if (role == ACCUSED) {
+                mob.getNavigation().stop();
                 mob.setYRot(mob.getYRot() + 18.0F);
                 mob.setYHeadRot(mob.getYRot());
                 var velocity = mob.getDeltaMovement();
