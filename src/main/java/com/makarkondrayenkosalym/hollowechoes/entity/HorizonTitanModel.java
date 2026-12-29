@@ -58,8 +58,8 @@ public final class HorizonTitanModel extends EntityModel<HorizonTitanEntity> {
                 PartPose.offset(0.0F, -28.0F, -8.0F));
 
         head.addOrReplaceChild("jaw",
-                CubeListBuilder.create().texOffs(80, 32)
-                        .addBox(-9.0F, 0.0F, -12.0F, 18.0F, 5.0F, 12.0F),
+                CubeListBuilder.create().texOffs(88, 112)
+                        .addBox(-8.0F, 0.0F, -12.0F, 16.0F, 5.0F, 4.0F),
                 PartPose.offset(0.0F, 5.0F, -1.0F));
 
         head.addOrReplaceChild("left_horn",
@@ -81,12 +81,12 @@ public final class HorizonTitanModel extends EntityModel<HorizonTitanEntity> {
         root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(80, 64)
                         .addBox(-5.0F, 0.0F, -4.0F, 10.0F, 23.0F, 8.0F)
-                        .texOffs(96, 64).addBox(-6.0F, 19.0F, -7.0F, 12.0F, 5.0F, 10.0F),
+                        .texOffs(96, 96).addBox(-4.0F, 19.0F, -7.0F, 8.0F, 5.0F, 6.0F),
                 PartPose.offset(22.0F, -19.0F, 0.0F));
         root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(80, 64).mirror()
                         .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 23.0F, 8.0F)
-                        .texOffs(96, 64).mirror().addBox(-5.0F, 19.0F, -7.0F, 10.0F, 5.0F, 10.0F),
+                        .texOffs(96, 96).mirror().addBox(-4.0F, 19.0F, -7.0F, 8.0F, 5.0F, 6.0F),
                 PartPose.offset(-22.0F, -19.0F, 0.0F));
 
         root.addOrReplaceChild("left_leg",
