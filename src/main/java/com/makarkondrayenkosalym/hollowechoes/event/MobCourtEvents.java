@@ -45,7 +45,7 @@ public final class MobCourtEvents {
         if (event.phase != TickEvent.Phase.END
                 || !(event.player instanceof ServerPlayer player)
                 || !player.isAlive() || player.isSpectator()
-                || player.tickCount % 100 != 0
+                || player.tickCount % 40 != 0
                 || !(player.level() instanceof ServerLevel level)
                 || !level.dimension().equals(Level.OVERWORLD)) {
             return;
@@ -56,18 +56,18 @@ public final class MobCourtEvents {
         if (now < data.getLong(PLAYER_NEXT_CHECK)) {
             return;
         }
-        data.putLong(PLAYER_NEXT_CHECK, now + 2_000L + level.random.nextInt(2_000));
+        data.putLong(PLAYER_NEXT_CHECK, now + 800L + level.random.nextInt(600));
 
         if (!data.contains(PLAYER_NEXT_EVENT)) {
-            data.putLong(PLAYER_NEXT_EVENT, now + 6_000L + level.random.nextInt(6_000));
+            data.putLong(PLAYER_NEXT_EVENT, now + 1_600L + level.random.nextInt(1_600));
             return;
         }
-        if (now < data.getLong(PLAYER_NEXT_EVENT) || level.random.nextInt(4) != 0) {
+        if (now < data.getLong(PLAYER_NEXT_EVENT) || level.random.nextInt(2) != 0) {
             return;
         }
 
         List<Mob> candidates = level.getEntitiesOfClass(Mob.class,
-                        player.getBoundingBox().inflate(SEARCH_RADIUS, 9.0D, SEARCH_RADIUS),
+                        player.getBoundingBox().inflate(24.0D, 10.0D, 24.0D),
                         mob -> mob.isAlive() && !mob.isPassenger() && !mob.isVehicle()
                                 && !mob.isNoAi()
                                 && mob.getPersistentData().getLong(MOB_UNTIL) <= now
@@ -77,7 +77,7 @@ public final class MobCourtEvents {
                 .limit(MAX_PARTICIPANTS)
                 .toList();
 
-        if (candidates.size() < 5) {
+        if (candidates.size() < 4) {
             data.putLong(PLAYER_NEXT_EVENT, now + 2_400L);
             return;
         }
@@ -87,7 +87,7 @@ public final class MobCourtEvents {
         double centerZ = accused.getZ();
 
         data.putLong(PLAYER_NEXT_EVENT,
-                now + 20L * 60L * 16L + level.random.nextInt(20 * 60 * 8));
+                now + 20L * 60L * 7L + level.random.nextInt(20 * 60 * 5));
 
         for (Mob mob : candidates) {
             var mobData = mob.getPersistentData();
@@ -157,9 +157,23 @@ public final class MobCourtEvents {
                             2, 0.12D, 0.12D, 0.12D, 0.01D);
                 }
             } else {
+                // Witnesses walk into a loose ring around the accused.
+                double angle = mob.getId() * 2.399963229728653D;
+                double radius = 2.1D + Math.floorMod(mob.getId(), 3) * 0.45D;
+                double targetX = centerX + Math.cos(angle) * radius;
+                double targetZ = centerZ + Math.sin(angle) * radius;
                 facePoint(mob, centerX, centerZ);
-                var velocity = mob.getDeltaMovement();
-                mob.setDeltaMovement(0.0D, velocity.y, 0.0D);
+
+                if (mob.distanceToSqr(targetX, mob.getY(), targetZ) > 1.15D * 1.15D) {
+                    if (mob.getNavigation().isDone()) {
+                        mob.getNavigation().moveTo(targetX, mob.getY(), targetZ, 1.05D);
+                    }
+                } else {
+                    mob.getNavigation().stop();
+                    var velocity = mob.getDeltaMovement();
+                    mob.setDeltaMovement(0.0D, velocity.y, 0.0D);
+                }
+
                 if (now % 16L == 0L) {
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                             mob.getX(), mob.getY() + mob.getBbHeight() + 0.12D, mob.getZ(),
