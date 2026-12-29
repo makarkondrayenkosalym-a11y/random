@@ -2,6 +2,8 @@ package com.makarkondrayenkosalym.hollowechoes.client;
 
 import com.makarkondrayenkosalym.hollowechoes.entity.TyrantChickenEntity;
 import net.minecraft.client.model.EntityModel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -91,6 +93,19 @@ public final class TyrantChickenModel extends EntityModel<TyrantChickenEntity> {
                 PartPose.offset(-6.0F, 12.0F, -2.0F));
 
         return LayerDefinition.create(mesh, 64, 64);
+    }
+
+
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight,
+                               int packedOverlay, float red, float green, float blue, float alpha) {
+        this.body.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.head.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.tail.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.leftLeg.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.rightLeg.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.leftArm.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.rightArm.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
     @Override
