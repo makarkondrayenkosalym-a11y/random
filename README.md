@@ -361,6 +361,21 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - The event requires at least five nearby participants and has a long per-player cooldown.
 - It does not spawn mobs, cause damage, change blocks or load chunks. All temporary participant data is cleared after the event.
 
+## Hollow Echoes 3.9.0 — Reliable Oddities & Living Mob Society
+
+### Event reliability fixes
+- Night ambushes no longer consume the whole night before the random roll. They retry on a short interval until an ambush actually succeeds, then stay done for that night.
+- Aurora, meteor and gravity anomalies now run on per-world cooldowns instead of rigid day-number modulo gates.
+- The Tempest no longer waits for one specific thirteenth-day pattern; it retries on eligible thunder evenings and backs off safely when no nearby ocean is found.
+- Mob Court, Mob Strike, Mob Planetarium and the goat-led parade check more often and have shorter, clearly defined cooldowns.
+- Mob Court witnesses now navigate into a loose ring around the accused rather than standing where they happened to be.
+
+### Always-on social chaos
+- Chickens can raise an alarm when an unignited Creeper approaches. Nearby farm animals scatter with a speed boost and smoke bursts.
+- Groups of three or more pigs can rally into a squealing, jumping herd and gather around their lead pig.
+- Villagers sometimes give nearby Iron Golems a glowing standing ovation; the golem jumps while the villagers cheer.
+- These are local mob interactions, not scheduled world events. They only affect existing nearby entities and do not load chunks.
+
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 
 
