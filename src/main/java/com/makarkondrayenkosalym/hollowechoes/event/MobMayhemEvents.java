@@ -60,6 +60,21 @@ public final class MobMayhemEvents {
     private static final int GUARDIAN = 19;
     private static final int EVOKER = 20;
     private static final int SNOW_GOLEM = 21;
+    private static final int BLAZE = 22;
+    private static final int GHAST = 23;
+    private static final int PIGLIN = 24;
+    private static final int HOGLIN = 25;
+    private static final int RAVAGER = 26;
+    private static final int VEX = 27;
+    private static final int SHULKER = 28;
+    private static final int MAGMA_CUBE = 29;
+    private static final int STRIDER = 30;
+    private static final int TURTLE = 31;
+    private static final int PANDA = 32;
+    private static final int POLAR_BEAR = 33;
+    private static final int PARROT = 34;
+    private static final int OCELOT = 35;
+    private static final int MOOSHROOM = 36;
 
     @SubscribeEvent
     public static void onMobSpawn(EntityJoinLevelEvent event) {
@@ -82,7 +97,7 @@ public final class MobMayhemEvents {
         assignSpeciesQuirk(level, mob);
         if (!mob.getPersistentData().contains(QUIRK)
                 || level.getGameTime() < mob.getPersistentData().getLong(NEXT)
-                || !mob.isAlive() || mob.isPassenger() || mob.isVehicle()) {
+                || !mob.isAlive() || mob.isPassenger()) {
             return;
         }
 
@@ -112,6 +127,21 @@ public final class MobMayhemEvents {
             case GUARDIAN -> guardianJetTurn(level, mob);
             case EVOKER -> evokerIllusion(level, mob);
             case SNOW_GOLEM -> snowGolemSnowdance(level, mob);
+            case BLAZE -> blazeEmberOrbit(level, mob);
+            case GHAST -> ghastWobble(level, mob);
+            case PIGLIN -> piglinGoldDance(level, mob);
+            case HOGLIN -> hoglinHeadbutt(level, mob);
+            case RAVAGER -> ravagerStomp(level, mob);
+            case VEX -> vexZigzag(level, mob);
+            case SHULKER -> shulkerFortify(level, mob);
+            case MAGMA_CUBE -> magmaCubeBounce(level, mob);
+            case STRIDER -> striderLavaSkate(level, mob);
+            case TURTLE -> turtleBubbleCruise(level, mob);
+            case PANDA -> pandaRoll(level, mob);
+            case POLAR_BEAR -> polarBearWarning(level, mob);
+            case PARROT -> parrotEcho(level, mob);
+            case OCELOT -> ocelotPounce(level, mob);
+            case MOOSHROOM -> mooshroomSporeCloud(level, mob);
             default -> {
             }
         }
@@ -165,6 +195,21 @@ public final class MobMayhemEvents {
         if (type == EntityType.GUARDIAN || type == EntityType.ELDER_GUARDIAN) return GUARDIAN;
         if (type == EntityType.EVOKER) return EVOKER;
         if (type == EntityType.SNOW_GOLEM) return SNOW_GOLEM;
+        if (type == EntityType.BLAZE) return BLAZE;
+        if (type == EntityType.GHAST) return GHAST;
+        if (type == EntityType.PIGLIN || type == EntityType.PIGLIN_BRUTE) return PIGLIN;
+        if (type == EntityType.HOGLIN || type == EntityType.ZOGLIN) return HOGLIN;
+        if (type == EntityType.RAVAGER) return RAVAGER;
+        if (type == EntityType.VEX) return VEX;
+        if (type == EntityType.SHULKER) return SHULKER;
+        if (type == EntityType.MAGMA_CUBE) return MAGMA_CUBE;
+        if (type == EntityType.STRIDER) return STRIDER;
+        if (type == EntityType.TURTLE) return TURTLE;
+        if (type == EntityType.PANDA) return PANDA;
+        if (type == EntityType.POLAR_BEAR) return POLAR_BEAR;
+        if (type == EntityType.PARROT) return PARROT;
+        if (type == EntityType.OCELOT) return OCELOT;
+        if (type == EntityType.MOOSHROOM) return MOOSHROOM;
         return -1;
     }
 
@@ -405,6 +450,135 @@ public final class MobMayhemEvents {
         mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 0, true, false));
     }
 
+    private static void blazeEmberOrbit(ServerLevel level, Mob mob) {
+        puff(level, mob, ParticleTypes.FLAME, 10);
+        puff(level, mob, ParticleTypes.SMOKE, 5);
+        if (!mob.onGround()) {
+            double angle = level.random.nextDouble() * Math.PI * 2.0D;
+            safeImpulse(mob, Math.cos(angle) * 0.3D, 0.08D, Math.sin(angle) * 0.3D);
+        }
+    }
+
+    private static void ghastWobble(ServerLevel level, Mob mob) {
+        double angle = level.random.nextDouble() * Math.PI * 2.0D;
+        safeImpulse(mob, Math.cos(angle) * 0.24D, 0.16D, Math.sin(angle) * 0.24D);
+        puff(level, mob, ParticleTypes.CLOUD, 12);
+        puff(level, mob, ParticleTypes.PORTAL, 4);
+    }
+
+    private static void piglinGoldDance(ServerLevel level, Mob mob) {
+        mob.setYRot(mob.getYRot() + 180.0F);
+        mob.setYHeadRot(mob.getYRot());
+        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1, true, false));
+        puff(level, mob, ParticleTypes.CRIT, 8);
+        puff(level, mob, ParticleTypes.HAPPY_VILLAGER, 4);
+    }
+
+    private static void hoglinHeadbutt(ServerLevel level, Mob mob) {
+        if (!mob.onGround() || mob.getTarget() == null) return;
+        Entity target = mob.getTarget();
+        double dx = target.getX() - mob.getX();
+        double dz = target.getZ() - mob.getZ();
+        double len = Math.max(0.001D, Math.sqrt(dx * dx + dz * dz));
+        double x = dx / len * 0.86D;
+        double z = dz / len * 0.86D;
+        if (hasClearSpace(level, mob, x, 0.0D, z)) {
+            safeImpulse(mob, x, 0.22D, z);
+            puff(level, mob, ParticleTypes.CRIT, 10);
+        }
+    }
+
+    private static void ravagerStomp(ServerLevel level, Mob mob) {
+        if (!mob.onGround()) return;
+        puff(level, mob, ParticleTypes.CLOUD, 18);
+        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 45, 1, true, false));
+        mob.playSound(SoundEvents.IRON_GOLEM_STEP, 0.8F, 0.5F);
+    }
+
+    private static void vexZigzag(ServerLevel level, Mob mob) {
+        double angle = level.random.nextDouble() * Math.PI * 2.0D;
+        safeImpulse(mob, Math.cos(angle) * 0.78D,
+                (level.random.nextDouble() - 0.5D) * 0.5D,
+                Math.sin(angle) * 0.78D);
+        mob.setYRot(mob.getYRot() + 120.0F);
+        mob.setYHeadRot(mob.getYRot());
+        puff(level, mob, ParticleTypes.SOUL, 8);
+    }
+
+    private static void shulkerFortify(ServerLevel level, Mob mob) {
+        mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 70, 1, true, false));
+        puff(level, mob, ParticleTypes.END_ROD, 10);
+        puff(level, mob, ParticleTypes.PORTAL, 8);
+    }
+
+    private static void magmaCubeBounce(ServerLevel level, Mob mob) {
+        if (!mob.onGround() || !hasClearSpace(level, mob, 0.0D, 0.85D, 0.0D)) return;
+        double angle = level.random.nextDouble() * Math.PI * 2.0D;
+        safeImpulse(mob, Math.cos(angle) * 0.38D, 0.85D,
+                Math.sin(angle) * 0.38D);
+        puff(level, mob, ParticleTypes.FLAME, 9);
+    }
+
+    private static void striderLavaSkate(ServerLevel level, Mob mob) {
+        if (!mob.isInLava()) return;
+        double yaw = Math.toRadians(mob.getYRot());
+        safeImpulse(mob, -Math.sin(yaw) * 0.52D, 0.12D,
+                Math.cos(yaw) * 0.52D);
+        puff(level, mob, ParticleTypes.FLAME, 12);
+        puff(level, mob, ParticleTypes.SMOKE, 5);
+    }
+
+    private static void turtleBubbleCruise(ServerLevel level, Mob mob) {
+        if (!mob.isInWaterOrBubble()) return;
+        double angle = level.random.nextDouble() * Math.PI * 2.0D;
+        safeImpulse(mob, Math.cos(angle) * 0.28D, 0.06D,
+                Math.sin(angle) * 0.28D);
+        puff(level, mob, ParticleTypes.BUBBLE, 10);
+    }
+
+    private static void pandaRoll(ServerLevel level, Mob mob) {
+        if (!mob.onGround()) return;
+        mob.setYRot(mob.getYRot() + 210.0F);
+        mob.setYHeadRot(mob.getYRot());
+        safeImpulse(mob, (level.random.nextDouble() - 0.5D) * 0.28D, 0.18D,
+                (level.random.nextDouble() - 0.5D) * 0.28D);
+        puff(level, mob, ParticleTypes.POOF, 9);
+    }
+
+    private static void polarBearWarning(ServerLevel level, Mob mob) {
+        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 55, 0, true, false));
+        puff(level, mob, ParticleTypes.SNOWFLAKE, 14);
+        mob.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.6F, 0.45F);
+    }
+
+    private static void parrotEcho(ServerLevel level, Mob mob) {
+        puff(level, mob, ParticleTypes.NOTE, 8);
+        puff(level, mob, ParticleTypes.FEATHER, 9);
+        double angle = level.random.nextDouble() * Math.PI * 2.0D;
+        safeImpulse(mob, Math.cos(angle) * 0.26D, 0.3D, Math.sin(angle) * 0.26D);
+    }
+
+    private static void ocelotPounce(ServerLevel level, Mob mob) {
+        if (!mob.onGround()) return;
+        ServerPlayer player = nearestPlayer(level, mob, 10.0D);
+        if (player == null) return;
+        double dx = player.getX() - mob.getX();
+        double dz = player.getZ() - mob.getZ();
+        double len = Math.max(0.001D, Math.sqrt(dx * dx + dz * dz));
+        double x = dx / len * 0.65D;
+        double z = dz / len * 0.65D;
+        if (hasClearSpace(level, mob, x, 0.0D, z)) {
+            safeImpulse(mob, x, 0.48D, z);
+            puff(level, mob, ParticleTypes.CLOUD, 7);
+        }
+    }
+
+    private static void mooshroomSporeCloud(ServerLevel level, Mob mob) {
+        puff(level, mob, ParticleTypes.SPORE_BLOSSOM_AIR, 12);
+        puff(level, mob, ParticleTypes.HAPPY_VILLAGER, 4);
+        mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, true, false));
+    }
+
     private static boolean hasClearSpace(ServerLevel level, Mob mob, double dx, double dy, double dz) {
         AABB destination = mob.getBoundingBox().move(dx, dy, dz);
         return level.hasChunkAt(mob.blockPosition())
@@ -412,6 +586,10 @@ public final class MobMayhemEvents {
     }
 
     private static void safeImpulse(Mob mob, double dx, double dy, double dz) {
+        AABB destination = mob.getBoundingBox().move(dx, dy, dz);
+        if (!mob.level().hasChunkAt(mob.blockPosition()) || !mob.level().noCollision(mob, destination)) {
+            return;
+        }
         mob.setDeltaMovement(mob.getDeltaMovement().multiply(0.35D, 0.55D, 0.35D)
                 .add(dx, dy, dz));
         mob.hasImpulse = true;
