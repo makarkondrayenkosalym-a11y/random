@@ -326,5 +326,7 @@
   "event.hollowechoes.mob_strike_start": "MOB STRIKE! The local wildlife demands negotiations. Do not move.",
   "event.hollowechoes.mob_court_start": "MOB COURT! %1$s is accused of suspicious behaviour. Jury, take your seats!",
   "event.hollowechoes.pig_herd_rally": "THE PIGS HAVE FORMED A COUNCIL! The lead pig demands speed!",
-  "event.hollowechoes.golem_ovation": "THE VILLAGERS APPLAUD THE GOLEM! He clearly deserves a promotion."
+  "event.hollowechoes.golem_ovation": "THE VILLAGERS APPLAUD THE GOLEM! He clearly deserves a promotion.",
+  "event.hollowechoes.sheep_stampede": "SHEEP STAMPEDE! The whole flock is bolting!",
+  "event.hollowechoes.bees_defend": "THE BEES ARE ON DEFENCE! The colony is protecting its sister!"
 }
