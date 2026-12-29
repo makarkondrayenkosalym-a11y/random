@@ -303,5 +303,19 @@
   "message.hollowechoes.reality_glitch.whisper.5": "Один камень рядом очень многое о тебе думает.",
   "message.hollowechoes.reality_glitch.whisper.6": "Луну уже поставили в известность.",
   "message.hollowechoes.reality_glitch.whisper.7": "Ты не единственный, кто держит кирку.",
-  "entity.hollowechoes.tyrant_chicken": "Tyrant Chicken"
+  "entity.hollowechoes.tyrant_chicken": "Tyrant Chicken",
+  "item.hollowechoes.pollen": "Цветочная пыльца",
+  "item.hollowechoes.pollen_cigarette": "Пыльцевая самокрутка",
+  "item.hollowechoes.horizon_titan_spawn_egg": "Яйцо призыва титана горизонта",
+  "entity.hollowechoes.horizon_titan": "Титан горизонта",
+  "entity.hollowechoes.horizon_titan.variant.0": "Пепельный исполин",
+  "entity.hollowechoes.horizon_titan.variant.1": "Глубинный колосс",
+  "entity.hollowechoes.horizon_titan.variant.2": "Болотный пожиратель",
+  "event.hollowechoes.titan_horizon": "На горизонте что-то огромное движется между горами...",
+  "event.hollowechoes.titan_hunting": "ОНО ПОВЕРНУЛОСЬ К ТЕБЕ. БЕГИ.",
+  "event.hollowechoes.titan_noticed_you": "Исполин заметил тебя...",
+  "message.hollowechoes.pollen_gathered": "Собрано пыльцы: %1$s",
+  "message.hollowechoes.pollen_cigarette_used": "Пыльцевой дым: мир стал немного страннее.",
+  "message.hollowechoes.pollen_cigarette_float": "Пыльца оказалась подозрительно бодрящей. Ты взлетаешь!",
+  "tooltip.hollowechoes.pollen_cigarette": "ПКМ — скорость, плавное падение и лёгкое головокружение. Перезарядка 28 секунд."
 }
