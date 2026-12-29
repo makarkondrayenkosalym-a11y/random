@@ -85,7 +85,7 @@ public final class MobPlanetariumEvents {
         }
 
         data.putLong(ORBIT_UNTIL, now + ORBIT_DURATION);
-        data.putLong(NEXT_EVENT, now + 20L * 60L * 18L + level.random.nextInt(20L * 60L * 7L));
+        data.putLong(NEXT_EVENT, now + 20L * 60L * 18L + level.random.nextInt(20 * 60 * 7));
 
         player.displayClientMessage(Component.translatable(
                 "event.hollowechoes.mob_planetarium").withStyle(ChatFormatting.LIGHT_PURPLE), false);
