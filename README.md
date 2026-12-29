@@ -390,6 +390,24 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - Mob Court witnesses move into a ring around the accused. Mob Court, Mob Strike, Mob Planetarium, goat parade and Horizon Titans have more reasonable encounter timings.
 - Previous permanent social behaviours remain: chickens warn nearby animals about creepers, pig herds rally and villagers applaud iron golems.
 
+## Hollow Echoes 4.1.0 — Family Defence & Wolf Packs
+
+### New: family defence
+- When a monster attacks a baby animal, up to four nearby adult animals of the same species rush to defend it.
+- Adults approach the attacker and deliver short, collision-free defensive headbutts with a capped attack rate.
+- The response is temporary, species-specific and only affects already-loaded nearby animals.
+
+### New: wild wolf pack response
+- When a monster attacks an untamed wolf, up to six nearby wild wolves rally against the attacker.
+- The pack receives a short speed boost, targets the threat and answers with a howl and alarm particles.
+- Tamed wolves are deliberately excluded so the mechanic does not override player ownership.
+
+### Earlier society systems retained
+- Sheep share danger and flee as a flock when one is attacked.
+- Bees defend an attacked colony member by swarming the monster.
+- Chickens warn nearby animals about creepers; pig herds rally; villagers applaud iron golems.
+- All these behaviours are local and event-driven, not tied to world-day calendars.
+
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 
 
