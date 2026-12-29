@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="hollowechoes"
-version="4.0.0"
+version="4.1.0"
 displayName="Hollow Echoes"
 authors="makarkondrayenkosalym-a11y"
-description='''An exploration-focused Forge mod with strange creatures, altered vanilla interactions, a reworked pocket oracle, field equipment, discoveries, the legendary Keelwalker shore boss, sky predators, meteor showers, inverted storms, floating skywrecks, the Tempest Leviathan, usable boss relics, living oddities, hopping vanilla boats, usable relics, the Mob Planetarium, Mob Strike and Mob Court anomalies, reliable world events and always-on social mob behaviours, sheep flock stampedes, defensive bee swarms and repaired alpha/audio assets.'''
+description='''An exploration-focused Forge mod with strange creatures, altered vanilla interactions, a reworked pocket oracle, field equipment, discoveries, the legendary Keelwalker shore boss, sky predators, meteor showers, inverted storms, floating skywrecks, the Tempest Leviathan, usable boss relics, living oddities, hopping vanilla boats, usable relics, the Mob Planetarium, Mob Strike and Mob Court anomalies, reliable world events and always-on social mob behaviours, sheep flock stampedes, defensive bee swarms, family defence reactions and wild wolf pack responses and repaired alpha/audio assets.'''
 
 [[dependencies.hollowechoes]]
 modId="forge"
