@@ -342,6 +342,15 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - It does not spawn mobs, damage entities, change blocks, rearrange inventories or load chunks.
 - Existing mob AI and attributes are not permanently modified; temporary visual effects expire naturally.
 
+## Hollow Echoes 3.7.0 — Mob Strike
+
+### New: synchronized Mob Strike event
+- A rare local event gathers up to 14 already-loaded nearby mobs into a three-second protest.
+- Participants cancel their current target, stop navigating and turn to face the player while smoke and angry-villager particles appear.
+- At the end, the crowd scatters away in different directions with a short Speed boost.
+- It has a per-player cooldown and requires at least four nearby participants.
+- It does not spawn mobs, damage entities, change blocks, alter inventories or load chunks. The effect is temporary and stored on the participating mobs until they finish their escape.
+
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 
 

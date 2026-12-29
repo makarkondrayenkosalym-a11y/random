@@ -322,5 +322,6 @@
   "item.hollowechoes.tyrant_chicken_spawn_egg": "Tyrant Chicken Spawn Egg",
   "event.hollowechoes.animal_parade": "THE GOAT LEADS THE PARADE! EVERY LOCAL MOB HAS LOST ITS MIND.",
   "event.hollowechoes.mob_planetarium": "MOB PLANETARIUM! The local wildlife has entered orbit around you!",
-  "event.hollowechoes.mob_planetarium_ends": "The orbital circus is over. Gravity has filed a complaint."
+  "event.hollowechoes.mob_planetarium_ends": "The orbital circus is over. Gravity has filed a complaint.",
+  "event.hollowechoes.mob_strike_start": "MOB STRIKE! The local wildlife demands negotiations. Do not move."
 }

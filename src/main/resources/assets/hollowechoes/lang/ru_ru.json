@@ -322,5 +322,6 @@
   "item.hollowechoes.tyrant_chicken_spawn_egg": "Яйцо призыва тирано-курицы",
   "event.hollowechoes.animal_parade": "КОЗЁЛ ВЕДЁТ ПАРАД! ВСЕ МЕСТНЫЕ МОБЫ ПОТЕРЯЛИ РАССУДОК.",
   "event.hollowechoes.mob_planetarium": "ПЛАНЕТАРИЙ МОБОВ! Местная живность вышла на орбиту вокруг тебя!",
-  "event.hollowechoes.mob_planetarium_ends": "Орбитальный цирк окончен. Гравитация подала жалобу."
+  "event.hollowechoes.mob_planetarium_ends": "Орбитальный цирк окончен. Гравитация подала жалобу.",
+  "event.hollowechoes.mob_strike_start": "ЗАБАСТОВКА МОБОВ! Вся местная фауна требует переговоров. Не двигайся."
 }
