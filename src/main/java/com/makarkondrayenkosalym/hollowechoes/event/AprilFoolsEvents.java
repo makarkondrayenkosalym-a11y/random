@@ -61,7 +61,7 @@ public final class AprilFoolsEvents {
             state.lastDay = day;
         } else if (day != state.lastDay) {
             state.lastDay = day;
-            if (state.activeEvent < 0 && !level.players().isEmpty() && level.random.nextInt(4) == 0) {
+            if (state.activeEvent < 0 && !level.players().isEmpty() && level.random.nextInt(2) == 0) {
                 beginDailyEvent(level, state);
             }
         }
