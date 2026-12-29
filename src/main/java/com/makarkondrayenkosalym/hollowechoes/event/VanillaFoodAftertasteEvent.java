@@ -31,11 +31,11 @@ public final class VanillaFoodAftertasteEvent {
         }
 
         ServerLevel level = player.serverLevel();
-        if (level.random.nextInt(64) != 0) {
+        if (level.random.nextInt(10) != 0) {
             return;
         }
 
-        int aftertaste = level.random.nextInt(4);
+        int aftertaste = level.random.nextInt(8);
         switch (aftertaste) {
             case 0 -> {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 7));
@@ -49,9 +49,26 @@ public final class VanillaFoodAftertasteEvent {
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 20 * 5));
                 player.displayClientMessage(Component.translatable("event.hollowechoes.aftertaste.nausea"), true);
             }
-            default -> {
+            case 3 -> {
                 player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5));
                 player.displayClientMessage(Component.translatable("event.hollowechoes.aftertaste.glowing"), true);
+            }
+            case 4 -> {
+                player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 20 * 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 7));
+                player.displayClientMessage(Component.translatable("event.hollowechoes.aftertaste.float"), true);
+            }
+            case 5 -> {
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 7, 2));
+                player.displayClientMessage(Component.translatable("event.hollowechoes.aftertaste.jump"), true);
+            }
+            case 6 -> {
+                player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 20 * 8));
+                player.displayClientMessage(Component.translatable("event.hollowechoes.aftertaste.slippery"), true);
+            }
+            default -> {
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 9));
+                player.displayClientMessage(Component.translatable("event.hollowechoes.aftertaste.feather"), true);
             }
         }
 
