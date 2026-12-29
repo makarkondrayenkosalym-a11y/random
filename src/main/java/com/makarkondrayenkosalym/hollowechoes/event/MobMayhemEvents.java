@@ -553,7 +553,7 @@ public final class MobMayhemEvents {
 
     private static void parrotEcho(ServerLevel level, Mob mob) {
         puff(level, mob, ParticleTypes.NOTE, 8);
-        puff(level, mob, ParticleTypes.FEATHER, 9);
+        puff(level, mob, ParticleTypes.POOF, 9);
         double angle = level.random.nextDouble() * Math.PI * 2.0D;
         safeImpulse(mob, Math.cos(angle) * 0.26D, 0.3D, Math.sin(angle) * 0.26D);
     }
