@@ -330,5 +330,13 @@
   "event.hollowechoes.sheep_stampede": "ОВЕЧЬЯ ПАНИКА! Всё стадо рвануло прочь!",
   "event.hollowechoes.bees_defend": "ПЧЁЛЫ ПОДНЯЛИ ТРЕВОГУ! Колония защищает свою сестру!",
   "event.hollowechoes.parents_defend": "РОДИТЕЛИ ВСТАЛИ НА ЗАЩИТУ ДЕТЁНЫША!",
-  "event.hollowechoes.wolf_pack_rally": "ВОЛЧЬЯ СТАЯ СОБИРАЕТСЯ! Сородичи идут в атаку!"
+  "event.hollowechoes.wolf_pack_rally": "ВОЛЧЬЯ СТАЯ СОБИРАЕТСЯ! Сородичи идут в атаку!",
+  "event.hollowechoes.block_echo": "БЛОК ПОВТОРИЛСЯ! Кажется, мир только что заикнулся.",
+  "event.hollowechoes.block_answer": "БЛОК ОТВЕТИЛ. Не задавай ему второй вопрос.",
+  "event.hollowechoes.death_refused": "МОБ ОТКАЗАЛСЯ УМИРАТЬ! Он передумал.",
+  "event.hollowechoes.floor_betrayal": "ПОЛ ПЕРЕДУМАЛ ДЕРЖАТЬ ТЕБЯ!",
+  "event.hollowechoes.aftertaste.float": "ТЫ СЪЕЛ ЧТО-ТО НЕВЕСОМОЕ.",
+  "event.hollowechoes.aftertaste.jump": "ТЕПЕРЬ ТЫ ПРЫГАЕШЬ КАК ИДИОТСКИЙ ПОПРЫГУН.",
+  "event.hollowechoes.aftertaste.slippery": "ТЫ СТАЛ СЛИШКОМ СКОЛЬЗКИМ ДЛЯ ЭТОГО МИРА.",
+  "event.hollowechoes.aftertaste.feather": "ТЯЖЕСТЬ ВЗЯЛА ВЫХОДНОЙ."
 }
