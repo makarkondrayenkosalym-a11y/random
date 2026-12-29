@@ -73,8 +73,10 @@ public final class AnimalParadeEvents {
                 .orElse(nearby.get(0));
 
         NEXT_PARADE.put(level, now + 72_000L + level.random.nextInt(48_000));
-        leader.setCustomName(Component.literal("ГЛАВНЫЙ КОЗЁЛ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        leader.setCustomNameVisible(true);
+        leader.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 16, 0, true, false));
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                leader.getX(), leader.getY() + leader.getBbHeight() + 0.3D, leader.getZ(),
+                22, 0.5D, 0.3D, 0.5D, 0.04D);
 
         int dancers = 0;
         for (Mob mob : nearby) {
