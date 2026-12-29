@@ -324,5 +324,7 @@
   "event.hollowechoes.mob_planetarium": "MOB PLANETARIUM! The local wildlife has entered orbit around you!",
   "event.hollowechoes.mob_planetarium_ends": "The orbital circus is over. Gravity has filed a complaint.",
   "event.hollowechoes.mob_strike_start": "MOB STRIKE! The local wildlife demands negotiations. Do not move.",
-  "event.hollowechoes.mob_court_start": "MOB COURT! %1$s is accused of suspicious behaviour. Jury, take your seats!"
+  "event.hollowechoes.mob_court_start": "MOB COURT! %1$s is accused of suspicious behaviour. Jury, take your seats!",
+  "event.hollowechoes.pig_herd_rally": "THE PIGS HAVE FORMED A COUNCIL! The lead pig demands speed!",
+  "event.hollowechoes.golem_ovation": "THE VILLAGERS APPLAUD THE GOLEM! He clearly deserves a promotion."
 }
