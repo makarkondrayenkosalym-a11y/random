@@ -29,7 +29,7 @@ import java.util.WeakHashMap;
  */
 @Mod.EventBusSubscriber(modid = HollowEchoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RealityGlitchEvents {
-    private static final int DURATION = 20 * 36;
+    private static final int DURATION = 20 * 30;
     private static final Map<ServerLevel, GlitchState> STATES = new WeakHashMap<>();
 
     private static final int HOTBAR_ROULETTE = 0;
@@ -58,7 +58,7 @@ public final class RealityGlitchEvents {
         long now = level.getGameTime();
         if (state.active < 0) {
             if (state.nextStart < 0L) {
-                state.nextStart = now + 20L * (45L + level.random.nextInt(45));
+                state.nextStart = now + 20L * (15L + level.random.nextInt(16));
             }
             if (now >= state.nextStart && !level.players().isEmpty()) {
                 begin(level, state, now);
@@ -68,7 +68,7 @@ public final class RealityGlitchEvents {
 
         if (now >= state.until) {
             end(level, state);
-            state.nextStart = now + 20L * (45L + level.random.nextInt(70));
+            state.nextStart = now + 20L * (18L + level.random.nextInt(28));
             return;
         }
 
