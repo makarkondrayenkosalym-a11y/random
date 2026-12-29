@@ -57,17 +57,17 @@ public final class TyrantChickenModel extends EntityModel<TyrantChickenEntity> {
         root.addOrReplaceChild("body",
                 CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-6.0F, -5.0F, -9.0F, 12.0F, 10.0F, 18.0F)
-                        .texOffs(0, 29)
+                        .texOffs(0, 0)
                         .addBox(-5.0F, 3.0F, -7.0F, 10.0F, 5.0F, 15.0F)
-                        .texOffs(36, 0)
+                        .texOffs(18, 30)
                         .addBox(-6.5F, -3.0F, -5.0F, 13.0F, 7.0F, 9.0F),
                 PartPose.offset(0.0F, 16.0F, 1.0F));
 
         // Thick forward neck: the head no longer sits on a tiny chicken stalk.
         root.addOrReplaceChild("neck",
-                CubeListBuilder.create().texOffs(0, 49)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-4.5F, -5.0F, -9.0F, 9.0F, 11.0F, 12.0F)
-                        .texOffs(42, 48)
+                        .texOffs(28, 30)
                         .addBox(-3.5F, 2.0F, -8.0F, 7.0F, 5.0F, 9.0F),
                 PartPose.offset(0.0F, 12.0F, -6.0F));
 
@@ -91,7 +91,7 @@ public final class TyrantChickenModel extends EntityModel<TyrantChickenEntity> {
         head.addOrReplaceChild("jaw",
                 CubeListBuilder.create().texOffs(0, 49)
                         .addBox(-5.5F, -1.0F, -14.0F, 11.0F, 4.0F, 13.0F)
-                        .texOffs(48, 52)
+                        .texOffs(28, 42)
                         .addBox(-4.5F, 1.0F, -12.0F, 9.0F, 2.0F, 9.0F),
                 PartPose.offset(0.0F, 3.5F, -1.0F));
 
