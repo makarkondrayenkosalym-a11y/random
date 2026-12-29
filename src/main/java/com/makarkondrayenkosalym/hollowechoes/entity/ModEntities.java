@@ -88,7 +88,7 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<HorizonTitanEntity>> HORIZON_TITAN =
             ENTITY_TYPES.register("horizon_titan", () -> EntityType.Builder
                     .of(HorizonTitanEntity::new, MobCategory.MONSTER)
-                    .sized(82.0F, 112.0F).clientTrackingRange(32).updateInterval(1)
+                    .sized(100.0F, 112.0F).clientTrackingRange(32).updateInterval(1)
                     .build("horizon_titan"));
 
     public static final RegistryObject<EntityType<WalkingBoatEntity>> WALKING_BOAT =
