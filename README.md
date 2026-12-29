@@ -503,3 +503,28 @@ Hollow Echoes stops pretending the farm is safe.
 The Tyrant Chicken is registered as a real entity with its own renderer, model layer, attributes and Russian/English name. It uses no additional dependency.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+## 3.3.0 — Something Enormous Is Moving Out There
+
+The horizon is no longer empty.
+
+### Horizon Titans
+- Three rare giant silhouettes can appear **138–172 blocks ahead of the player**, in daylight and only when the sky is visible.
+- Their appearance is a rare world event, with a long per-player cooldown and a one-titan-per-area cap. They do not spawn beside the player or constantly refill the world.
+- Each Titan has its own custom skin and identity: **Ashen Colossus**, **Abyssal Colossus** and **Mire Devourer**.
+- A custom animated model makes them roughly **100 blocks tall**, with an approximately 100-block-wide collision footprint to account for the long tail and limbs.
+- Most Titans begin as distant wanderers. They travel slowly across the horizon, rumble and throw ash into the air.
+- **One in five** starts in hunting mode. Passive Titans can very rarely turn hostile when a player gets too close, and every Titan retaliates if attacked.
+- A hunting Titan pursues players, uses a wide-area ground stomp and can bite at close range. It has 1,800 health and is intended as a rare, dangerous world encounter.
+- A creative spawn egg is included for testing.
+- Titans are non-physics world events: they can pass through terrain instead of getting permanently stuck on mountains or trees. They do not automatically destroy the landscape.
+
+### Flowers, pollen and strange smoke
+- Vanilla flowers and Hollow Echoes' existing herbs now release visible pollen motes during the day.
+- Nearby bees occasionally receive a small speed boost while crossing pollen.
+- Right-click a flower with an empty hand to gather 1–2 **Flower Pollen**. The plant is not destroyed.
+- Craft two **Pollen Rolls** using paper, pollen and string.
+- Using a Pollen Roll creates a drifting smoke cloud and gives short speed, slow-falling and nausea effects. There is a 20% chance of a brief levitation surprise and a 28-second cooldown.
+- The pollen system and items are self-contained; no third-party mod or borrowed assets are required.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
