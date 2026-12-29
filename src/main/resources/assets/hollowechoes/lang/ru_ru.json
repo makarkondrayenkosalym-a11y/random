@@ -328,5 +328,7 @@
   "event.hollowechoes.pig_herd_rally": "СВИНЬИ СОБРАЛИ СВОЙ СОВЕТ! Вожак требует ускорения!",
   "event.hollowechoes.golem_ovation": "ЖИТЕЛИ АПЛОДИРУЮТ ГОЛЕМУ! Он явно заслужил повышение.",
   "event.hollowechoes.sheep_stampede": "ОВЕЧЬЯ ПАНИКА! Всё стадо рвануло прочь!",
-  "event.hollowechoes.bees_defend": "ПЧЁЛЫ ПОДНЯЛИ ТРЕВОГУ! Колония защищает свою сестру!"
+  "event.hollowechoes.bees_defend": "ПЧЁЛЫ ПОДНЯЛИ ТРЕВОГУ! Колония защищает свою сестру!",
+  "event.hollowechoes.parents_defend": "РОДИТЕЛИ ВСТАЛИ НА ЗАЩИТУ ДЕТЁНЫША!",
+  "event.hollowechoes.wolf_pack_rally": "ВОЛЧЬЯ СТАЯ СОБИРАЕТСЯ! Сородичи идут в атаку!"
 }
