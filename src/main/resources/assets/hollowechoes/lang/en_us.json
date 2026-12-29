@@ -328,5 +328,7 @@
   "event.hollowechoes.pig_herd_rally": "THE PIGS HAVE FORMED A COUNCIL! The lead pig demands speed!",
   "event.hollowechoes.golem_ovation": "THE VILLAGERS APPLAUD THE GOLEM! He clearly deserves a promotion.",
   "event.hollowechoes.sheep_stampede": "SHEEP STAMPEDE! The whole flock is bolting!",
-  "event.hollowechoes.bees_defend": "THE BEES ARE ON DEFENCE! The colony is protecting its sister!"
+  "event.hollowechoes.bees_defend": "THE BEES ARE ON DEFENCE! The colony is protecting its sister!",
+  "event.hollowechoes.parents_defend": "THE PARENTS ARE DEFENDING THEIR YOUNG!",
+  "event.hollowechoes.wolf_pack_rally": "WOLF PACK RALLY! The packmates are joining the fight!"
 }
