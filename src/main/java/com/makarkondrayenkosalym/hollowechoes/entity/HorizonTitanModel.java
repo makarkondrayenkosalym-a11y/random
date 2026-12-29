@@ -80,14 +80,14 @@ public final class HorizonTitanModel extends EntityModel<HorizonTitanEntity> {
 
         root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(80, 64)
-                        .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 23.0F, 8.0F)
-                        .texOffs(96, 64).addBox(-5.0F, 19.0F, -7.0F, 10.0F, 5.0F, 10.0F),
-                PartPose.offset(10.0F, -19.0F, 0.0F));
+                        .addBox(-5.0F, 0.0F, -4.0F, 10.0F, 23.0F, 8.0F)
+                        .texOffs(96, 64).addBox(-6.0F, 19.0F, -7.0F, 12.0F, 5.0F, 10.0F),
+                PartPose.offset(22.0F, -19.0F, 0.0F));
         root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(80, 64).mirror()
                         .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 23.0F, 8.0F)
                         .texOffs(96, 64).mirror().addBox(-5.0F, 19.0F, -7.0F, 10.0F, 5.0F, 10.0F),
-                PartPose.offset(-10.0F, -19.0F, 0.0F));
+                PartPose.offset(-22.0F, -19.0F, 0.0F));
 
         root.addOrReplaceChild("left_leg",
                 CubeListBuilder.create().texOffs(40, 0)
