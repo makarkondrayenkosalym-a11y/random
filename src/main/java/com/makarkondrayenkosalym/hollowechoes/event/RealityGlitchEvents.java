@@ -398,7 +398,7 @@ public final class RealityGlitchEvents {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block),
                     pos.getX() + 0.5D, pos.getY() + 0.65D, pos.getZ() + 0.5D,
                     8, 0.25D, 0.22D, 0.25D, 0.05D);
-            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_HARP,
+            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_HARP.value(),
                     SoundSource.BLOCKS, 0.28F, 0.45F + level.random.nextFloat() * 1.8F);
         }
     }
