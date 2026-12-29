@@ -35,7 +35,7 @@ public final class AnimalParadeEvents {
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
-                || !player.isAlive() || player.tickCount % 100 != 0
+                || !player.isAlive() || player.tickCount % 40 != 0
                 || !(player.level() instanceof ServerLevel level)
                 || !level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) {
             return;
@@ -43,7 +43,7 @@ public final class AnimalParadeEvents {
 
         long now = level.getGameTime();
         long timeOfDay = Math.floorMod(level.getDayTime(), 24_000L);
-        if (timeOfDay < 1_000L || timeOfDay > 15_000L || !level.canSeeSky(player.blockPosition())) {
+        if (timeOfDay < 1_000L || timeOfDay > 18_000L || !level.canSeeSky(player.blockPosition())) {
             return;
         }
 
@@ -51,8 +51,8 @@ public final class AnimalParadeEvents {
                 || now < NEXT_CHECK.getOrDefault(level, 0L)) {
             return;
         }
-        NEXT_CHECK.put(level, now + 3_600L + level.random.nextInt(5_000));
-        if (level.random.nextInt(5) != 0) {
+        NEXT_CHECK.put(level, now + 1_200L + level.random.nextInt(1_200));
+        if (level.random.nextInt(3) != 0) {
             return;
         }
 
@@ -72,7 +72,7 @@ public final class AnimalParadeEvents {
                 .min(Comparator.comparingDouble(player::distanceToSqr))
                 .orElse(nearby.get(0));
 
-        NEXT_PARADE.put(level, now + 72_000L + level.random.nextInt(48_000));
+        NEXT_PARADE.put(level, now + 16_000L + level.random.nextInt(10_000));
         leader.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 16, 0, true, false));
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                 leader.getX(), leader.getY() + leader.getBbHeight() + 0.3D, leader.getZ(),
