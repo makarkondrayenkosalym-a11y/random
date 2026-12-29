@@ -487,3 +487,19 @@ The world has officially lost its mind. This release adds a second, much louder 
 - No new mobs are spawned by these routines, and the creeper routine does not prime its fuse.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+## 3.2.0 — The Chicken Is a Dinosaur Now
+
+Hollow Echoes stops pretending the farm is safe.
+
+- **Tyrant Chicken transformation:** when an adult chicken is hit, there is a 1-in-5 chance that it evolves into a full-size Tyrant Chicken. The original chicken is replaced by a custom registered entity, not a fake scale effect.
+- **A proper dinosaur shape:** a custom animated model, custom green scale texture, oversized head and jaws, little clawed arms, muscular legs and a tail. Its registered collision box is sized for the larger rendered model.
+- **It hunts players:** 72 health, high knockback resistance, fast pursuit, target acquisition, a 12-damage bite and a heavy knockback.
+- **It roars:** the Tyrant Chicken gives off a deep ravager-like roar and a cloud of angry dust every few seconds.
+- **It smashes its way forward:** when the mob-griefing gamerule is enabled, it breaks up to two ordinary blocks directly in its path every short interval, dropping them. It will not break block entities, containers, portals, command blocks, bedrock, obsidian or other explicitly protected blocks.
+- **No infinite chicken apocalypse:** only one in five adult chickens transforms, and a local cap prevents more than five Tyrant Chickens from accumulating within 48 blocks.
+- **Other mob nonsense continues:** pig archers, flying architect cows and the full 3.1 species chaos remain active.
+
+The Tyrant Chicken is registered as a real entity with its own renderer, model layer, attributes and Russian/English name. It uses no additional dependency.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
