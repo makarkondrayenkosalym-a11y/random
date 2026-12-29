@@ -65,16 +65,16 @@ public final class MobPlanetariumEvents {
                     20, 1.2D, 0.8D, 1.2D, 0.07D);
         }
 
-        if (player.tickCount % 100 != 0 || now < data.getLong(NEXT_CHECK)) {
+        if (player.tickCount % 40 != 0 || now < data.getLong(NEXT_CHECK)) {
             return;
         }
 
-        data.putLong(NEXT_CHECK, now + 1_800L + level.random.nextInt(2_400));
+        data.putLong(NEXT_CHECK, now + 800L + level.random.nextInt(800));
         if (!data.contains(NEXT_EVENT)) {
-            data.putLong(NEXT_EVENT, now + 6_000L + level.random.nextInt(6_000));
+            data.putLong(NEXT_EVENT, now + 1_800L + level.random.nextInt(1_800));
             return;
         }
-        if (now < data.getLong(NEXT_EVENT) || level.random.nextInt(4) != 0) {
+        if (now < data.getLong(NEXT_EVENT) || level.random.nextInt(2) != 0) {
             return;
         }
 
@@ -85,7 +85,7 @@ public final class MobPlanetariumEvents {
         }
 
         data.putLong(ORBIT_UNTIL, now + ORBIT_DURATION);
-        data.putLong(NEXT_EVENT, now + 20L * 60L * 18L + level.random.nextInt(20 * 60 * 7));
+        data.putLong(NEXT_EVENT, now + 20L * 60L * 6L + level.random.nextInt(20 * 60 * 4));
 
         player.displayClientMessage(Component.translatable(
                 "event.hollowechoes.mob_planetarium").withStyle(ChatFormatting.LIGHT_PURPLE), false);
