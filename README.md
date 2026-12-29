@@ -451,3 +451,39 @@ The generic mob roulette has been replaced with a species-specific behaviour sys
 - Unrelated modded entity types are left alone.
 
 All quirks are stored per entity and run on long cooldowns. Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+## 3.1.0 — Every Mob Has a Problem
+
+The world has officially lost its mind. This release adds a second, much louder species-specific behaviour layer. Around eighty vanilla mob types now have their own ridiculous routine, and any other modded mob that is not in the vanilla list receives a harmless generic glitch instead of being ignored.
+
+### Farm animals have become a public-safety issue
+- **Every pig is an archer.** Ordinary pigs fire arrows at nearby hostile monsters. Rare Guard Pigs keep their older barricade tricks too.
+- **Every cow is an architect and an aircraft.** Cows can build one tiny wool-and-hay hut per cow on clear, flat ground, and they periodically launch into the air with Slow Falling.
+- **Chickens** blast upward like feathered rockets.
+- **Sheep** randomly change to bright colours and hold a one-animal disco.
+- **Goats** headbutt nearby hostile mobs; **wolves** start a speed-boosting howl choir.
+- **Horses** get sudden turbo bursts; **donkeys and mules** kick; **llamas** spit at monsters; **camels** sneeze dust.
+- **Foxes** panic-dash, **cats** dodge like they are in an action film, and **rabbits** attempt moon jumps.
+- **Pandas**, **polar bears**, **parrots**, **ocelots**, **bees** and **bats** each have their own tumble, blizzard, radio, pounce, buzz-tornado or sonar routine.
+
+### The rest of the ecosystem is just as broken
+- **Frogs** vault, **tadpoles** bubble-launch, **axolotls** heal nearby aquatic mobs, and **allays** start floating discos.
+- **Sniffers** kick up dirt, **dolphins** turbo-swim, **squids** ink-jet away, **turtles** fortify, and fish form little schools.
+- **Pufferfish** poison nearby hostile mobs; **mooshrooms** release mycelium parties.
+- **Villagers** sprint into chaotic meetings; wandering traders perform fake disappearances; iron golems stomp; snow golems become snowball snipers.
+- **Zombie families** start conga lines; **skeleton families** fire three-arrow fans; creepers sneeze-rocket without being primed.
+- **Spiders** wall-kick; endermen fake-teleport; endermites and silverfish panic; witches burp magic.
+- **Illagers** march, evokers fake-summon, ravagers perform stadium stomps, and vexes zigzag.
+- **Slimes and magma cubes** moon-bounce; blazes make firework spirals; ghasts wobble; piglins dance for imaginary gold.
+- **Hoglins and zoglins** charge, shulkers panic-pulse, striders skate on lava, guardians jet around underwater, phantoms make flybys, wardens create a bass-drop shockwave, and even the Wither and Ender Dragon have theatrical glitches.
+- Giants get their own stomps. Any other modded mob gets a small movement-and-particle glitch.
+
+### Guardrails
+- Behaviour is assigned once and saved on each mob, including mobs already present in old worlds.
+- Actions run on the server with per-mob cooldowns. Nearby searches are short and do not load chunks.
+- Mob models and hitboxes are never resized.
+- Pig arrows target hostile monsters, not players.
+- Cow huts are the intentional exception to the no-terrain-edit rule: they use only empty blocks, require a flat supported 3×3 area, leave a doorway, and are limited to one hut per cow with a local anti-cluster check.
+- No new mobs are spawned by these routines, and the creeper routine does not prime its fuse.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
