@@ -95,6 +95,8 @@ public final class ModItems {
             new ForgeSpawnEggItem(ModEntities.WAR_PIG, 0x9B5B4C, 0x49312D, new Item.Properties()));
     public static final RegistryObject<Item> BARTER_ZOMBIE_SPAWN_EGG = ITEMS.register("barter_zombie_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.BARTER_ZOMBIE, 0x567D62, 0xB18B43, new Item.Properties()));
+    public static final RegistryObject<Item> TYRANT_CHICKEN_SPAWN_EGG = ITEMS.register("tyrant_chicken_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.TYRANT_CHICKEN, 0x5C8137, 0xD66A28, new Item.Properties()));
     public static final RegistryObject<Item> HORIZON_TITAN_SPAWN_EGG = ITEMS.register("horizon_titan_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.HORIZON_TITAN, 0x27323A, 0xB58B52, new Item.Properties()));
     public static final RegistryObject<Item> WALKING_BOAT_SPAWN_EGG = ITEMS.register("walking_boat_spawn_egg", () ->
