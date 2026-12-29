@@ -79,6 +79,18 @@ public final class ModEntities {
                     .sized(0.6F, 1.95F).clientTrackingRange(8).updateInterval(3)
                     .build("barter_zombie"));
 
+    public static final RegistryObject<EntityType<TyrantChickenEntity>> TYRANT_CHICKEN =
+            ENTITY_TYPES.register("tyrant_chicken", () -> EntityType.Builder
+                    .of(TyrantChickenEntity::new, MobCategory.MONSTER)
+                    .sized(2.8F, 3.2F).clientTrackingRange(12).updateInterval(2)
+                    .build("tyrant_chicken"));
+
+    public static final RegistryObject<EntityType<HorizonTitanEntity>> HORIZON_TITAN =
+            ENTITY_TYPES.register("horizon_titan", () -> EntityType.Builder
+                    .of(HorizonTitanEntity::new, MobCategory.MONSTER)
+                    .sized(100.0F, 112.0F).clientTrackingRange(32).updateInterval(1)
+                    .build("horizon_titan"));
+
     public static final RegistryObject<EntityType<WalkingBoatEntity>> WALKING_BOAT =
             ENTITY_TYPES.register("walking_boat", () -> EntityType.Builder
                     .of(WalkingBoatEntity::new, MobCategory.CREATURE)
@@ -98,6 +110,8 @@ public final class ModEntities {
         event.put(WAR_PIG.get(), WarPigEntity.createAttributes().build());
         event.put(BARTER_ZOMBIE.get(), BarterZombieEntity.createAttributes().build());
         event.put(WALKING_BOAT.get(), WalkingBoatEntity.createAttributes().build());
+        event.put(TYRANT_CHICKEN.get(), TyrantChickenEntity.createAttributes().build());
+        event.put(HORIZON_TITAN.get(), HorizonTitanEntity.createAttributes().build());
     }
 
     @SubscribeEvent

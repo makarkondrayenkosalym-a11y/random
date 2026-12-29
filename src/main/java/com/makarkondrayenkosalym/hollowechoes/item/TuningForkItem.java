@@ -1,9 +1,9 @@
 package com.makarkondrayenkosalym.hollowechoes.item;
 
+import com.makarkondrayenkosalym.hollowechoes.HollowEchoes;
 import com.makarkondrayenkosalym.hollowechoes.block.ModBlocks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -14,9 +14,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
@@ -81,21 +82,40 @@ public final class TuningForkItem extends Item {
                     : findNearestOddity(serverLevel, player);
             if (target == null) {
                 playSilence(serverLevel, player);
-                player.displayClientMessage(Component.translatable("message.hollowechoes.fork_silent", Component.translatable(MODES[mode]))
+                player.displayClientMessage(Component.translatable(
+                        "message.hollowechoes.fork_silent", Component.translatable(MODES[mode]))
                         .withStyle(ChatFormatting.GRAY), true);
             } else {
                 double dx = target.getX() - player.getX();
                 double dz = target.getZ() - player.getZ();
+                double dy = target.getY() - player.getY();
                 int distance = (int) Math.round(player.distanceTo(target));
+                String resultKey = mode == 2
+                        ? "message.hollowechoes.fork_found_mob"
+                        : "message.hollowechoes.fork_found_oddity";
                 player.displayClientMessage(Component.translatable(
-                        "message.hollowechoes.fork_found_mob", target.getDisplayName(), distance,
-                        Component.translatable(directionName(dx, dz))
-                ).withStyle(ChatFormatting.LIGHT_PURPLE), true);
-                serverLevel.sendParticles(ParticleTypes.SOUL,
-                        target.getX(), target.getY() + target.getBbHeight() * 0.6D, target.getZ(),
-                        10, 0.25D, 0.35D, 0.25D, 0.025D);
-                serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
-                        SoundSource.PLAYERS, 0.85F, 1.25F);
+                        resultKey, target.getDisplayName(), distance,
+                        Component.translatable(directionName(dx, dz)),
+                        Component.translatable(verticalName(dy))
+                ).withStyle(mode == 2 ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), true);
+                player.displayClientMessage(Component.translatable(
+                        "message.hollowechoes.fork_coordinates",
+                        target.blockPosition().getX(), target.blockPosition().getY(),
+                        target.blockPosition().getZ()
+                ).withStyle(ChatFormatting.GRAY), false);
+                if (target instanceof Boat) {
+                    serverLevel.sendParticles(ParticleTypes.CLOUD,
+                            target.getX(), target.getY() + 0.3D, target.getZ(),
+                            12, 0.45D, 0.2D, 0.45D, 0.025D);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.SLIME_JUMP,
+                            SoundSource.PLAYERS, 0.7F, 0.7F);
+                } else {
+                    serverLevel.sendParticles(ParticleTypes.SOUL,
+                            target.getX(), target.getY() + target.getBbHeight() * 0.6D, target.getZ(),
+                            10, 0.25D, 0.35D, 0.25D, 0.025D);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                            SoundSource.PLAYERS, 0.85F, 1.25F);
+                }
             }
             return InteractionResultHolder.sidedSuccess(stack, false);
         }
@@ -112,8 +132,13 @@ public final class TuningForkItem extends Item {
             int distance = (int) Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz));
             player.displayClientMessage(Component.translatable(
                     "message.hollowechoes.fork_found", Component.translatable(target.nameKey()), distance,
-                    Component.translatable(directionName(dx, dz))
+                    Component.translatable(directionName(dx, dz)),
+                    Component.translatable(verticalName(dy))
             ).withStyle(ChatFormatting.AQUA), true);
+            player.displayClientMessage(Component.translatable(
+                    "message.hollowechoes.fork_coordinates",
+                    target.pos().getX(), target.pos().getY(), target.pos().getZ()
+            ).withStyle(ChatFormatting.GRAY), false);
             serverLevel.sendParticles(ParticleTypes.END_ROD,
                     target.pos().getX() + 0.5D, target.pos().getY() + 0.6D, target.pos().getZ() + 0.5D,
                     8, 0.22D, 0.3D, 0.22D, 0.018D);
@@ -195,17 +220,22 @@ public final class TuningForkItem extends Item {
     }
 
     private static Entity findNearestOddity(ServerLevel level, Player player) {
-        AABB search = player.getBoundingBox().inflate(48.0D, 24.0D, 48.0D);
-        return level.getEntitiesOfClass(Entity.class, search, entity -> {
-                    if (!entity.isAlive() || entity == player) {
-                        return false;
-                    }
-                    String namespace = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace();
-                    return "hollowechoes".equals(namespace) || entity instanceof Boat;
-                })
-                .stream().min((a, b) ->
-                        Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
+        AABB search = player.getBoundingBox().inflate(40.0D, 20.0D, 40.0D);
+        return level.getEntitiesOfClass(Entity.class, search,
+                entity -> entity.isAlive() && (entity instanceof Boat || isHollowEchoesEntity(entity)))
+                .stream().min((a, b) -> Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
                 .orElse(null);
+    }
+
+    private static boolean isHollowEchoesEntity(Entity entity) {
+        var key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        return key != null && key.getNamespace().equals(HollowEchoes.MOD_ID);
+    }
+
+    private static String verticalName(double dy) {
+        if (dy > 2.0D) return "direction.hollowechoes.above";
+        if (dy < -2.0D) return "direction.hollowechoes.below";
+        return "direction.hollowechoes.level";
     }
 
     private static String directionName(double dx, double dz) {

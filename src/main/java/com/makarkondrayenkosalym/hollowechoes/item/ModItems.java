@@ -19,6 +19,11 @@ public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, HollowEchoes.MOD_ID);
 
+    public static final RegistryObject<Item> POLLEN = ITEMS.register("pollen", () ->
+            new Item(new Item.Properties()));
+    public static final RegistryObject<Item> POLLEN_CIGARETTE = ITEMS.register("pollen_cigarette", () ->
+            new PollenCigaretteItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+
     public static final RegistryObject<Item> ECHO_SHARD = ITEMS.register("echo_shard", () ->
             new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> KEEL_HEART = ITEMS.register("keel_heart", () ->
@@ -67,6 +72,8 @@ public final class ModItems {
             new OddOmenItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> RUBBER_CHICKEN = ITEMS.register("rubber_chicken", () ->
             new RubberChickenItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> APRIL_FOOLS_BOX = ITEMS.register("april_fools_box", () ->
+            new AprilFoolsBoxItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> LAND_SQUID_SPAWN_EGG = ITEMS.register("land_squid_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.LAND_SQUID, 0x7550A7, 0xD5B6E9, new Item.Properties()));
@@ -88,6 +95,10 @@ public final class ModItems {
             new ForgeSpawnEggItem(ModEntities.WAR_PIG, 0x9B5B4C, 0x49312D, new Item.Properties()));
     public static final RegistryObject<Item> BARTER_ZOMBIE_SPAWN_EGG = ITEMS.register("barter_zombie_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.BARTER_ZOMBIE, 0x567D62, 0xB18B43, new Item.Properties()));
+    public static final RegistryObject<Item> TYRANT_CHICKEN_SPAWN_EGG = ITEMS.register("tyrant_chicken_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.TYRANT_CHICKEN, 0x5C8137, 0xD66A28, new Item.Properties()));
+    public static final RegistryObject<Item> HORIZON_TITAN_SPAWN_EGG = ITEMS.register("horizon_titan_spawn_egg", () ->
+            new ForgeSpawnEggItem(ModEntities.HORIZON_TITAN, 0x27323A, 0xB58B52, new Item.Properties()));
     public static final RegistryObject<Item> WALKING_BOAT_SPAWN_EGG = ITEMS.register("walking_boat_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.WALKING_BOAT, 0x8B542E, 0xD6A75A, new Item.Properties()));
 

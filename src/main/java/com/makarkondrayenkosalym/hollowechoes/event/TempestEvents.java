@@ -50,13 +50,15 @@ public final class TempestEvents {
         }
 
         TempestState state = STATES.computeIfAbsent(level, ignored -> new TempestState());
-        long day = Math.floorDiv(level.getDayTime(), 24_000L);
         long timeOfDay = Math.floorMod(level.getDayTime(), 24_000L);
         long now = level.getGameTime();
 
+        if (state.nextCycloneCheckAt == 0L) {
+            state.nextCycloneCheckAt = now + 12_000L + level.random.nextInt(12_000);
+        }
         if (level.isThundering() && timeOfDay >= EVENT_START && timeOfDay <= EVENT_END
-                && day % 13L == 6L && state.cycloneDay != day && !level.players().isEmpty()) {
-            beginTempest(level, state, day);
+                && now >= state.nextCycloneCheckAt && !level.players().isEmpty()) {
+            beginTempest(level, state);
         }
 
         if (now < state.cycloneUntil) {
@@ -66,21 +68,24 @@ public final class TempestEvents {
         }
     }
 
-    private static void beginTempest(ServerLevel level, TempestState state, long day) {
+    private static void beginTempest(ServerLevel level, TempestState state) {
+        long now = level.getGameTime();
         ServerPlayer witness = level.players().stream()
                 .filter(player -> level.canSeeSky(player.blockPosition()))
                 .findFirst().orElse(null);
         if (witness == null) {
+            state.nextCycloneCheckAt = now + 4_000L;
             return;
         }
 
         BlockPos oceanSurface = findNearbyOcean(level, witness.blockPosition());
         if (oceanSurface == null) {
+            state.nextCycloneCheckAt = now + 4_000L;
             return;
         }
 
-        state.cycloneDay = day;
-        state.cycloneUntil = level.getGameTime() + EVENT_DURATION;
+        state.nextCycloneCheckAt = now + 48_000L + level.random.nextInt(48_000);
+        state.cycloneUntil = now + EVENT_DURATION;
         state.center = oceanSurface;
         state.skywreck = new BlockPos(oceanSurface.getX(), Math.min(level.getMaxBuildHeight() - 34,
                 Math.max(132, witness.blockPosition().getY() + 46)), oceanSurface.getZ());
@@ -102,6 +107,10 @@ public final class TempestEvents {
             int distance = 28 + level.random.nextInt(42);
             int x = origin.getX() + (int) Math.round(Math.cos(angle) * distance);
             int z = origin.getZ() + (int) Math.round(Math.sin(angle) * distance);
+            BlockPos probe = new BlockPos(x, origin.getY(), z);
+            if (!level.hasChunkAt(probe)) {
+                continue;
+            }
             int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
             BlockPos surface = new BlockPos(x, surfaceY, z);
             if (level.hasChunkAt(surface) && level.getBiome(surface).is(BiomeTags.IS_OCEAN)
@@ -281,7 +290,7 @@ public final class TempestEvents {
     }
 
     private static final class TempestState {
-        private long cycloneDay = Long.MIN_VALUE;
+        private long nextCycloneCheckAt;
         private long cycloneUntil;
         private BlockPos center;
         private BlockPos skywreck;

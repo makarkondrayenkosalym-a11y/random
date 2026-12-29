@@ -25,6 +25,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = HollowEchoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class OddityNightEvents {
     private static final String LAST_EVENT_NIGHT = "hollowechoes_last_odd_night";
+    private static final String NEXT_ATTEMPT = "hollowechoes_next_odd_night_attempt";
     private static final int NIGHT_START = 13_000;
     private static final int NIGHT_END = 23_000;
 
@@ -51,11 +52,19 @@ public final class OddityNightEvents {
             return;
         }
 
-        player.getPersistentData().putLong(LAST_EVENT_NIGHT, nightNumber + 1L);
-        if (level.random.nextInt(8) != 0) {
+        long now = level.getGameTime();
+        var data = player.getPersistentData();
+        if (now < data.getLong(NEXT_ATTEMPT)) {
             return;
         }
 
+        // Failed rolls no longer consume the entire night.
+        data.putLong(NEXT_ATTEMPT, now + 1_200L + level.random.nextInt(600));
+        if (level.random.nextInt(3) != 0) {
+            return;
+        }
+
+        data.putLong(LAST_EVENT_NIGHT, nightNumber + 1L);
         triggerAmbush(level, player);
     }
 
@@ -74,6 +83,10 @@ public final class OddityNightEvents {
             int distance = 9 + level.random.nextInt(7);
             int x = player.blockPosition().getX() + (int) Math.round(Math.cos(angle) * distance);
             int z = player.blockPosition().getZ() + (int) Math.round(Math.sin(angle) * distance);
+            BlockPos probe = new BlockPos(x, player.blockPosition().getY(), z);
+            if (!level.hasChunkAt(probe)) {
+                continue;
+            }
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos spawnPos = new BlockPos(x, y, z);
 
