@@ -528,3 +528,18 @@ The horizon is no longer empty.
 - The pollen system and items are self-contained; no third-party mod or borrowed assets are required.
 
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+
+## 3.4.0 — White Pollen Madness
+
+Flower pollen is now white, thick and deeply untrustworthy.
+
+- All pollen motes and the pollen item icon use a white powder look instead of yellow wax-like particles.
+- The Pollen Roll creates a dense, lingering white cloud for 14 seconds, with white ash, snowflake motes and soft smoke.
+- The user gets a **34-second strong nausea screen-warp**, giving Minecraft's distortion effect time to become very noticeable, plus speed, slow falling and a short darkness pulse. A random overload can add levitation and a high jump.
+- The cloud spreads to a 14-block radius and affects nearby players with additional nausea, occasional darkness and surprise levitation.
+- Nearby creatures roll a random pollen-madness outcome: turbo speed-dashes, short levitation and slow falling, sudden heavy slowness, giant jumps or glowing spasms.
+- Chickens, pigs, cows, sheep, bees and villagers get extra species-specific reactions: frantic clucks, pig zoomies, floating mooing, temporary rainbow sheep, bee swarms and villager celebration.
+- Pollen-mad creatures are affected only on a per-entity cooldown; no mob multiplication, no terrain destruction and no forced chunk loads.
+- Daytime flower pollen is now white ash and snowflake motes too.
+
+Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
