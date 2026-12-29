@@ -579,7 +579,7 @@ public final class AllMobRidiculousEvents {
     }
 
     private static void parrotRadio(ServerLevel level, Mob parrot) {
-        parrot.playSound(SoundEvents.NOTE_BLOCK_PLING, 0.8F, 0.65F + level.random.nextFloat() * 1.6F);
+        parrot.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8F, 0.65F + level.random.nextFloat() * 1.6F);
         safeImpulse(level, parrot, (level.random.nextDouble() - 0.5D) * 0.45D, 0.35D,
                 (level.random.nextDouble() - 0.5D) * 0.45D);
         puff(level, parrot, ParticleTypes.NOTE, 16);
