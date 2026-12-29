@@ -88,7 +88,7 @@ public final class MobSocietyRelations {
         }
 
         struck.playSound(SoundEvents.SHEEP_AMBIENT, 1.0F, 1.75F);
-        level.playSound(null, struck.blockPosition(), SoundEvents.GOAT_SCREAMING_AMBIENT,
+        level.playSound(null, struck.blockPosition(), SoundEvents.SHEEP_AMBIENT,
                 SoundSource.NEUTRAL, 0.45F, 1.5F);
         level.sendParticles(ParticleTypes.ANGRY_VILLAGER,
                 struck.getX(), struck.getY() + struck.getBbHeight() + 0.2D, struck.getZ(),
@@ -179,7 +179,7 @@ public final class MobSocietyRelations {
         }
 
         victim.playSound(SoundEvents.BEE_HURT, 0.85F, 1.7F);
-        level.playSound(null, victim.blockPosition(), SoundEvents.BEE_LOOP_AGGRESSIVE,
+        level.playSound(null, victim.blockPosition(), SoundEvents.BEE_LOOP,
                 SoundSource.NEUTRAL, 0.75F, 0.8F);
         level.sendParticles(ParticleTypes.CRIT,
                 victim.getX(), victim.getY() + 0.6D, victim.getZ(),
