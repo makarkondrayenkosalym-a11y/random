@@ -342,7 +342,7 @@ public final class MobMayhemEvents {
     private static void witchPotionSneeze(ServerLevel level, Mob mob) {
         mob.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 55, 0, true, false));
         puff(level, mob, ParticleTypes.WITCH, 12);
-        puff(level, mob, ParticleTypes.SPELL, 7);
+        puff(level, mob, ParticleTypes.WITCH, 7);
     }
 
     private static void dolphinBubbleBoost(ServerLevel level, Mob mob) {
