@@ -376,6 +376,20 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - Villagers sometimes give nearby Iron Golems a glowing standing ovation; the golem jumps while the villagers cheer.
 - These are local mob interactions, not scheduled world events. They only affect existing nearby entities and do not load chunks.
 
+## Hollow Echoes 4.0.0 — Mob Society
+
+### Living relationships
+- Sheep now share danger: when one is attacked, nearby sheep form a short flock stampede and flee together from the threat.
+- Bees now defend their colony: when a monster attacks a bee, nearby un-stung bees rally, target the attacker and swarm it with a short speed boost.
+- These reactions trigger from actual mob interactions, not rare world-event schedules. They use only already-loaded nearby entities and temporary state.
+
+### Reliability improvements retained
+- Night ambushes retry after failed rolls and occur at most once per player per night.
+- Aurora, meteor and gravity anomalies now use per-world cooldowns rather than rigid calendar-day modulo gates.
+- Tempest checks eligible thunder evenings and backs off safely when it cannot find an ocean.
+- Mob Court witnesses move into a ring around the accused. Mob Court, Mob Strike, Mob Planetarium, goat parade and Horizon Titans have more reasonable encounter timings.
+- Previous permanent social behaviours remain: chickens warn nearby animals about creepers, pig herds rally and villagers applaud iron golems.
+
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 
 
