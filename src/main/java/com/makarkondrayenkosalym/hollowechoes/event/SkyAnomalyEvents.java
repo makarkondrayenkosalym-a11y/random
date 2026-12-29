@@ -53,21 +53,30 @@ public final class SkyAnomalyEvents {
         }
 
         SkyState state = STATES.computeIfAbsent(level, ignored -> new SkyState());
-        long day = Math.floorDiv(level.getDayTime(), 24_000L);
         long timeOfDay = Math.floorMod(level.getDayTime(), 24_000L);
         long now = level.getGameTime();
 
+        if (state.nextAuroraEventAt == 0L) {
+            state.nextAuroraEventAt = now + 8_000L + level.random.nextInt(8_000);
+        }
+        if (state.nextMeteorEventAt == 0L) {
+            state.nextMeteorEventAt = now + 12_000L + level.random.nextInt(12_000);
+        }
+        if (state.nextGravityEventAt == 0L) {
+            state.nextGravityEventAt = now + 10_000L + level.random.nextInt(10_000);
+        }
+
         if (timeOfDay >= SKY_EVENT_START && timeOfDay <= SKY_EVENT_END
-                && day % 7L == 3L && state.auroraDay != day && !level.players().isEmpty()) {
-            state.auroraDay = day;
+                && now >= state.nextAuroraEventAt && !level.players().isEmpty()) {
             state.auroraUntil = now + 20L * 150L;
+            state.nextAuroraEventAt = now + 36_000L + level.random.nextInt(36_000);
             beginAurora(level);
         }
 
         if (timeOfDay >= 14_000L && timeOfDay <= SKY_EVENT_END
-                && day % 11L == 8L && state.meteorDay != day && !level.players().isEmpty()) {
-            state.meteorDay = day;
+                && now >= state.nextMeteorEventAt && !level.players().isEmpty()) {
             state.meteorUntil = now + 20L * 75L;
+            state.nextMeteorEventAt = now + 48_000L + level.random.nextInt(48_000);
             state.nextMeteorAt = now + 30L;
             state.meteorsSpawned = 0;
             state.meteorRewarded = false;
@@ -75,9 +84,9 @@ public final class SkyAnomalyEvents {
         }
 
         if (level.isThundering() && timeOfDay >= 6_000L && timeOfDay <= SKY_EVENT_END
-                && day % 5L == 1L && state.gravityDay != day && !level.players().isEmpty()) {
-            state.gravityDay = day;
+                && now >= state.nextGravityEventAt && !level.players().isEmpty()) {
             state.gravityUntil = now + 20L * 65L;
+            state.nextGravityEventAt = now + 36_000L + level.random.nextInt(36_000);
             state.nextGravityWaveAt = now + 20L;
             beginGravityStorm(level);
         }
@@ -348,9 +357,9 @@ public final class SkyAnomalyEvents {
     }
 
     private static final class SkyState {
-        private long auroraDay = Long.MIN_VALUE;
-        private long meteorDay = Long.MIN_VALUE;
-        private long gravityDay = Long.MIN_VALUE;
+        private long nextAuroraEventAt;
+        private long nextMeteorEventAt;
+        private long nextGravityEventAt;
         private long auroraUntil;
         private long meteorUntil;
         private long gravityUntil;
