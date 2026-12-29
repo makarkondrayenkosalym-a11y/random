@@ -330,5 +330,13 @@
   "event.hollowechoes.sheep_stampede": "SHEEP STAMPEDE! The whole flock is bolting!",
   "event.hollowechoes.bees_defend": "THE BEES ARE ON DEFENCE! The colony is protecting its sister!",
   "event.hollowechoes.parents_defend": "THE PARENTS ARE DEFENDING THEIR YOUNG!",
-  "event.hollowechoes.wolf_pack_rally": "WOLF PACK RALLY! The packmates are joining the fight!"
+  "event.hollowechoes.wolf_pack_rally": "WOLF PACK RALLY! The packmates are joining the fight!",
+  "event.hollowechoes.block_echo": "BLOCK ECHO! The world just stuttered.",
+  "event.hollowechoes.block_answer": "THE BLOCK ANSWERED. Do not ask it twice.",
+  "event.hollowechoes.death_refused": "THE MOB REFUSED TO DIE! It changed its mind.",
+  "event.hollowechoes.floor_betrayal": "THE FLOOR HAS DECIDED TO STOP HOLDING YOU!",
+  "event.hollowechoes.aftertaste.float": "YOU ATE SOMETHING WEIGHTLESS.",
+  "event.hollowechoes.aftertaste.jump": "YOU NOW JUMP LIKE A RIDICULOUS JACK-IN-THE-BOX.",
+  "event.hollowechoes.aftertaste.slippery": "YOU ARE NOW TOO SLIPPERY FOR THIS WORLD.",
+  "event.hollowechoes.aftertaste.feather": "GRAVITY HAS TAKEN THE DAY OFF."
 }
