@@ -303,7 +303,7 @@
   "message.hollowechoes.reality_glitch.whisper.5": "Один камень рядом очень многое о тебе думает.",
   "message.hollowechoes.reality_glitch.whisper.6": "Луну уже поставили в известность.",
   "message.hollowechoes.reality_glitch.whisper.7": "Ты не единственный, кто держит кирку.",
-  "entity.hollowechoes.tyrant_chicken": "Tyrant Chicken",
+  "entity.hollowechoes.tyrant_chicken": "Тирано-курица",
   "item.hollowechoes.pollen": "Цветочная пыльца",
   "item.hollowechoes.pollen_cigarette": "Пыльцевая самокрутка",
   "item.hollowechoes.horizon_titan_spawn_egg": "Яйцо призыва титана горизонта",
@@ -318,5 +318,7 @@
   "message.hollowechoes.pollen_cigarette_used": "БЕЛАЯ ПЫЛЬЦА! МИР РАСПЛЫВАЕТСЯ, А ЖИВОТНЫЕ ТЕРЯЮТ РАССУДОК.",
   "message.hollowechoes.pollen_cigarette_float": "ЗЕМЛЯ ОТКЛЮЧИЛАСЬ. ТЫ ПЛЫВЁШЬ В НЕБО!",
   "tooltip.hollowechoes.pollen_cigarette": "ПКМ — густое белое облако на 14 секунд. Сильное искажение зрения, головокружение и безумие вокруг. Перезарядка 28 секунд.",
-  "message.hollowechoes.pollen_madness": "ПЫЛЬЦЕВОЕ БЕЗУМИЕ! ВСЁ ВОКРУГ ПОПЛЫЛО."
+  "message.hollowechoes.pollen_madness": "ПЫЛЬЦЕВОЕ БЕЗУМИЕ! ВСЁ ВОКРУГ ПОПЛЫЛО.",
+  "item.hollowechoes.tyrant_chicken_spawn_egg": "Яйцо призыва тирано-курицы",
+  "event.hollowechoes.animal_parade": "КОЗЁЛ ВЕДЁТ ПАРАД! ВСЕ МЕСТНЫЕ МОБЫ ПОТЕРЯЛИ РАССУДОК."
 }
