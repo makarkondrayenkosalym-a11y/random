@@ -158,11 +158,7 @@ public final class MobMayhemEvents {
         }
 
         mob.getPersistentData().putBoolean(ASSIGNED, true);
-        // A strong majority get the signature trait; the rest remain vanilla-oddly normal.
-        if (level.random.nextInt(100) >= 72) {
-            return;
-        }
-
+        // Every supported vanilla species receives its own signature behaviour.
         mob.getPersistentData().putInt(QUIRK, quirk);
         mob.getPersistentData().putLong(NEXT,
                 level.getGameTime() + 100L + level.random.nextInt(260));
