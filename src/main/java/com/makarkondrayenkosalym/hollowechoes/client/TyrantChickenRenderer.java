@@ -12,13 +12,13 @@ public final class TyrantChickenRenderer
             new ResourceLocation("hollowechoes", "textures/entity/tyrant_chicken.png");
 
     public TyrantChickenRenderer(EntityRendererProvider.Context context) {
-        super(context, new TyrantChickenModel(context.bakeLayer(TyrantChickenModel.LAYER_LOCATION)), 1.05F);
+        super(context, new TyrantChickenModel(context.bakeLayer(TyrantChickenModel.LAYER_LOCATION)), 1.45F);
     }
 
     @Override
     protected void scale(TyrantChickenEntity entity, PoseStack poseStack, float partialTick) {
-        // The entity's registered 1.2 × 1.8 collision box is sized for this 3D model scale.
-        poseStack.scale(1.5F, 1.5F, 1.5F);
+        // This dedicated T-Rex model is separate from the vanilla ChickenModel.
+        poseStack.scale(1.65F, 1.65F, 1.65F);
     }
 
     @Override
