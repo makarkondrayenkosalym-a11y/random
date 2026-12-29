@@ -288,5 +288,19 @@
   "event.hollowechoes.reality_glitch.name.3": "The Floor Is A Trampoline",
   "event.hollowechoes.reality_glitch.name.4": "Block Echoes",
   "event.hollowechoes.reality_glitch.name.5": "Mob Blackout",
-  "event.hollowechoes.reality_glitch.name.6": "Camera Has Opinions"
+  "event.hollowechoes.reality_glitch.name.6": "Camera Has Opinions",
+  "event.hollowechoes.reality_glitch.name.7": "Sideways Gravity",
+  "event.hollowechoes.reality_glitch.name.8": "Fake Meteor Party",
+  "event.hollowechoes.reality_glitch.name.9": "Chest Gossip",
+  "event.hollowechoes.reality_glitch.name.10": "Whispering World",
+  "event.hollowechoes.reality_glitch.name.11": "Block Choir",
+  "event.hollowechoes.reality_glitch.name.12": "Someone Is Behind You",
+  "message.hollowechoes.reality_glitch.whisper.0": "The dirt says you forgot something.",
+  "message.hollowechoes.reality_glitch.whisper.1": "There are three more chickens than you remember.",
+  "message.hollowechoes.reality_glitch.whisper.2": "Do not look at the barrel. It knows.",
+  "message.hollowechoes.reality_glitch.whisper.3": "Your footsteps are arriving before you do.",
+  "message.hollowechoes.reality_glitch.whisper.4": "The sky is buffering. Please wait.",
+  "message.hollowechoes.reality_glitch.whisper.5": "A nearby stone has strong opinions about you.",
+  "message.hollowechoes.reality_glitch.whisper.6": "The moon has been informed.",
+  "message.hollowechoes.reality_glitch.whisper.7": "You are not the only one holding a pickaxe."
 }
