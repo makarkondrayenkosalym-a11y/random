@@ -408,6 +408,27 @@ The April Fools spirit spreads from mobs to the landscape itself.
 - Chickens warn nearby animals about creepers; pig herds rally; villagers applaud iron golems.
 - All these behaviours are local and event-driven, not tied to world-day calendars.
 
+## Hollow Echoes 4.2.0 — Vanilla Contradictions
+
+The mod now actively breaks familiar Minecraft expectations during ordinary play, not only during scheduled world anomalies.
+
+### Everyday absurdity
+- **Blocks echo:** breaking a block can cause a nearby block to answer with its own block-particle burst and a random note.
+- **Blocks answer clicks:** right-clicking a block can trigger a short absurd response: the player briefly floats, nearby items jump, nearby mobs bounce and spin, or the player gets a tiny gravity hiccup. Normal block interaction is not cancelled.
+- **Mobs refuse death:** a mob has a chance to reject its death once, return at one health, glow, float away and play a totem-like effect. It cannot repeatedly refuse death.
+- **The floor betrays you:** grounded players can occasionally get a sudden exaggerated bounce.
+
+### Food stops obeying expectations
+- Vanilla food aftertastes are now much more likely: 1 in 10 completed vanilla food uses instead of 1 in 64.
+- Eight possible aftertastes include speed, night vision, nausea, glowing, levitation, huge jumps, dolphin-like swimming and slow falling.
+
+### The world glitches more often
+- Reality glitches last 30 seconds and begin after a shorter initial wait.
+- Follow-up glitches now recur after roughly 18–45 seconds instead of long quiet gaps.
+- Existing effects remain: hotbar roulette, gravity sneezes, item uprisings, trampoline floors, sideways gravity, mob chaos, block choirs, gossiping chests, fake footsteps and more.
+
+All new reactions are server-side, local and temporary. They do not replace terrain, delete inventory or force-load chunks. Normal block use and mob loot remain intact except that a mob which refuses death does not die on that hit.
+
 Target: Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
 
 
